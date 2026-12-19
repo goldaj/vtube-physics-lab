@@ -16,3 +16,8 @@ Ce dépôt est autonome et ne doit plus être représenté comme une idée non d
 
 ## Continuité Codex / ChatGPT
 Les conversations anciennes ne sont pas accessibles intégralement dans ce dépôt. `docs/CHATGPT_PROJECT_HISTORY.md` conserve seulement les décisions vérifiées et avertit des lacunes. Ne pas prétendre être en possession d'une transcription intégrale.
+
+
+## Socle commun des agents
+
+Lorsque le référentiel privé du propriétaire est accessible via un accès autorisé ou une installation locale, charger ses instructions et les skills pertinents à une révision approuvée. Les règles locales, autorisations, branches et validations restent prioritaires. Signaler les accès manquants et ne pas publier de contenu privé. Cette intégration ne constitue pas une autorisation de déploiement, d'opération financière ou d'expérimentation.
