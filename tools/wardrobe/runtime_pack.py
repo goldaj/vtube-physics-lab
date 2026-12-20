@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 import re
 from shutil import copyfile
+import subprocess
 from tempfile import TemporaryDirectory
 
 from descriptor import resources
@@ -23,6 +25,42 @@ def references(refs):
             yield entry["File"]
             if entry.get("Sound"):
                 yield entry["Sound"]
+
+
+def material(manifest, layout, mapping, art, dest):
+    """Make a standalone runtime using existing geometry and one registered page."""
+    require(not dest.exists(), "Use a new destination")
+    spec, recipe = read(manifest), read(mapping)
+    refs = spec["FileReferences"]
+    resources(manifest)
+    require(sha(local(manifest.parent, refs["Moc"])) == recipe["mocSha256"], "Rig mismatch")
+    index = recipe["page"]
+    require(type(index) is int and 0 <= index < len(refs["Textures"]), "Invalid page")
+    page = refs["Textures"][index]
+    require(list(references(refs)).count(page) == 1, "Ambiguous texture page")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix="material-", dir=dest.parent) as tmp:
+        candidate = Path(tmp)/"candidate"
+        candidate.mkdir()
+        for relative in sorted(set(references(refs))):
+            src = local(manifest.parent, relative)
+            output = (candidate/relative).resolve()
+            require(output.is_relative_to(candidate.resolve()) and not output.exists(), "Invalid runtime path")
+            output.parent.mkdir(parents=True, exist_ok=True)
+            if relative == page:
+                cmd = ["node", str(Path(__file__).with_name("material.mjs")), str(mapping), str(layout),
+                       str(src), str(art), str(output)]
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+                require(proc.returncode == 0, "Registration failed. Check hashes, map and source coverage.")
+                result = json.loads(proc.stdout)
+                require(result["sha256"] == sha(output), "Texture changed during assembly")
+            else:
+                copyfile(src, output)
+        name = manifest.name
+        copyfile(manifest, candidate/name)
+        resources(candidate/name)
+        candidate.rename(dest)
+    return {**result, "page": index, "manifest": name, "mocSha256": recipe["mocSha256"]}
 
 
 def stage(profile_path, raw, dest, tag):

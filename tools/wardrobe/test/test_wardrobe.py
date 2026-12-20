@@ -250,6 +250,40 @@ class Pattern(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "page 0 changed"):
             stage(self.profile, native, self.root/"other", "new")
 
+    def test_material_uses_exact_rig_page_layout_and_drawing(self):
+        manifest = self.root/"sample.model3.json"
+        moc = self.root/"sample.moc3"
+        moc.write_bytes(b"synthetic geometry")
+        atlas = self.root/"fabric.png"
+        layout, mapping = self.root/"layout.json", self.root/"map.json"
+        save(layout, {"atlas": {"size": 40}, "layers": [
+            {"id": "Panel", "rect": [0, 0, 5, 5], "atlas": [10, 10]}]})
+        save(manifest, {"FileReferences": {"Moc": moc.name, "Textures": [atlas.name]}})
+        save(mapping, {"version": 1, "mocSha256": sha(moc), "page": 0, "textureSha256": sha(atlas),
+                       "artSha256": sha(atlas), "layoutSha256": sha(layout),
+                       "maps": [{"pieces": ["Panel"], "rows": [[0, 0, 0, 0, 4, 4], [4, 4, 0, 0, 4, 4]],
+                                 "bias": [10, -5, 2]}]})
+        dest = self.root/"result"
+        args = parser().parse_args(["--profile", str(self.profile), "material", str(mapping),
+                                    str(layout), str(atlas), str(dest), "--manifest", str(manifest)])
+        summary, _ = run(args)
+        self.assertEqual(summary["pieces"], 1)
+        self.assertEqual(sha(dest/moc.name), sha(moc))
+        self.assertEqual(sha(dest/manifest.name), sha(manifest))
+        with Image.open(dest/atlas.name) as im:
+            self.assertEqual(im.getpixel((10, 10)), (165, 94, 32, 255))
+            self.assertEqual(im.getpixel((9, 10)), (155, 99, 30, 255))
+        with self.assertRaisesRegex(ValueError, "new destination"):
+            run(args)
+        args.folder = self.root/"other"
+        save(layout, {})
+        with self.assertRaisesRegex(ValueError, "Registration"):
+            run(args)
+        self.assertFalse(args.folder.exists())
+        moc.write_bytes(b"different geometry")
+        with self.assertRaisesRegex(ValueError, "Rig mismatch"):
+            run(args)
+
     def test_portable_package_distinct_identity_and_switches(self):
         motion = self.root/"idle.motion3.json"
         save(motion, {})

@@ -1,5 +1,7 @@
 # Point de départ · 20 décembre 2026
 
+**Variante à rig constant.** La [commande material](../skills/live2d-outfit/references/formats.md#variante-de-texture-sur-le-même-rig) réutilise la géométrie d’un état existant. Essai sur Jade avec une page enregistrée séparément. 21 tests du socle, 8 tests Node de l’atelier et 16 tests Python passent sur le poste. Le skill est valide. Le client et la matière privée vivent hors du Lab.
+
 **Branches.** Garder `main` et `develop`. Supprimer chaque branche de travail locale et distante dès que son intégration est vérifiée dans `develop`. Les travaux de la PR 7 incluent les trois historiques de travail d’octobre. Voir [la décision du propriétaire](CHATGPT_PROJECT_HISTORY.md#20-décembre-2026--fabrication-sur-jade).
 
 **Atelier installé et première série livrée sur `develop`.** [Backlog actif](auto-clothing/05-ATELIER-TENUES.md) · [Reproduction et limites](HANDOFF.md) · [Journal](CHATGPT_PROJECT_HISTORY.md)

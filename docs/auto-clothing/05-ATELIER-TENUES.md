@@ -105,6 +105,8 @@ La quatrième étude en pied a été approuvée. Préserver la petite coupe à b
 
 ## Répartition entre le skill et les outils
 
+**Variante sur une silhouette déjà montée, 20 décembre 2026.** Le skill détermine si les contours restent dans la zone des maillages et choisit les repères. La [commande material](../../skills/live2d-outfit/references/formats.md#variante-de-texture-sur-le-même-rig) vérifie les quatre entrées et réemploie le rig existant. Critères vérifiés sur Jade en poses fixes et dans le lecteur WebGL avec un même modèle en mémoire. L’application hôte gère l’accès à une matière privée, la disparition du choix et la restauration de la dernière tenue publique.
+
 Le skill comprend la demande, choisit les opérations et juge le dessin. Les outils exécutent les opérations reproductibles. Les noms ci-dessous désignent les futures commandes de `tools/wardrobe/`. Seul `preflight.py` est exécutable aujourd’hui.
 
 | Étape | Entrée et résultat vérifiable |

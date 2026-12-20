@@ -14,6 +14,10 @@ Pars du modèle et du brief du propriétaire. Livre les sources éditables, le m
 - Pose ensemble les seules questions qui changent réellement le résultat. Exemples utiles selon le cas « Quelle pièce souhaites-tu garder avec cette veste ? », « Jusqu’où doit tomber l’ourlet ? ». Pour une demande vague, propose une coupe avec une hypothèse simple. Si le propriétaire te laisse choisir, annonce les choix importants et avance. Résous toi-même les chemins, les paramètres et les dépendances. Une validation des dessins ne prouve aucune recette en animation.
 - Préserve visage, proportions, oreilles, coiffures, expressions, gestes et réglages. Travaille sur une copie de la source autorisée. Avec seulement un MOC3, établis l’inventaire accessible et demande le CMO3 si le montage en dépend. Garde les références privées en local.
 
+## Choisir une variante à rig constant
+
+Si le dessin fourni reprend la silhouette et les déformations d’un état existant, examine la [commande material](references/formats.md#variante-de-texture-sur-le-même-rig). Elle recale les panneaux sur une seule page exportée et conserve le MOC3. Vérifie que le dessin ne sort pas de la couverture disponible. Garde les variantes locales hors des paquets publics et teste leur retrait quand la source disparaît.
+
 ## Exécuter avec peu de contexte
 
 Depuis le dossier de ce skill, lance `python -B scripts/outfit.py`. Chaque commande renvoie une seule ligne JSON. Utilise `--report CHEMIN_NEUF` avant la sous-commande pour garder les détails sur disque. Ne verse ni XML, ni atlas, ni inventaire intégral dans le chat. Si le lanceur manque de dépendances, lis [le guide opératoire](references/atelier.md).

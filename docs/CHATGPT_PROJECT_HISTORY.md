@@ -1,5 +1,14 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 20 décembre 2026 · Variante sur un rig existant
+
+Résumé partiel des décisions de la suite du chat. Pas d’heures individuelles disponibles pour tout le lot. Les images, le paramétrage du poste et les essais figuratifs restent privés.
+
+- **Utilisateur** · Fournit un dessin et demande de le raccorder au rig actuel. Souhaite pouvoir changer la ressource à l’avenir. Réserve cette variante au poste concerné.
+- **Assistant** · Mesure les repères et vérifie que les maillages couvrent la nouvelle matière. Crée la commande `material` et compare les raccords dans le moteur natif. Conserve les dessins et les paquets personnels hors du Lab.
+- **Utilisateur** · Précise après clarification qu’une déconnexion ou un fichier absent doit masquer ce choix. Le menu appartient à l’application cliente.
+- **Assistant** · Isole la fabrication dans le Lab et les contrôles de disponibilité dans l’application. Les essais sur un autre avatar et la vérification des animations restent différés.
+
 ## 20 décembre 2026 · Retoucher une partie du dessin
 
 Relevé partiel de la suite de la conversation, sans horaires individuels ni ressources personnelles. Le journal de Jade conserve les décisions propres au personnage.

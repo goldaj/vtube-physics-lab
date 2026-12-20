@@ -12,7 +12,7 @@ from descriptor import inspect
 from factory import prepare, verify
 from pattern import brief_report, catalogue, compose, plan, revise
 from quality import material_check, read, require
-from runtime_pack import stage
+from runtime_pack import material, stage
 from trace_panels import scan
 from vts_pack import bundle, save, validate
 
@@ -58,6 +58,12 @@ def parser():
     runtime.add_argument("raw", type=Path)
     runtime.add_argument("folder", type=Path)
     runtime.add_argument("--tag", required=True, help="Short release identifier, e.g. outfits-v1")
+    alt = actions.add_parser("material", help="Register one alternate texture on an existing rig")
+    alt.add_argument("mapping", type=Path)
+    alt.add_argument("layout", type=Path)
+    alt.add_argument("art", type=Path)
+    alt.add_argument("folder", type=Path)
+    alt.add_argument("--manifest", type=Path)
     pack = actions.add_parser("vts")
     pack.add_argument("folder", type=Path)
     pack.add_argument("--manifest", type=Path)
@@ -85,7 +91,7 @@ def run(a):
         p = read(path)
     if action in ("render", "verify"):
         require(a.core and a.core.is_file(), "Provide --core or set WARDROBE_CORE")
-    if action in ("render", "verify", "vts"):
+    if action in ("render", "verify", "vts", "material"):
         if action == "render" and a.layers:
             require(not a.manifest, "Select a raw pattern or an exported manifest")
             manifest = path.parent/p["model"]
@@ -150,6 +156,8 @@ def run(a):
         data = verify(path, a.folder, manifest, a.core, runtime=not a.raw)
         return {**data["export"], "kind": data["kind"], "physics": data["package"]["physicsGroups"],
                 "motions": sum(data["package"]["motions"].values())}, data
+    elif action == "material":
+        data = material(manifest, a.layout, a.mapping, a.art, a.folder)
     elif action == "runtime":
         data = stage(path, a.raw.resolve(strict=True), a.folder, a.tag)
         return {k: data[k] for k in ("manifest", "moc", "files", "pages", "physicsGroups")}, data

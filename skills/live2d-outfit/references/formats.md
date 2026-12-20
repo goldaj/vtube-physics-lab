@@ -68,6 +68,38 @@ Le PNG doit être à côté du patron, aux dimensions exactes de la feuille et d
 
 Le brief facultatif désigne un état existant qui utilise tous les panneaux choisis. Garde des noms distincts pour le PNG de retouche, le patron de travail et le CMO3. Compare les bords sous les bras et les raccords du vêtement sur `render --layers`. Un cadrage de même taille peut décaler le dessin. Ajuste alors les `rows` ou la transformation sur la copie. Si l’alpha fait varier les cellules visibles, le maillage peut changer même à placement d’atlas identique. Reconstruis puis contrôle l’export dans le Core.
 
+## Variante de texture sur le même rig
+
+Utilise `material` si la silhouette, les UV, le paramètre, les déformateurs et les ordres de dessin conviennent déjà. Pour une nouvelle découpe ou des pièces qui dépassent, reprends plutôt le patron avec `compose` ou `revise`. Garde le dessin fourni et le dossier de fabrication hors des dépôts quand le modèle doit rester local.
+
+```powershell
+python -B scripts/outfit.py material $recalage $calques $dessin $nouveauDossier --manifest $modele
+python -B scripts/outfit.py render $preuve --manifest $variante --state $etat
+```
+
+`$calques` est le `layers.json` issu de la fabrication de cette page. `$variante` désigne le manifeste du même nom dans le nouveau dossier. Le fichier de recalage suit ce format, illustré par un exemple synthétique. Remplacer les empreintes par les 64 chiffres hexadécimaux SHA-256 des fichiers d’entrée.
+
+```json
+{
+  "version": 1, "page": 2,
+  "mocSha256": "<MOC3>", "layoutSha256": "<layers.json>",
+  "textureSha256": "<atlas exporté>", "artSha256": "<dessin PNG>",
+  "clear": ["Insigne"],
+  "maps": [{
+    "pieces": ["Manteau"],
+    "rows": [[20, 15, 30, 25, 70, 65], [90, 87, 28, 22, 72, 71]],
+    "bias": [0, 0, 0], "fade": [20, 24, 86, 90]
+  }]
+}
+```
+
+- `page` est l’indice dans `FileReferences.Textures` à partir de zéro. Les empreintes lient le plan à sa géométrie et au dessin.
+- Chaque ligne commence par la hauteur sur la feuille de découpe puis la hauteur correspondante sur le dessin. Les paires suivantes donnent les abscisses sur la feuille puis sur le dessin. Placer les mêmes repères de gauche à droite sur chaque ligne et couvrir les raccords. Les deux séries de coordonnées sont croissantes. L’outil interpole entre repères et prolonge le bord aux extrémités.
+- Chaque panneau apparaît une seule fois. `clear` retire les accessoires explicitement énumérés. `bias` ajuste les trois canaux de couleur pour harmoniser deux sources. Les parties échantillonnées doivent être opaques. Un fond blanc peut entrer dans le cadre. Vérifier les contours au rendu.
+- `fade` dose la couleur et `opacity` atténue la couverture avec quatre hauteurs. La première paire règle la montée de zéro à un et la seconde le retour à zéro. Sans ces options, l’outil applique la nouvelle couleur sur l’alpha de la page d’origine.
+
+La commande produit un dossier autonome, sans écraser un dossier existant. Seule la page désignée change. Tester l’état donneur au repos et en appui avec les deux coiffures utiles. Une application qui monte cette page à la demande doit remettre sa texture initiale en quittant l’état. Le manifeste ne crée aucune entrée de menu à lui seul.
+
 ## Contrats de sortie
 
 `BodyRigDescriptor` sépare `observed`, `declared` et `unavailable`. Le `FitPlan` contient la fiche, les panneaux, les donneurs, les visibilités et les coutures. `layers.json` contient les fichiers, placements et empreintes. `rig.json` récapitule sommets et formes clés. `receipt.json` sert à la reprise. Le `RenderReport` rassemble les mesures post-export avec la portée de la vérification. Pour intégrer le catalogue à une application, garder les ID persistants et transmettre uniquement leur valeur entière avant l’évaluation du modèle. Prévoir un repli pour une version antérieure.
