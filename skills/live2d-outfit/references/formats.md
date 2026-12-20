@@ -56,6 +56,15 @@ Structure indicative avec des coordonnées fictives. Pour chaque pièce, choisis
 - `transform` indique échelle X, échelle Y, translation X et translation Y vers le canevas. Une pièce peut redéfinir la transformation. `rig.shear` est une paire [pente, ligne pivot] dans l’image. `rig.pin` est en pixels du **canevas**. `rig.cell` contrôle la taille de grille, de 3 à 128 pixels. Un nombre plus petit densifie le maillage. Vérifier la marge d’atlas après chaque ajout.
 - Déclare les bons raccords dans `seams`. Une nouvelle feuille recouvrant toutes les anciennes pièces du dessin indique un mauvais découpage. Examine visuellement les raccords même si les aires de contact sont positives. Consigne une demande de nouveau déformateur en l’absence de donneur. Les clés et la physique existantes sont conservées.
 
+## Partager la base avec la tenue initiale
+
+Consulte `pieces` pour savoir quels membres existent déjà. Pour une nouvelle tenue, privilégie leur réemploi via `reuse`. Quand le dessin de départ comporte un membre et un accessoire fusionnés, la première séparation requiert un nouvel export.
+
+- Dans le patron, liste dans `rig.replaced` les seuls identifiants de `original` dont le dessin doit disparaître de tous les états. Chaque pièce d’origine reste disponible pour transmettre ses déformations.
+- Chaque remplaçant indique ce `donor` et ajoute `0` à `show`. Un bras commun peut avoir `[0, 1, 2]`. Une jambe `[0, 1]` peut porter un soulier `[0]` ou un pied nu `[1]`. Place les pièces du même donneur côte à côte dans l’ordre de dessin. Vérifie le raccord sous le vêtement avec `seams`.
+- L’atelier refuse le double affichage et le retrait sans remplaçant. À l’export, il contrôle l’ordre initial en regroupant les pièces consécutives du même donneur. Les profils qui omettent `replaced` gardent le rendu initial.
+- Si l’ombre d’une mèche est imprimée sur la peau, délimite sa réserve avec `underpaint`. Le seuil facultatif `edge.minAnchor` de 0 à 255 écarte les sources trop sombres sur le canal `relativeTo` sans agrandir la zone de correction. Préserve l’ombre naturelle du menton.
+
 ## Retouche de panneaux existants
 
 Utilise `revise` pour une correction locale d'un dessin. Un exemple avec la veste et son fermoir sur une même feuille est donné ci-dessous.

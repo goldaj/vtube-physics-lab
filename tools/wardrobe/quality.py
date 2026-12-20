@@ -12,7 +12,7 @@ from PIL import Image
 
 from core_review import CoreModel
 from cubism_document import checked
-from rig import lattice
+from rig import lattice, replacements
 
 
 def sha(path):
@@ -40,7 +40,8 @@ def state_at(events, instant, default=0):
 
 def expected_pieces(pattern):
     spec = pattern["rig"]
-    plan = {key: [0] for key in spec["original"]}
+    retired = set(replacements(pattern).values())
+    plan = {key: [] if key in retired else [0] for key in spec["original"]}
     n = len(spec["selector"]["states"])
     for layer in pattern["layers"]:
         key, shows = layer["id"], layer["rig"]["show"]
@@ -136,6 +137,8 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
     rig = spec["rig"]
     plan = expected_pieces(spec)
     selector = rig["selector"]["id"]
+    slots = replacements(spec)
+    retired = set(slots.values())
     states = rig["selector"]["states"]
     refs = read(manifest)["FileReferences"]
     ref = read(original)["FileReferences"]
@@ -197,14 +200,16 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
             for name, a in baseline.items():
                 b = ds[name]
                 if not state or name not in plan:
-                    require(a.opacity == b.opacity and a.texture == b.texture and
+                    require((name in retired or a.opacity == b.opacity) and a.texture == b.texture and
                             np.allclose(a.uvs, b.uvs, atol=1e-6) and
                             not attachment_errors(a.positions, b.positions),
                             "Reference changed "+name)
             visible_old = [m.name for m in sorted(baseline.values(), key=lambda x: x.order) if m.opacity]
             visible_new = [m.name for m in sorted(ds.values(), key=lambda x: x.order) if m.opacity]
             if not state:
-                require(visible_old == visible_new, "Original render order changed")
+                # A continuous donor can split into adjacent parts (e.g. leg and shoe).
+                order = [k for k, _ in itertools.groupby(slots.get(name, name) for name in visible_new)]
+                require(visible_old == order, "Original render order changed")
         for a, b in itertools.permutations(range(len(states)), 2):
             events = [(0, a), (1, b)]
             for t in (0, 1, 2):
@@ -232,7 +237,7 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
                         previous = before[d.name]
                         require(not attachment_errors(d.positions, previous.positions),
                                 f"Pose changed {title}/{d.name}")
-                        if not state or d.name not in plan:
+                        if (not state and d.name not in retired) or d.name not in plan:
                             require(abs(previous.opacity-d.opacity) < 1e-5, "Pose opacity "+d.name)
                     elif d.opacity > 1e-5:
                         ratios = area_ratio(d.positions, meshes[d.name].positions, d.triangles)

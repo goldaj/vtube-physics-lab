@@ -97,13 +97,24 @@ def transfer(canvas_points, local_neutral, target_points, local_forms, tolerance
     return result
 
 
+def replacements(pattern):
+    """Only explicitly retired meshes may lend their slot in the default outfit."""
+    spec = pattern["rig"]
+    retired = spec.get("replaced", [])
+    slots = {p["id"]: p["rig"].get("donor") for p in pattern["layers"] if 0 in p["rig"]["show"]}
+    if (len(retired) != len(set(retired)) or not set(retired) <= set(spec["original"])
+            or set(retired) != set(slots.values())):
+        raise ValueError("New panel in preserved state or missing replacement")
+    return slots
+
+
 def rig_grid(doc, node, donor, selector, states, show, local=None, draw=None):
     """Append the discrete channel as the slowest dimension. Preserve all old keyforms."""
     from wardrobe_adapter import grid_block, binding_block, set_array
 
     new = local is not None
     old_grid, bindings, order, forms, _ = grid_info(doc, donor)
-    if not show or not set(show) <= set(range(states)):
+    if (new and not show) or not set(show) <= set(range(states)):
         raise ValueError("Invalid visibility plan")
     if len(field(node, "_morphTargets")):
         raise ValueError(f"Unsupported morph target on {member_id(node)}")
@@ -157,6 +168,7 @@ def build(source, folder, output, psd_dir="."):
         raise ValueError("Use a new .cmo3 output path")
     spec = json.loads((folder/"layers.json").read_text("utf-8"))
     cfg = spec["rig"]
+    replaced = set(replacements(spec).values())
     selector = cfg["selector"]
     states = len(selector["states"])
     if spec["version"] != 1 or not 2 <= states <= 16 or len(set(selector["states"])) != states:
@@ -197,8 +209,9 @@ def build(source, folder, output, psd_dir="."):
                                              donor=rig["donor"], show=rig["show"])
     for name in cfg["original"]:
         mesh = doc.meshes[name]
-        count = rig_grid(doc, mesh, mesh, guid, states, [0])
-        summary["pieces"][name] = dict(forms=count, show=[0])
+        show = [] if name in replaced else [0]
+        count = rig_grid(doc, mesh, mesh, guid, states, show)
+        summary["pieces"][name] = dict(forms=count, show=show)
     summary["output"] = doc.save(output)
     return summary
 

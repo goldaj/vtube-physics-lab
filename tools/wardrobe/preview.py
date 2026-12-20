@@ -10,14 +10,13 @@ from PIL import Image
 
 from cubism_document import checked
 from core_review import CoreModel, Drawable, render, with_bg
-from rig import lattice
+from rig import lattice, replacements
 
 
 def fit(meshes, folder, pattern, index, state, drawable):
     entries = {m.name: m for m in meshes}
-    if state:
-        for name in pattern["rig"]["original"]:
-            entries[name].opacity = 0.0
+    for name in pattern["rig"]["original"] if state else set(replacements(pattern).values()):
+        entries[name].opacity = 0.0
     for layer in pattern["layers"]:
         rig = layer["rig"]
         if state not in rig["show"]:

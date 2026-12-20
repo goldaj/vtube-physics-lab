@@ -67,6 +67,24 @@ test('packing preserves order, eight transparent pixels per side, no collisions,
   assert.throws(()=>pack(items,32),/Atlas full/);
 });
 
+test('reconstruction excludes dark donors without replacing the shadow outside the mask', t => {
+  const folder=fs.mkdtempSync(path.join(os.tmpdir(),'wardrobe-'));
+  t.after(()=>fs.rmSync(folder,{recursive:true,force:true}));
+  const art=swatch();
+  for(let y=4;y<12;y++) art.data[4*(y*20+5)+1]=26;
+  const image=PNG.sync.write(art);
+  fs.writeFileSync(path.join(folder,'swatch.png'),image);
+  const sheet={id:'Sheet',file:'swatch.png',sha256:hash(image),transform:[1,1,0,0],
+    edge:{channel:0,relativeTo:1,limit:0,radius:0,minAnchor:90},
+    underpaint:[[[4,6,9],[11,6,9]]],pieces:[{...panel,holes:[]}]};
+  const dest=path.join(folder,'output');
+  const result=build({version:1,rig:{selector:{id:'ParamLook'}},atlasSize:256,sheets:[sheet]},folder,dest);
+  const [x,y]=result.layers[0].rect;
+  const layer=PNG.sync.read(fs.readFileSync(path.join(dest,'Panel.png')));
+  assert.equal(pixel(layer,6-x,7-y,1),99);
+  assert.equal(pixel(layer,5-x,7-y,1),26);
+});
+
 test('deterministic PSD, declared layers and atlas from a synthetic swatch', t => {
   const folder=fs.mkdtempSync(path.join(os.tmpdir(),'wardrobe-'));
   t.after(()=>fs.rmSync(folder,{recursive:true,force:true}));

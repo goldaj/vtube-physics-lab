@@ -140,6 +140,19 @@ class Pattern(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Stale"):
             plan(self.profile)
 
+    def test_default_outfit_shares_only_declared_replacements(self):
+        data = read(self.profile)
+        data["rig"]["replaced"] = ["Mesh"]
+        with self.assertRaisesRegex(ValueError, "missing replacement"):
+            plan(self.profile, profile=data)
+        for panel in data["sheets"][0]["pieces"]:
+            panel["rig"]["show"].insert(0, 0)
+        self.assertEqual(plan(self.profile, profile=data)["visibility"],
+                         {"Mesh": [], "A": [0, 1], "B": [0, 1]})
+        panel["rig"]["donor"] = "Other"
+        with self.assertRaisesRegex(ValueError, "preserved"):
+            plan(self.profile, profile=data)
+
     def test_piece_can_reuse_registration_with_a_pinned_revision(self):
         baseline = plan(self.profile)
         image = self.root/"revision.png"

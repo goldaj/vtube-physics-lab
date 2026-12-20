@@ -1,5 +1,14 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 20 décembre 2026 · Membres partagés avec la tenue de départ
+
+Synthèse partielle des échanges disponibles, sans horaires individuels. Captures, données locales, identifiants et sorties d’outils exclus.
+
+- **Utilisateur** · Met les propositions d’hiver en attente, signale les bras mal raccordés, des lacunes sous les manches et des ombres sous les cheveux. Demande une passe sur les quatre tenues en limitant les essais.
+- **Assistant** · Corrige les zones de recouvrement et les couleurs sous les mèches. Envisage d’abord un lissage séparé pour la robe verte.
+- **Utilisateur** · Propose de reprendre les bases communes aussi sur la robe verte.
+- **Assistant** · Partage les bras, dissocie les pieds et souliers, ajoute la substitution explicite de pièces de la tenue initiale au patron et contrôle leur ordre dans l’export natif.
+
 ## 20 décembre 2026 · Raccord du décolleté et harmonisation
 
 Synthèse partielle de la suite du chat, sans horaires individuels reconstitués. Exclusion des captures, des identifiants privés et des essais techniques bruts.

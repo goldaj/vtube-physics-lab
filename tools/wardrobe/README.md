@@ -1,5 +1,7 @@
 # Atelier de tenues Live2D
 
+Pour donner les mêmes bras ou jambes à la tenue initiale et aux suivantes, voir [le partage de la base](../../skills/live2d-outfit/references/formats.md#partager-la-base-avec-la-tenue-initiale). `pieces` distingue les éléments d’origine encore visibles et les nouveaux panneaux réutilisables.
+
 [Skill de Codex](../../skills/live2d-outfit/SKILL.md) · [Formats du patron](../../skills/live2d-outfit/references/formats.md) · [Guide de fabrication et d’export](../../skills/live2d-outfit/references/atelier.md) · [Backlog](../../docs/auto-clothing/05-ATELIER-TENUES.md)
 
 Pour une tenue, indique le modèle et décris la silhouette. Par exemple, « $live2d-outfit, crée pour Jade une robe de scène noire avec jupe évasée, liseré et ceinture grenat, manches bouffantes et broche argentée. Conserve ses deux coiffures. » Le skill interprète la demande, réunit les ambiguïtés utiles, produit ou adapte le dessin avec l’outil d’illustration autorisé et s’appuie sur les commandes locales pour les opérations répétitives.

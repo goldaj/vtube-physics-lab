@@ -114,8 +114,7 @@ def plan(profile_path, *, profile=None):
             require(type(binding["order"]) is int and 0 <= binding["order"] <= 1000, "Invalid order "+key)
             require(type(binding.get("cell", 16)) is int and 3 <= binding.get("cell", 16) <= 128,
                     "Invalid mesh spacing "+key)
-            require(0 not in binding["show"] and len(set(binding["show"])) == len(binding["show"]),
-                    "New panel in preserved state or repeated visibility "+key)
+            require(len(set(binding["show"])) == len(binding["show"]), "Repeated visibility "+key)
             panels.append({"id": key, "sheet": sheet["id"], "registration": piece.get("transform", sheet["transform"]),
                            **binding})
     visibility = expected_pieces({"rig": rig, "layers": [{"id": row["id"], "rig": row} for row in panels]})

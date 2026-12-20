@@ -74,7 +74,8 @@ function underpaint(im, regions, edge) {
     if(edge) {
       // Extend the explicit perimeter by a few pixels for residual antialiasing.
       // Accept samples inside a caller-defined chroma range.
-      const {channel,relativeTo,limit,radius}=edge;
+      const {channel,relativeTo,limit,radius,minAnchor=0}=edge;
+      check(Number.isInteger(minAnchor) && minAnchor>=0 && minAnchor<=255,'Invalid anchor threshold');
       check([channel,relativeTo].every(c=>[0,1,2].includes(c)) &&
         Number.isInteger(radius) && radius>=0 && radius<=24,'Invalid edge tolerance');
       let front=masked.slice();
@@ -94,7 +95,10 @@ function underpaint(im, regions, edge) {
     const anchors=new Map();
     const boundary=q=>{
       if(values.has(q)) return values.get(q);
-      if(edge && data[q+edge.channel]-data[q+edge.relativeTo]<edge.limit) return null;
+      // Cast shadows can have the same chroma as the exposed material. Exclude
+      // them as colour donors without growing the mask across a natural outline.
+      if(edge && (data[q+edge.channel]-data[q+edge.relativeTo]<edge.limit ||
+          data[q+edge.relativeTo]<(edge.minAnchor??0))) return null;
       const sample=data.subarray(q,q+4);
       anchors.set(q,sample);
       return sample;

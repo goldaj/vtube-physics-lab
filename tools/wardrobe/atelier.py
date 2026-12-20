@@ -131,7 +131,8 @@ def run(a):
         seams = [[a, b] for a, b, i in fitted["seams"] if index == i]
         data = {"version": 1, "type": "GarmentDescriptor", "state": a.state,
                 "panels": panels, "seams": seams, "regions": rig["regions"],
-                "original": rig["original"] if index == 0 else [], "reuse": [p["id"] for p in panels]}
+                "original": [key for key in rig["original"] if index in fitted["visibility"][key]],
+                "reuse": [p["id"] for p in panels]}
         return {"state": a.state, "reuse": data["reuse"], "original": data["original"],
                 "seams": len(seams)}, data
     if action in ("compose", "revise"):
