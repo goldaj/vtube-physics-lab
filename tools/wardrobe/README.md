@@ -1,5 +1,7 @@
 # Atelier de tenues Live2D
 
+Pour [animer un pan de tissu](../../skills/live2d-outfit/references/formats.md#animer-un-pan-de-tissu) sur un donneur au repos, `rig.sway` crée trois formes pilotées par un paramètre existant. `verify` compare le mouvement mesuré sur l’export au déplacement attendu et renvoie le maximum par pièce dans `swayPx`. Il contrôle aussi les attaches fixes et la géométrie aux deux extrêmes.
+
 Le réglage [`rig.limbFit`](../../skills/live2d-outfit/references/formats.md#ajuster-un-membre-continu) permet d’ajuster un bras et sa main sur un maillage continu tout en maintenant la couture du haut. Le patron conserve les proportions validées pour les prochaines tenues. Les points du PSD restent dans leur repère source.
 
 Utiliser la [fiche de diagnostic](../../skills/live2d-outfit/references/raccords.md) en préparant la coupe. La commande `impact AVANT/layers.json APRES/layers.json --only ID` limite une retouche à un état et indique les déplacements d’atlas. Omettre `--only` pour identifier les tenues à contrôler après une correction de la base. Pour une manche ajustée, [déclarer la marge extérieure et le resserrement éventuel](../../skills/live2d-outfit/references/formats.md#ajuster-un-bord-à-un-membre). Les sorties `edgePx` de `layers` et de `verify` indiquent les extrêmes observés.

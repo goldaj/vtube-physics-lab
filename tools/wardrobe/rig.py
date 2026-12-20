@@ -168,7 +168,28 @@ def replacements(pattern):
     return slots
 
 
-def rig_grid(doc, node, donor, selector, states, show, local=None, draw=None):
+def sway_offsets(points, zones):
+    """Full-stroke displacements in canvas pixels, with smooth, pinned borders."""
+    def weight(axis, limits):
+        a, b, c, d = map(float, limits)
+        if not (np.isfinite([a, b, c, d]).all() and a < b <= c < d):
+            raise ValueError("Invalid sway envelope")
+        u = np.clip(np.minimum((axis-a)/(b-a), (d-axis)/(d-c)), 0, 1)
+        return u*u*(3-2*u)
+
+    delta = np.zeros_like(points, dtype=float)
+    for zone in zones:
+        shift = np.asarray(zone["delta"], dtype=float)
+        if shift.shape != (2,) or not np.isfinite(shift).all():
+            raise ValueError("Invalid sway displacement")
+        intensity = weight(points[:, 0], zone["x"]) * weight(points[:, 1], zone["y"])
+        delta += intensity[:, None]*shift
+    if not np.any(delta):
+        raise ValueError("Sway does not reach this panel")
+    return delta
+
+
+def rig_grid(doc, node, donor, selector, states, show, local=None, draw=None, sway=None):
     """Append the discrete channel as the slowest dimension. Preserve all old keyforms."""
     from wardrobe_adapter import grid_block, binding_block, set_array
 
@@ -189,6 +210,22 @@ def rig_grid(doc, node, donor, selector, states, show, local=None, draw=None):
         target.attrib.update({"xs.n": "keyformGridSource", "xs.ref": grid_id})
     if new:
         bindings = [doc.clone(b, {ident(old_grid): grid_id}) for b in bindings]
+    if sway:
+        # A panel can follow its parent's motion and borrow an existing physics output.
+        # Put the stroke before the selector, leaving all other bindings untouched.
+        if not new or bindings or len(forms) != 1 or len(local) != 3:
+            raise ValueError("Sway needs a donor with a single rest form")
+        parameter = doc.params[sway]
+        keys = tuple(float(field(parameter, n).text) for n in ("minValue", "defaultValue", "maxValue"))
+        if not keys[0] < keys[1] < keys[2]:
+            raise ValueError("Sway needs a neutral value between its limits")
+        extra, index = doc.alloc()
+        binding = ET.fromstring(binding_block(grid_ref=grid_id, binding_ref=extra, binding_idx=index,
+                                             parameter_ref=ref(parameter, "guid"), keys=keys))
+        doc.add(binding)
+        bindings.append(binding)
+        order = [(i,) for i in range(3)]
+        forms = forms * 3
     bind_id, idx = doc.alloc()
     doc.add(ET.fromstring(binding_block(grid_ref=grid_id, binding_ref=bind_id, binding_idx=idx,
                                        parameter_ref=selector, keys=tuple(float(i) for i in range(states)))))
@@ -258,12 +295,22 @@ def build(source, folder, output, psd_dir="."):
         # Apply nonlinear fitting only to the keyforms, never to the source sampling grid.
         reference = registered_points(row, pts, material=True)
         replace_geometry(node, reference.ravel(), uv.ravel(), tri.ravel(), edges.ravel())
-        _, _, _, forms, rest = grid_info(doc, donor)
-        local = transfer(positions(donor), positions(forms[rest]), canvas_pts, [positions(f) for f in forms],
-                         pin=rig.get("pin"))
+        _, bindings, _, forms, rest = grid_info(doc, donor)
+        sway = None
+        if "sway" in rig:
+            sway = rig["sway"]["parameter"]
+            if bindings or len(forms) != 1 or sway not in doc.params or "pin" in rig:
+                raise ValueError("Invalid sway donor or control on "+row["id"])
+            delta = sway_offsets(canvas_pts, rig["sway"]["zones"])
+            strokes = np.vstack((canvas_pts-delta, canvas_pts, canvas_pts+delta))
+            local = np.split(transfer(positions(donor), positions(forms[rest]), strokes,
+                                      [positions(forms[rest])])[0], 3)
+        else:
+            local = transfer(positions(donor), positions(forms[rest]), canvas_pts, [positions(f) for f in forms],
+                             pin=rig.get("pin"))
         if not np.isfinite(local).all():
             raise ValueError(f"Non-finite geometry on {row['id']}")
-        count = rig_grid(doc, node, donor, guid, states, rig["show"], local, rig["order"])
+        count = rig_grid(doc, node, donor, guid, states, rig["show"], local, rig["order"], sway)
         summary["pieces"][row["id"]] = dict(vertices=len(pts), triangles=len(tri), forms=count,
                                              donor=rig["donor"], show=rig["show"])
     for name in cfg["original"]:

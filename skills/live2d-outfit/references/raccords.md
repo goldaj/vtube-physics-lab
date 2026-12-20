@@ -7,8 +7,15 @@ Ouvre la ligne qui correspond au travail du jour. Les choix artistiques de Jade 
 1. Repère la dernière référence validée et la tenue initiale dans le projet et son journal. Relève les proportions à cadrage constant, tête, épaules, poitrine, coudes, poignets, taille, genoux et chevilles. L’échelle de l’écran du téléphone dépend du zoom.
 2. Sur Jade, la robe verte donne le teint et le volume modeste de la poitrine. Utilise la base actuelle pour les membres. La référence Local autorisée peut guider les proportions et les volumes sur le poste. Garde ses fichiers, aperçus et réglages hors du dépôt, de l’APK et des services externes. Utilise les références publiques validées si elle est indisponible.
 3. Distingue la peau visible, les vêtements remplacés, les accessoires et les parties cachées à compléter. Demande uniquement les choix esthétiques encore ouverts. Si le propriétaire veut approuver le dessin avant fabrication, attends sa validation. Un dessin validé fixe la coupe et la matière. Conserve les bras, les mains, le visage et le rig déjà approuvés.
-   Pour Jade, les deux bras v56 partagés par les quatre apparences sont la référence. La distance verticale entre l’épaule et le poignet vaut 94 % de celle de la v55 et chaque main est à 90 % sur ses deux axes. Ces valeurs sont déjà appliquées. Sur une manche longue, reprends la position actuelle du coude et du poignet, même si la source de dessin contient encore les anciennes proportions.
+   Pour Jade, les deux bras v56 partagés par les tenues sont la référence. La distance verticale entre l’épaule et le poignet vaut 94 % de celle de la v55 et chaque main est à 90 % sur ses deux axes. Ces valeurs sont déjà appliquées. Sur une manche longue, reprends la position actuelle du coude et du poignet, même si la source de dessin contient encore les anciennes proportions.
 4. Si un chronométrage est demandé, relève l’heure et la mesure de consommation accessible juste après validation, puis à la fin de la fabrication, du rig et des mouvements demandés. Exclus l’intégration applicative. Indique toute mesure indisponible sans extrapoler un pourcentage.
+
+## Gilet et pantalon ample
+
+- Sépare le revers de manche arrière de l’avant. Utilise le même donneur de bras pour les deux. Contrôle les deux poignets avec un appui latéral. La marge de 29 à 36 pixels observée sur la maille ample de Jade v57 dépend de sa coupe. La dentelle gothique a une marge beaucoup plus étroite.
+- Prolonge la matière sous les coutures du col et des hanches. Un triangle de fond visible entre deux pièces demande une réserve sous la pièce mobile. Rattache chaque jambe et chaque chausson au bon côté du modèle en tenant compte de la symétrie à l’écran.
+- Sur une veste ouverte, délimite les deux pans séparément pour conserver le tombé du centre. Le ruban a sa propre zone mobile sous son attache. [Contrôle les extrêmes dans le MOC3](formats.md#animer-un-pan-de-tissu).
+- En cas de redistribution de l’atlas, vérifie les identifiants, les rectangles source et le contenu des pièces réutilisées. Recalcule les variantes privées sur la nouvelle page avec la nouvelle carte avant de les activer.
 
 ## Diagnostic par symptôme
 

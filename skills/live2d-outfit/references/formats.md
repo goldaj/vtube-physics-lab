@@ -106,6 +106,27 @@ Extrait du `rig` de la manche située à gauche sur le dessin de Jade. Le [guide
 - `layers` et `check` mesurent les masques assemblés. `verify` vérifie aussi l’ordre et la géométrie exportée, puis relève les extrêmes dans `edgePx` en suivant le déplacement vertical moyen du panneau sur les poses déclarées. Une forte rotation ou un membre croisé se contrôle visuellement. Les limites s’appliquent aux seules bandes déclarées.
 - `impact AVANT/layers.json APRES/layers.json` compare par identifiant les empreintes des panneaux, leur placement, leur rig et leurs états. L’ajout d’un état qui réemploie le même panneau ne modifie pas les états précédents. `repacked` compte les déplacements d’atlas séparément. `--only ID` refuse les changements de dessin, de visibilité ou de géométrie dans une autre tenue. Un recalage privé reste à contrôler séparément.
 
+## Animer un pan de tissu
+
+`piece.rig.sway` lie une partie du maillage à un paramètre existant. Ce réglage convient à un ourlet ou à un cordon. Le donneur a une seule forme au repos, sans liaison directe ni `pin`. Son parent peut suivre le buste. Choisis pour le tissu un paramètre distinct de ceux qui déplacent déjà ce parent. Conserve les donneurs articulés pour les manches et le pantalon.
+
+Extrait du cordon de Jade, exprimé en pixels du canevas posé.
+
+```json
+{
+  "sway": {
+    "parameter": "ParamJadeSkirtSway",
+    "zones": [
+      {"x": [1780, 1852, 1995, 2058], "y": [1935, 2220, 2234, 2342], "delta": [11, -0.8]}
+    ]
+  }
+}
+```
+
+Chaque axe comporte quatre bornes `a < b <= c < d`. Le poids passe progressivement de zéro à un entre a et b, reste à un jusqu’à c puis retombe à zéro en d. Les poids des deux axes se multiplient. Les déplacements des zones s’additionnent. Laisse les points de couture hors des zones mobiles. Le rig crée trois clés aux valeurs minimale, de repos et maximale du paramètre, avec les déplacements opposé, nul et indiqué. Le choix discret de tenue reste indépendant.
+
+Vérifie que la physique ou un mouvement existant entraîne ce paramètre. L’essayage sur calques sert au placement. Sur le MOC3, `verify` vérifie les deux courses, les points fixes et l’orientation des triangles. `swayPx` indique le déplacement maximal mesuré par pièce. Ces courses forcées ne mesurent pas l’amplitude habituelle du suivi en direct.
+
 ## Retouche de panneaux existants
 
 Utilise `revise` pour une correction locale d'un dessin. Un exemple avec la veste et son fermoir sur une même feuille est donné ci-dessous.

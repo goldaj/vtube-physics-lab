@@ -12,7 +12,7 @@ from PIL import Image
 
 from core_review import CoreModel, Drawable, raster_mesh
 from cubism_document import checked
-from rig import lattice, registered_points, replacements
+from rig import lattice, registered_points, replacements, sway_offsets
 
 
 def sha(path):
@@ -217,6 +217,33 @@ def material_check(folder):
             "minOverlapPx": min(seams.values(), default=0), "atlasHash": pattern["atlas"]["sha256"]}
 
 
+def measure_sway(model, layers, meshes, selector):
+    """Check both strokes and pinned vertices on the delivered mesh, without rasterizing."""
+    groups = {}
+    for layer in layers:
+        rig = layer["rig"]
+        if "sway" in rig:
+            sway = rig["sway"]
+            rest = meshes[layer["id"]].positions
+            delta = sway_offsets(rest, sway["zones"])
+            for state in rig["show"]:
+                groups.setdefault((sway["parameter"], state), {})[layer["id"]] = delta
+    result = {}
+    for (param, state), panels in groups.items():
+        i = model.param_ids.index(param)
+        for sign, value in ((-1, model.param_min[i]), (1, model.param_max[i])):
+            posed, _ = model.drawables({selector: state, param: value})
+            current = {d.name: d for d in posed}
+            for name, shift in panels.items():
+                d, rest = current[name], meshes[name].positions
+                require(d.opacity > .99 and not attachment_errors(d.positions, rest + sign * shift),
+                        f"Unexpected sway or moved attachment {name} at {param}={value}")
+                require((area_ratio(d.positions, rest, d.triangles) > 0).all(), "Flipped panel "+name)
+                distance = float(np.linalg.norm(d.positions - rest, axis=1).max())
+                result[name] = round(max(distance, result.get(name, 0)), 3)
+    return result
+
+
 def measure_export(folder: Path, manifest: Path, original: Path, core: Path, poses=None):
     """Load both models with an installed Cubism Core. Test only fixed states and changes."""
     spec = read(folder/"layers.json")
@@ -349,7 +376,9 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
                         ratio_min = min(ratio_min, float(ratios.min()))
                         ratio_max = max(ratio_max, float(ratios.max()))
                 pose_frames += 1
+    sway = measure_sway(m, spec["layers"], meshes, selector)
     return {"modelSha256": sha(moc), "meshes": len(m.names), "parameters": len(m.param_ids), "edgePx": margins,
+            "swayPx": sway,
             "poseFrames": pose_frames, "areaRatios": [round(ratio_min, 5), round(ratio_max, 5)],
             "states": len(states)*len(hair_values), "eventFrames": steps, "pages": page+1,
             "maxPositionErrorPx": round(max_pt, 5), "maxUvErrorPx": round(max_uv, 5)}

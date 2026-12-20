@@ -17,7 +17,7 @@ from factory import prepare
 from pattern import brief_report, catalogue, compose, plan
 from quality import (area_ratio, attachment_errors, edge_margin, material_check, read, seam_area, sha,
                      state_at, visibility_errors)
-from rig import lattice, registered_points, transfer
+from rig import lattice, registered_points, sway_offsets, transfer
 from runtime_pack import stage
 from trace_panels import components, scan, simplify
 from vts_pack import bundle, validate
@@ -83,6 +83,16 @@ class Geometry(unittest.TestCase):
         layer["rig"]["taper"][3] = 1
         with self.assertRaisesRegex(ValueError, "Invalid taper"):
             registered_points(layer, points)
+
+    def test_local_sway_keeps_the_upper_attachment_and_sides_stationary(self):
+        zone = dict(x=[1, 3, 5, 7], y=[5, 7, 9, 11], delta=[6, -2])
+        points = np.array([[4, 4], [4, 6], [3, 8], [1, 8], [7, 9], [5, 11]])
+        np.testing.assert_allclose(sway_offsets(points, [zone]),
+                                   [[0, 0], [3, -1], [6, -2], [0, 0], [0, 0], [0, 0]])
+        with self.assertRaisesRegex(ValueError, "does not reach"):
+            sway_offsets(points+30, [zone])
+        with self.assertRaisesRegex(ValueError, "envelope"):
+            sway_offsets(points, [dict(zone, y=[3, 3, 4, 7])])
 
     def test_limb_adjustment_preserves_cuff_sampling_and_hand_shape(self):
         fit = dict(rootY=10, lockY=40, ramp=10, joint=[30, 110], blendY=90,

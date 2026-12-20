@@ -11,6 +11,8 @@ Pour une trace de cheveu sur la peau ou une différence de teint, comparer les �
 
 ## Réutiliser les corrections acquises
 
+Pour une tenue longue, relève les attaches sur la silhouette de référence. Sur Jade, utilise Local sur le poste quand il est disponible. Ne transmets au dessin que les références publiques autorisées. Prévois le tissu caché sous les épaules, les revers et la taille. Pour un pan libre ou un cordon, [réutilise une sortie de physique](references/formats.md#animer-un-pan-de-tissu) et contrôle `swayPx` dans le modèle exporté. Distingue les pièces qui ont bougé dans l’atlas de celles qui changent d’apparence. Recale les variantes de matière après une réorganisation de la texture.
+
 Pour les proportions, pars du modèle livré et de son patron à jour. Jade v56 a déjà les [bras et mains ajustés](references/formats.md#ajuster-un-membre-continu) dans les panneaux communs. Garde ces réglages tels quels pour chaque nouvelle tenue, y compris si le dessin de référence ou le PSD vient d’une version antérieure. Relève les extrémités de manches, les poignets et les doigts sur le rendu du rig. Si une nouvelle correction corporelle est demandée, propose un avant/après à pose et échelle constantes puis attends le feu vert demandé avant la fabrication.
 
 Consulte la [fiche de coupe et de raccords](references/raccords.md) avant de définir le patron ou pour diagnostiquer un défaut. Applique les choix de Jade uniquement à son profil. Pour un autre avatar, pars de ses propres références. Garde la dernière version validée de chaque zone et identifie les tenues qui la partagent avec `pieces`.

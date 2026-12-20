@@ -1,5 +1,13 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 20 décembre 2026 · Tenue d’hiver de Jade
+
+Journal partiel des décisions du fil accessible. Les réponses sont résumées par rôle. Les images, données privées et compteurs de compte restent hors de ce dépôt.
+
+- **Utilisateur** · Après validation des bras et mains, choisit la tenue d’hiver avec gilet sauge. Demande de supprimer les ornements encerclés, de reprendre les proportions sur la silhouette locale et de mesurer uniquement la fabrication, le rig et les mouvements.
+- **Assistant** · Retire le motif entre les boutons et les feuilles sur les chaussons. Conserve la fleur de la poche. Mesure les attaches localement et trace douze pièces. Ferme les jours aux épaules et aux hanches au deuxième essayage. Réutilise les mains et le raccord du cou.
+- **Assistant** · Ajoute des zones de déplacement pilotées par une sortie physique existante. Vérifie les poses et le modèle exporté, clôt la mesure avant intégration et communique le temps et la variation du quota en précisant l’arrondi. Le contrôle automatisé des deux courses est ensuite ajouté à l’atelier. L’essai sur un autre avatar reste différé.
+
 ## 20 décembre 2026 · Longueur des bras et taille des mains
 
 Synthèse partielle du fil accessible. Pas d’heures individuelles reconstituées. Les images et données personnelles restent hors du dépôt.
