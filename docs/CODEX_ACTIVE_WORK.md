@@ -1,5 +1,7 @@
 # Point de départ · 20 décembre 2026
 
+**Jade v56.** La [base des bras et des mains](../skills/live2d-outfit/references/formats.md#ajuster-un-membre-continu) intègre le réglage de proportions approuvé. Utiliser le rendu v56 ou son successeur pour repérer les poignets et le bout des doigts. Les seules pièces modifiées sont les deux bras communs. Les mesures de la dentelle après export sont inchangées par rapport à la v55. Le test de géométrie vérifie la zone fixe, le poignet, l’échelle de la main et la grille source.
+
 **Prochain vêtement** · Partir de la [fiche de raccords](../skills/live2d-outfit/references/raccords.md) et du [bilan v52 à v55](auto-clothing/05-ATELIER-TENUES.md#bilan-du-pilote). Préserver les parties approuvées, identifier les pièces partagées, et contrôler les bandes de tissu ajustées avant puis après export. `impact --only gothic` a limité la dernière correction à deux manches et au bord du corsage. L’atelier conserve les UV lors du resserrement sur le rig. L’essai réel a porté sur Jade. L’hiver reste au stade des propositions en attente de choix.
 
 **Membres partagés.** Le [patron](../skills/live2d-outfit/references/formats.md#partager-la-base-avec-la-tenue-initiale) peut remplacer des pièces explicitement désignées dans l’état initial. Jade v54 partage ses bras et sépare les souliers des jambes. Les contrôles ciblés du patron et de la réserve de couleur passent. L’export livré par l’atelier conserve l’ordre par donneur et les 53 paramètres de Jade. Le dessin et les données de l’avatar restent hors de ce dépôt.

@@ -11,6 +11,8 @@ Pour une trace de cheveu sur la peau ou une différence de teint, comparer les �
 
 ## Réutiliser les corrections acquises
 
+Pour les proportions, pars du modèle livré et de son patron à jour. Jade v56 a déjà les [bras et mains ajustés](references/formats.md#ajuster-un-membre-continu) dans les panneaux communs. Garde ces réglages tels quels pour chaque nouvelle tenue, y compris si le dessin de référence ou le PSD vient d’une version antérieure. Relève les extrémités de manches, les poignets et les doigts sur le rendu du rig. Si une nouvelle correction corporelle est demandée, propose un avant/après à pose et échelle constantes puis attends le feu vert demandé avant la fabrication.
+
 Consulte la [fiche de coupe et de raccords](references/raccords.md) avant de définir le patron ou pour diagnostiquer un défaut. Applique les choix de Jade uniquement à son profil. Pour un autre avatar, pars de ses propres références. Garde la dernière version validée de chaque zone et identifie les tenues qui la partagent avec `pieces`.
 
 Vérifie les deux côtés de chaque bord ajusté sur le membre complet. Pour les poignets ou brides ajustés, déclare une marge `edgeFit` adaptée à la coupe. Examine `edgePx` dans `layers` puis `verify`. Vérifie la portée réelle avec `impact AVANT.json APRES.json --only ID` pour une correction limitée à une tenue. Pour une base commune, omets `--only` et contrôle chaque état touché, y compris les variantes privées concernées.

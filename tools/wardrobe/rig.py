@@ -37,6 +37,43 @@ def lattice(alpha, cell):
     return np.array(list(vertices), dtype=float), np.array(triangles), np.array(sorted(edges))
 
 
+def fit_limb(pos, fit, name):
+    """Fit a downward limb in rest-canvas coordinates, keeping its upper attachment fixed."""
+    try:
+        root, lock, ramp, blend, length, tip = (float(fit[k]) for k in
+            ("rootY", "lockY", "ramp", "blendY", "lengthScale", "tipScale"))
+        cx, joint = map(float, fit["joint"])
+        slope = float(fit.get("axisSlope", 0))
+        drift = [tuple(map(float, s)) for s in fit.get("drift", [])]
+        valid = (np.isfinite([root, lock, ramp, blend, length, tip, cx, joint, slope]).all()
+                 and root <= lock <= blend < joint and 0 < ramp <= joint-lock
+                 and length > 0 and tip > 0
+                 and all(np.isfinite([a,b,d]).all() and lock <= a < b <= joint for a,b,d in drift))
+    except (ValueError, KeyError, TypeError):
+        valid = False
+    if not valid:
+        raise ValueError("Invalid limbFit "+name)
+    # Integrate a linear ramp in compression to avoid a kink at the cuff.
+    rate = (1-length)*(joint-root)/(joint-lock-ramp/2)
+    if rate >= 1:
+        raise ValueError("Folded limbFit "+name)
+    x, y = pos.T
+    u = np.clip(y-lock, 0, ramp)
+    dy = rate*(u*u/(2*ramp) + np.clip(y-lock-ramp, 0, joint-lock-ramp))
+    dy += np.maximum(0, y-joint)*(1-tip)
+
+    def ease(a, b):
+        t = np.clip((y-a)/(b-a), 0, 1)
+        return t*t*(3-2*t)
+
+    # Beyond the joint, use one uniform scale for the entire hand or foot.
+    axis = cx + slope*np.minimum(y-joint, 0)
+    dx = (tip-1)*ease(blend, joint)*(x-axis)
+    for start, end, shift in drift:
+        dx += shift*ease(start, end)
+    return np.column_stack((x+dx, y-dy))
+
+
 def registered_points(layer, points, *, material=False):
     """Place source vertices on the canvas. Preserve the upper attachment of a tapered panel."""
     sx, sy, tx, ty = layer["canvas"]
@@ -55,6 +92,8 @@ def registered_points(layer, points, *, material=False):
         if "shear" in rig:
             rate, origin = rig["shear"]
             pos[:, 0] += (origin - y) * sx * rate
+    if "limbFit" in rig and not material:
+        pos = fit_limb(pos, rig["limbFit"], layer["id"])
     return pos
 
 

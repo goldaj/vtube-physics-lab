@@ -65,6 +65,25 @@ Consulte `pieces` pour savoir quels membres existent déjà. Pour une nouvelle t
 - L’atelier refuse le double affichage et le retrait sans remplaçant. À l’export, il contrôle l’ordre initial en regroupant les pièces consécutives du même donneur. Les profils qui omettent `replaced` gardent le rendu initial.
 - Si l’ombre d’une mèche est imprimée sur la peau, délimite sa réserve avec `underpaint`. Le seuil facultatif `edge.minAnchor` de 0 à 255 écarte les sources trop sombres sur le canal `relativeTo` sans agrandir la zone de correction. Préserve l’ombre naturelle du menton.
 
+## Ajuster un membre continu
+
+`piece.rig.limbFit` s’applique à un membre qui descend sur le canevas de repos. Les valeurs sont exprimées en pixels de ce canevas après placement du panneau. L’éditeur garde la grille de texture d’origine. Les positions ajustées servent à l’aperçu, aux raccords et à la construction des formes du rig. L’exemple décrit le côté gauche de l’image de Jade r21 v56.
+
+```json
+{
+  "rootY": 1260, "lockY": 1615, "ramp": 120,
+  "joint": [1342, 2475], "lengthScale": 0.94,
+  "blendY": 2170, "tipScale": 0.90, "axisSlope": -0.32,
+  "drift": [[1615, 1915, 3], [1870, 2475, 11]]
+}
+```
+
+- `rootY` et `joint` repèrent le départ et le centre du poignet d’origine. `lengthScale` donne le rapport des hauteurs entre ces deux repères. Toute la zone au-dessus de `lockY` reste fixe. La compression augmente progressivement sur la hauteur `ramp`. Le Lab refuse une inversion du membre.
+- Entre `blendY` et le poignet, la largeur converge en douceur vers `tipScale`, autour de la pente locale `axisSlope` (écart horizontal par pixel vertical). La main entière est ensuite réduite uniformément autour du poignet.
+- Chaque entrée facultative de `drift` est un triplet début Y, fin Y, déplacement horizontal signé. Les déplacements progressifs s’additionnent. Pour le côté droit de Jade, le poignet est à X 2500, la pente vaut 0,32 et les déplacements valent −3 puis −11. Relever chaque côté sur le modèle concerné.
+
+Toujours repartir du dessin d’origine avec le patron courant. Si une nouvelle base intègre déjà la retouche dans ses pixels, recalibrer les repères avant de réutiliser le réglage. Mesurer les manches ajustées avec `edgeFit` et consulter `impact` sans filtre de tenue pour une base partagée. Les matériaux privés qui utilisent la même géométrie suivent le nouveau rig après recalage local.
+
 ## Ajuster un bord à un membre
 
 Extrait du `rig` de la manche située à gauche sur le dessin de Jade. Le [guide des raccords](raccords.md) précise comment choisir les valeurs sur une nouvelle coupe.

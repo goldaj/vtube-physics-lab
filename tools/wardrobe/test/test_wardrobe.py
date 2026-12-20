@@ -84,6 +84,21 @@ class Geometry(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid taper"):
             registered_points(layer, points)
 
+    def test_limb_adjustment_preserves_cuff_sampling_and_hand_shape(self):
+        fit = dict(rootY=10, lockY=40, ramp=10, joint=[30, 110], blendY=90,
+                   lengthScale=.94, tipScale=.9, axisSlope=-.3, drift=[[55, 110, 2]])
+        row = {"id": "arm", "canvas": [2, 2, 10, 10], "rig": {"limbFit": fit}}
+        src = np.array([[10, 0], [10, 15], [10, 50], [5, 65], [15, 65]])
+        np.testing.assert_allclose(registered_points(row, src, material=True), src * 2 + 10)
+        np.testing.assert_allclose(registered_points(row, src),
+                                   [[30, 10], [30, 40], [32, 104], [23, 131], [41, 131]])
+        fit["lengthScale"] = .1
+        with self.assertRaisesRegex(ValueError, "Folded limbFit"):
+            registered_points(row, src)
+        fit["joint"] = [30, 40]
+        with self.assertRaisesRegex(ValueError, "Invalid limbFit"):
+            registered_points(row, src)
+
     def test_contact_alone_does_not_prove_a_cuff_fits(self):
         limb = ((40, 100), np.full((16, 20), 255))
         cuff = ((38, 104), np.full((10, 24), 255))

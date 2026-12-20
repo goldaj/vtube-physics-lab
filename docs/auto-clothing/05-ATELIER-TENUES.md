@@ -4,6 +4,8 @@
 
 ## Bilan du pilote
 
+**20 décembre · v56 validée sur proposition visuelle.** Le [réglage d’un membre continu](../../skills/live2d-outfit/references/formats.md#ajuster-un-membre-continu) conserve le haut de manche, ajuste la longueur des bras et redimensionne chaque main au poignet. Les deux pièces communes de Jade ont été modifiées une seule fois. La comparaison de la pose neutre exportée avec l’avant/après donne un écart inférieur à 0,001 pixel du canevas pour les deux maillages. Les textures et le reste de la silhouette sont identiques. Réutiliser les mesures du modèle livré pour les prochaines manches et les gants.
+
 **20 décembre · v52 à v55.** Les [retours de coupe et de matière](../../skills/live2d-outfit/references/raccords.md) font partie du skill et le [format de contrôle des bords](../../skills/live2d-outfit/references/formats.md#ajuster-un-bord-à-un-membre) fait partie du patron. Appliquer les contrôles utiles à la prochaine tenue de Jade avant de reprendre l’essai sur un autre humanoïde.
 
 | Retour observé | Correction retenue | Réemploi au prochain vêtement |

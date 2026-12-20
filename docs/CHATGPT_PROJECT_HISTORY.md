@@ -1,5 +1,14 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 20 décembre 2026 · Longueur des bras et taille des mains
+
+Synthèse partielle du fil accessible. Pas d’heures individuelles reconstituées. Les images et données personnelles restent hors du dépôt.
+
+- **Utilisateur** · Valide le raccord de dentelle et demande une proposition avant/après avec les bras légèrement plus courts et les mains plus petites pour les quatre tenues, après clôture du lot manches.
+- **Assistant** · Compare la silhouette du modèle v55 au réglage proposé, à pose et cadrage constants. Garde les épaules et les manches fixes. Raccourcit de 6 % de l’épaule au poignet et réduit les mains de 10 % sur les deux axes.
+- **Utilisateur** · « Ok nickel, fait ça, c'est validé de mon côté. »
+- **Assistant** · Applique le réglage aux deux panneaux communs et vérifie les positions exportées par rapport à la proposition. Ajoute `limbFit` à l’atelier et précise dans le skill que cette réduction est déjà intégrée aux proportions de Jade v56.
+
 ## 20 décembre 2026 · Ajustement des manches et transmission au skill
 
 Suite partielle du fil accessible. Pas d’horaires individuels disponibles. Captures et données de production privées exclues.

@@ -190,7 +190,7 @@ def material_check(folder):
         require(not any((mask[0].any(), mask[-1].any(), mask[:, 0].any(), mask[:, -1].any())),
                 "Cropped opaque edge "+name)
         # Work in reference canvas pixels so differently scaled panels are comparable.
-        if "taper" in p["rig"] or "shear" in p["rig"]:
+        if {"taper", "shear", "limbFit"}.intersection(p["rig"]):
             pts, tri, _ = lattice(mask, p["rig"].get("cell", 16))
             uv = pts / [w, h]
             uv[:, 1] = 1 - uv[:, 1]
