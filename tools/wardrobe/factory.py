@@ -59,6 +59,8 @@ def prepare(profile_path, dest, adapter=None):
         save(folder/"fit.json", fitted)
         result = {"panels": report["panels"], "seams": report["seams"], "sheets": report["documents"],
                   "states": len(fitted["catalogue"]), "plan": fitted["digest"]}
+        if report["edgePx"]:
+            result["edgePx"] = report["edgePx"]
         if adapter:
             cmo = folder/(spec["output"]+".cmo3")
             source = (profile_path.parent/spec["source"]).resolve(strict=True)

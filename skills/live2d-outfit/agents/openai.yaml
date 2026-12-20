@@ -1,4 +1,4 @@
 interface:
   display_name: "Atelier de tenues Live2D"
-  short_description: "Dessiner et monter des tenues sur un avatar Live2D"
+  short_description: "Créer et ajuster les tenues et raccords Live2D"
   default_prompt: "Utilise $live2d-outfit pour créer une nouvelle tenue de Jade à partir de ma description."

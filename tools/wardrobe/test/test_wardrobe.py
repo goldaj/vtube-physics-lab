@@ -15,9 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from atelier import parser, run
 from factory import prepare
 from pattern import brief_report, catalogue, compose, plan
-from quality import (area_ratio, attachment_errors, material_check, read, seam_area, sha,
+from quality import (area_ratio, attachment_errors, edge_margin, material_check, read, seam_area, sha,
                      state_at, visibility_errors)
-from rig import lattice, transfer
+from rig import lattice, registered_points, transfer
 from runtime_pack import stage
 from trace_panels import components, scan, simplify
 from vts_pack import bundle, validate
@@ -72,6 +72,32 @@ class Geometry(unittest.TestCase):
         self.assertEqual(seam_area(((0, 0), mask), ((2, 2), mask)), 1)
         self.assertEqual(seam_area(((0, 0), mask), ((3, 3), mask)), 0)
 
+    def test_taper_keeps_attachment_and_respects_the_source_origin(self):
+        layer = {"id": "puff", "rect": [100, 25, 30, 60], "canvas": [2, 3, 10, 4],
+                 "rig": {"taper": [35, 55, 120, .25]}}
+        points = np.array([[0, 0], [0, 20], [0, 30], [20, 45], [24, 50]])
+        np.testing.assert_allclose(registered_points(layer, points),
+                                   [[10, 4], [15, 64], [20, 94], [50, 139], [56, 154]])
+        np.testing.assert_allclose(registered_points(layer, points, material=True),
+                                   points * [2, 3] + [10, 4])
+        layer["rig"]["taper"][3] = 1
+        with self.assertRaisesRegex(ValueError, "Invalid taper"):
+            registered_points(layer, points)
+
+    def test_contact_alone_does_not_prove_a_cuff_fits(self):
+        limb = ((40, 100), np.full((16, 20), 255))
+        cuff = ((38, 104), np.full((10, 24), 255))
+        band = [105, 113]
+        for side in ("left", "right"):
+            self.assertEqual(edge_margin(cuff, limb, band, side, [0, 3], "sleeve"), [2, 2])
+            shifted = ((34, 104), cuff[1])
+            self.assertGreater(seam_area(shifted, limb), 0)
+            with self.assertRaisesRegex(ValueError, "Edge fit"):
+                edge_margin(shifted, limb, band, side, [0, 3], "sleeve")
+        cuff[1][4] = 0
+        with self.assertRaisesRegex(ValueError, "Missing material"):
+            edge_margin(cuff, limb, band, "left", [0, 3], "sleeve")
+
     def test_direct_events_seek_and_same_tick(self):
         events = [(1., 2), (2., 1), (2., 0)]
         self.assertEqual([state_at(events, t) for t in (0, 1, 1.99, 2., 1., 0)], [0, 2, 2, 0, 2, 0])
@@ -123,6 +149,27 @@ class Pattern(unittest.TestCase):
         self.assertFalse(brief_report(self.data, dict(self.brief, model="Other"))["ok"])
         self.assertEqual(brief_report(self.data, dict(self.brief, id="third"))["mode"], "new")
         self.assertFalse(brief_report(self.data, dict(self.brief, visibility="overlay"))["ok"])
+
+    def test_impact_distinguishes_sharing_repacking_and_redrawing(self):
+        source = self.root/"before.json"
+        target = self.root/"after.json"
+        piece = {"id": "arm", "sha256": "same-art", "atlas": [10, 10], "rig": {"show": [1]}}
+        data = {"rig": self.rig, "atlas": {"size": 256}, "layers": [piece]}
+        save(source, data)
+        data["rig"]["selector"]["states"].append("third")
+        piece["rig"]["show"].append(2)
+        piece["atlas"] = [20, 20]
+        save(target, data)
+        args = parser().parse_args(["impact", str(source), str(target), "--only", "third"])
+        summary, report = run(args)
+        self.assertEqual(summary, {"states": ["third"], "pieces": ["arm"], "repacked": 1})
+        self.assertEqual(report["repacked"], ["arm"])
+        piece["rig"]["taper"] = [40, 50, 20, .15]
+        save(target, data)
+        with self.assertRaisesRegex(ValueError, "Unexpected outfit changes second"):
+            run(args)
+        args.only = None
+        self.assertEqual(run(args)[1]["changed"]["arm"], ["second", "third"])
 
     def test_existing_source_art_and_states(self):
         original = plan(self.profile)

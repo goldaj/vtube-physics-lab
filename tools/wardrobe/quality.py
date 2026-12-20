@@ -10,9 +10,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from core_review import CoreModel
+from core_review import CoreModel, Drawable, raster_mesh
 from cubism_document import checked
-from rig import lattice, replacements
+from rig import lattice, registered_points, replacements
 
 
 def sha(path):
@@ -49,7 +49,47 @@ def expected_pieces(pattern):
                 f"Invalid or duplicate layer {key}")
         plan[key] = shows
     require(all(any(i in states for states in plan.values()) for i in range(n)), "Empty clothing state")
+    for layer in pattern["layers"]:
+        if "edgeFit" not in layer["rig"]:
+            continue
+        key, check = layer["id"], layer["rig"]["edgeFit"]
+        other = check["against"]
+        low, high = check["limits"]
+        a, b = check["band"]
+        require(other != key and other in plan and other not in spec["original"]
+                and set(plan[key]) <= set(plan[other])
+                and check["side"] in ("left", "right") and np.isfinite([low, high]).all() and low <= high
+                and type(a) is int and type(b) is int and 0 <= a < b <= spec["canvas"][1],
+                "Invalid edge fit "+key)
     return plan
+
+
+def impact(before, after, only=None):
+    """Compare two layer receipts without loading drawings or a Cubism session."""
+    spec, new = before["rig"], after["rig"]
+    states = new["selector"]["states"]
+    require(all(spec.get(k) == new.get(k) for k in ("sourceSha256", "canvas", "template", "original"))
+            and spec["selector"]["id"] == new["selector"]["id"]
+            and spec["selector"]["states"] == states[:len(spec["selector"]["states"])],
+            "Different base model or reordered states")
+    require(not only or only in states, "Unknown outfit")
+    old_plan, new_plan = expected_pieces(before), expected_pieces(after)
+    old_layers, layers = ({p["id"]: p for p in doc["layers"]} for doc in (before, after))
+    changed, moved = {}, []
+    for key in sorted(old_plan.keys() | new_plan.keys()):
+        a, b = old_layers.get(key, {}), layers.get(key, {})
+        if a and b and (a["atlas"] != b["atlas"] or before["atlas"]["size"] != after["atlas"]["size"]):
+            moved.append(key)
+        old, current = set(old_plan.get(key, [])), set(new_plan.get(key, []))
+        def appearance(p):
+            return (p.get("sha256"), p.get("canvas"), p.get("rect"),
+                    {k: v for k, v in p.get("rig", {}).items() if k not in ("show", "edgeFit")})
+        affected = old ^ current if appearance(a) == appearance(b) else old | current
+        if affected:
+            changed[key] = [states[i] for i in sorted(affected)]
+    touched = {state for group in changed.values() for state in group}
+    require(not only or touched <= {only}, "Unexpected outfit changes "+", ".join(sorted(touched-{only})))
+    return {"states": [s for s in states if s in touched], "changed": changed, "repacked": moved}
 
 
 def visibility_errors(plan, opacity, state):
@@ -85,6 +125,39 @@ def seam_area(first, second):
                                 (b[y-by:y-by+h, x-bx:x-bx+w] > 170)))
 
 
+def edge_margin(panel, under, band, side, limits, label):
+    """Signed extension of a fitted edge over an underlying limb, in model pixels."""
+    def spans(mask):
+        (x, y), pixels = mask
+        start, stop = band[0] - y, band[1] - y
+        require(0 <= start < stop <= len(pixels), "Band outside "+label)
+        occupied = pixels[start:stop] >= 128
+        require(occupied.any(axis=1).all(), "Missing material "+label)
+        return x + occupied.argmax(1), x + occupied.shape[1] - 1 - occupied[:, ::-1].argmax(1)
+
+    left, right = spans(panel)
+    inner_left, inner_right = spans(under)
+    require(np.all((left <= inner_right) & (right >= inner_left)), "Detached edge "+label)
+    gap = inner_left - left if side == "left" else right - inner_right
+    lo, hi = int(gap.min()), int(gap.max())
+    require(limits[0] <= lo and hi <= limits[1],
+            f"Edge fit {label} {side} {lo}..{hi}px, expected {limits[0]}..{limits[1]}px")
+    return [lo, hi]
+
+
+def mesh_mask(mesh, texture, band=None):
+    start = np.floor(mesh.positions.min(0)).astype(int)
+    end = np.ceil(mesh.positions.max(0)).astype(int)
+    if band is not None:
+        start[1], end[1] = band
+    shape = tuple((end - start)[::-1])
+    require(min(shape) > 0 and int(shape[0])*int(shape[1]) <= 32_000_000, "Invalid panel bounds")
+    item = raster_mesh(mesh, texture, np.r_[start, end], 1, shape)
+    require(item is not None, "Missing panel "+mesh.name)
+    x, y, rgba = item
+    return ((int(x+start[0]), int(y+start[1])), np.rint(rgba[..., 3]*255).astype(np.uint8))
+
+
 def material_check(folder):
     """Validate packed alpha, editable layers and named registration overlaps."""
     from psd_tools import PSDImage
@@ -117,9 +190,16 @@ def material_check(folder):
         require(not any((mask[0].any(), mask[-1].any(), mask[:, 0].any(), mask[:, -1].any())),
                 "Cropped opaque edge "+name)
         # Work in reference canvas pixels so differently scaled panels are comparable.
-        projected = Image.fromarray(mask).resize((max(1, round(w*sx)), max(1, round(h*sy))),
-                                                resample=Image.Resampling.NEAREST)
-        masks[name] = ((round(tx), round(ty)), np.asarray(projected))
+        if "taper" in p["rig"] or "shear" in p["rig"]:
+            pts, tri, _ = lattice(mask, p["rig"].get("cell", 16))
+            uv = pts / [w, h]
+            uv[:, 1] = 1 - uv[:, 1]
+            mesh = Drawable(name, registered_points(p, pts), uv, tri, 0, 1, 4, (), 0)
+            masks[name] = mesh_mask(mesh, np.broadcast_to(mask[..., None], (h, w, 4)))
+        else:
+            projected = Image.fromarray(mask).resize((max(1, round(w*sx)), max(1, round(h*sy))),
+                                                    resample=Image.Resampling.NEAREST)
+            masks[name] = ((round(tx), round(ty)), np.asarray(projected))
     require(not texture[~owners].any(), "Stray alpha outside packed panels")
     seams = {}
     for a, b, state in pattern["rig"].get("seams", []):
@@ -127,7 +207,13 @@ def material_check(folder):
         area = seam_area(masks[a], masks[b])
         require(area > 0, f"Open seam {a}/{b}")
         seams[a+"/"+b] = area
-    return {"documents": len(docs), "panels": len(masks), "seams": len(seams),
+    margins = {}
+    for layer in pattern["layers"]:
+        if fit := layer["rig"].get("edgeFit"):
+            key = layer["id"]
+            margins[key] = edge_margin(masks[key], masks[fit["against"]], fit["band"],
+                                       fit["side"], fit["limits"], key)
+    return {"documents": len(docs), "panels": len(masks), "seams": len(seams), "edgePx": margins,
             "minOverlapPx": min(seams.values(), default=0), "atlasHash": pattern["atlas"]["sha256"]}
 
 
@@ -175,10 +261,7 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
         actual = atlas[py:py+h, px:px+w]
         require(np.mean(np.abs(actual.astype(float)-alpha)) < 2, "Altered panel alpha "+name)
         pts, tri, _ = lattice(alpha, layer["rig"].get("cell", 16))
-        sx, sy, tx, ty = layer["canvas"]
-        expected = pts * [sx, sy] + [tx, ty]
-        rate, origin = layer["rig"].get("shear", (0, 0))
-        expected[:, 0] += (origin - layer["rect"][1] - pts[:, 1])*sx*rate
+        expected = registered_points(layer, pts)
         require(not attachment_errors(d.positions, expected), "Misregistered mesh "+name)
         actual_uv = (d.uvs * [1, -1] + [0, 1]) * spec["atlas"]["size"]
         uv_error = np.max(abs(actual_uv - pts - layer["atlas"]))
@@ -188,6 +271,24 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
             errors.append(name+":UV")
         require(len(d.triangles) == len(tri), "Changed topology "+name)
     require(not errors, "Registration "+", ".join(errors))
+    edge_checks = {p["id"]: p["rig"]["edgeFit"] for p in spec["layers"] if "edgeFit" in p["rig"]}
+    margins = {}
+
+    def measure_edges(current, state):
+        for name, fit in edge_checks.items():
+            if state not in plan[name]:
+                continue
+            garment, body = current[name], current[fit["against"]]
+            require(garment.order > body.order, "Inside-out edge "+name)
+            # Follow the panel vertically on a change of pose. Measure actual exported alpha.
+            shift = int(round(np.mean(garment.positions[:, 1] - meshes[name].positions[:, 1])))
+            band = [y+shift for y in fit["band"]]
+            surface = np.broadcast_to(atlas[..., None], (*atlas.shape, 4))
+            lo, hi = edge_margin(mesh_mask(garment, surface, band), mesh_mask(body, surface, band),
+                                 band, fit["side"], fit["limits"], name)
+            old_lo, old_hi = margins.get(name, (lo, hi))
+            margins[name] = [min(lo, old_lo), max(hi, old_hi)]
+
     steps = 0
     hair_values = rig.get("hairStates", [0])
     for hair in hair_values:
@@ -197,6 +298,7 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
             ds = {x.name: x for x in m.drawables({**params, selector: state})[0]}
             errors = visibility_errors(plan, {k: v.opacity for k, v in ds.items()}, state)
             require(not errors, f"Wrong visibility {hair}/{state}: {errors}")
+            measure_edges(ds, state)
             for name, a in baseline.items():
                 b = ds[name]
                 if not state or name not in plan:
@@ -232,6 +334,8 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
                 require(all(abs(applied[k]-v) < 1e-5 for k, v in params.items()), "Pose clamped "+title)
                 errors = visibility_errors(plan, {d.name: d.opacity for d in drawables}, state)
                 require(not errors, f"Pose visibility {title}: {errors}")
+                if edge_checks:
+                    measure_edges({d.name: d for d in drawables}, state)
                 for d in drawables:
                     if d.name in before:
                         previous = before[d.name]
@@ -245,7 +349,7 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
                         ratio_min = min(ratio_min, float(ratios.min()))
                         ratio_max = max(ratio_max, float(ratios.max()))
                 pose_frames += 1
-    return {"modelSha256": sha(moc), "meshes": len(m.names), "parameters": len(m.param_ids),
+    return {"modelSha256": sha(moc), "meshes": len(m.names), "parameters": len(m.param_ids), "edgePx": margins,
             "poseFrames": pose_frames, "areaRatios": [round(ratio_min, 5), round(ratio_max, 5)],
             "states": len(states)*len(hair_values), "eventFrames": steps, "pages": page+1,
             "maxPositionErrorPx": round(max_pt, 5), "maxUvErrorPx": round(max_uv, 5)}

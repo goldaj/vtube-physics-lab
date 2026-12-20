@@ -37,6 +37,27 @@ def lattice(alpha, cell):
     return np.array(list(vertices), dtype=float), np.array(triangles), np.array(sorted(edges))
 
 
+def registered_points(layer, points, *, material=False):
+    """Place source vertices on the canvas. Preserve the upper attachment of a tapered panel."""
+    sx, sy, tx, ty = layer["canvas"]
+    rig = layer["rig"]
+    points = np.asarray(points, dtype=float)
+    pos = points * [sx, sy] + [tx, ty]
+    if "taper" in rig or "shear" in rig:
+        left, top = layer["rect"][:2]
+        y = top + points[:, 1]
+        if "taper" in rig and not material:
+            start, end, pivot, amount = rig["taper"]
+            if not np.isfinite([start, end, pivot, amount]).all() or start >= end or not 0 <= amount < 1:
+                raise ValueError("Invalid taper "+layer["id"])
+            t = np.clip((y - start) / (end - start), 0, 1)
+            pos[:, 0] += (pivot - left - points[:, 0]) * sx * amount * t*t*(3 - 2*t)
+        if "shear" in rig:
+            rate, origin = rig["shear"]
+            pos[:, 0] += (origin - y) * sx * rate
+    return pos
+
+
 def positions(record):
     return np.fromstring(direct(record, "positions").text, sep=" ").reshape(-1, 2)
 
@@ -192,13 +213,12 @@ def build(source, folder, output, psd_dir="."):
         node = doc.mesh(template, row, donor)
         with Image.open(checked(folder, row)) as image:
             pts, tri, edges = lattice(np.asarray(image.getchannel("A")), int(rig.get("cell", 16)))
-        sx, sy, tx, ty = row["canvas"]
-        canvas_pts = pts * [sx, sy] + [tx, ty]
-        if "shear" in rig:
-            rate, origin = rig["shear"]
-            canvas_pts[:, 0] += (origin - row["rect"][1] - pts[:, 1]) * sx * rate
+        canvas_pts = registered_points(row, pts)
         uv = (pts + row["atlas"]) / spec["atlas"]["size"]
-        replace_geometry(node, canvas_pts.ravel(), uv.ravel(), tri.ravel(), edges.ravel())
+        # Cubism regenerates UVs from the editable mesh and its affine image transform.
+        # Apply nonlinear fitting only to the keyforms, never to the source sampling grid.
+        reference = registered_points(row, pts, material=True)
+        replace_geometry(node, reference.ravel(), uv.ravel(), tri.ravel(), edges.ravel())
         _, _, _, forms, rest = grid_info(doc, donor)
         local = transfer(positions(donor), positions(forms[rest]), canvas_pts, [positions(f) for f in forms],
                          pin=rig.get("pin"))

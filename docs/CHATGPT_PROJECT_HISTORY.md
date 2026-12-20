@@ -1,5 +1,14 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 20 décembre 2026 · Ajustement des manches et transmission au skill
+
+Suite partielle du fil accessible. Pas d’horaires individuels disponibles. Captures et données de production privées exclues.
+
+- **Utilisateur** · Valide presque tout sur la v54 et signale que les manches gothiques semblent désalignées avec les bras.
+- **Assistant** · Mesure chaque côté et conserve les bras communs. Resserrer le bord de dentelle suffit à rétablir la coupe.
+- **Utilisateur** · Demande de documenter tous les retours des retouches précédentes, de les prendre en compte dans le skill et d’adapter les outils pour les futures tenues.
+- **Assistant** · Relie le [bilan du pilote](auto-clothing/05-ATELIER-TENUES.md#bilan-du-pilote) au diagnostic de coupe. Ajoute la mesure des marges, le resserrement progressif et le contrôle de portée. Corrige la lecture des UV après un essai d’export rejeté.
+
 ## 20 décembre 2026 · Membres partagés avec la tenue de départ
 
 Synthèse partielle des échanges disponibles, sans horaires individuels. Captures, données locales, identifiants et sorties d’outils exclus.

@@ -1,5 +1,7 @@
 # Atelier de tenues Live2D
 
+Utiliser la [fiche de diagnostic](../../skills/live2d-outfit/references/raccords.md) en préparant la coupe. La commande `impact AVANT/layers.json APRES/layers.json --only ID` limite une retouche à un état et indique les déplacements d’atlas. Omettre `--only` pour identifier les tenues à contrôler après une correction de la base. Pour une manche ajustée, [déclarer la marge extérieure et le resserrement éventuel](../../skills/live2d-outfit/references/formats.md#ajuster-un-bord-à-un-membre). Les sorties `edgePx` de `layers` et de `verify` indiquent les extrêmes observés.
+
 Pour donner les mêmes bras ou jambes à la tenue initiale et aux suivantes, voir [le partage de la base](../../skills/live2d-outfit/references/formats.md#partager-la-base-avec-la-tenue-initiale). `pieces` distingue les éléments d’origine encore visibles et les nouveaux panneaux réutilisables.
 
 [Skill de Codex](../../skills/live2d-outfit/SKILL.md) · [Formats du patron](../../skills/live2d-outfit/references/formats.md) · [Guide de fabrication et d’export](../../skills/live2d-outfit/references/atelier.md) · [Backlog](../../docs/auto-clothing/05-ATELIER-TENUES.md)

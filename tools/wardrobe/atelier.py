@@ -11,7 +11,7 @@ import sys
 from descriptor import inspect
 from factory import prepare, verify
 from pattern import brief_report, catalogue, compose, plan, revise
-from quality import material_check, read, require
+from quality import impact, material_check, read, require
 from runtime_pack import material, retouch, stage
 from trace_panels import scan
 from vts_pack import bundle, save, validate
@@ -29,6 +29,10 @@ def parser():
     for name in ("inspect", "plan", "catalogue"):
         actions.add_parser(name)
     actions.add_parser("pieces").add_argument("state")
+    compare = actions.add_parser("impact", help="Find affected outfits from two layers.json files")
+    compare.add_argument("before", type=Path)
+    compare.add_argument("after", type=Path)
+    compare.add_argument("--only", metavar="STATE", help="Reject changes to other outfits")
     trace = actions.add_parser("scan")
     trace.add_argument("art", type=Path)
     trace.add_argument("--box", nargs=4, type=int, metavar=("X", "Y", "RIGHT", "BOTTOM"))
@@ -93,6 +97,10 @@ def run(a):
     action = a.action
     if a.report:
         require(not a.report.exists(), "Use a new report filename")
+    if action == "impact":
+        data = impact(read(a.before), read(a.after), a.only)
+        return {"states": data["states"], "pieces": list(data["changed"]),
+                "repacked": len(data["repacked"])}, data
     if action not in ("scan", "check", "check-vts"):
         require(a.profile, "Provide --profile or set WARDROBE_PROFILE")
         path = a.profile.resolve(strict=True)

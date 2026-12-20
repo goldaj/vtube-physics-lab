@@ -1,6 +1,6 @@
 ---
 name: live2d-outfit
-description: Concevoir, découper, ajuster et rigger une nouvelle tenue ou un accessoire sur un avatar humanoïde Live2D existant, depuis une description ou un dessin. Utiliser pour les vêtements de Jade, les patrons PSD, les changements exclusifs dans Cubism et les paquets VTube Studio. Préserve l’identité et les mouvements du modèle fourni.
+description: Créer, ajuster ou réparer une tenue sur un avatar humanoïde Live2D existant. Utiliser pour les vêtements de Jade, les raccords du corps, les manches, les ombres, les accessoires, les patrons PSD, le rig Cubism et les changements exclusifs dans VTube Studio.
 ---
 
 # Atelier de tenues Live2D
@@ -8,6 +8,12 @@ description: Concevoir, découper, ajuster et rigger une nouvelle tenue ou un ac
 Pars du modèle et du brief du propriétaire. Livre les sources éditables, le modèle exporté et des vues du résultat qu’il pourra juger. Adapte les étapes à la demande. Pour un simple avis de style, reste au stade du conseil. Un nouveau vêtement, une correction de coupe et un accessoire réutilisable n’exigent pas de reconstruire les mêmes éléments.
 
 Pour une trace de cheveu sur la peau ou une différence de teint, comparer les états à éclairage et cadrage identiques. Isoler la pièce commune avant de modifier les dessins. Suivre la [procédure de retouche sur rig livré](references/formats.md#corriger-une-couleur-sur-un-rig-livré) si seuls les pigments changent. Préserver la référence validée et contrôler chaque variante, y compris les matières chargées séparément.
+
+## Réutiliser les corrections acquises
+
+Consulte la [fiche de coupe et de raccords](references/raccords.md) avant de définir le patron ou pour diagnostiquer un défaut. Applique les choix de Jade uniquement à son profil. Pour un autre avatar, pars de ses propres références. Garde la dernière version validée de chaque zone et identifie les tenues qui la partagent avec `pieces`.
+
+Vérifie les deux côtés de chaque bord ajusté sur le membre complet. Pour les poignets ou brides ajustés, déclare une marge `edgeFit` adaptée à la coupe. Examine `edgePx` dans `layers` puis `verify`. Vérifie la portée réelle avec `impact AVANT.json APRES.json --only ID` pour une correction limitée à une tenue. Pour une base commune, omets `--only` et contrôle chaque état touché, y compris les variantes privées concernées.
 
 ## Cadrer sans répéter les questions
 

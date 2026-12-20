@@ -10,7 +10,7 @@ from PIL import Image
 
 from cubism_document import checked
 from core_review import CoreModel, Drawable, render, with_bg
-from rig import lattice, replacements
+from rig import lattice, registered_points, replacements
 
 
 def fit(meshes, folder, pattern, index, state, drawable):
@@ -24,11 +24,7 @@ def fit(meshes, folder, pattern, index, state, drawable):
         donor = entries[rig["donor"]]
         with Image.open(checked(folder, layer)) as img:
             points, triangles, _ = lattice(np.asarray(img.getchannel("A")), rig.get("cell", 16))
-        sx, sy, tx, ty = layer["canvas"]
-        pos = points * [sx, sy] + [tx, ty]
-        if "shear" in rig:
-            rate, origin = rig["shear"]
-            pos[:, 0] += (origin - layer["rect"][1] - points[:, 1]) * sx * rate
+        pos = registered_points(layer, points)
         uv = (points + layer["atlas"]) / pattern["atlas"]["size"]
         uv[:, 1] = 1 - uv[:, 1]
         meshes.append(drawable(layer["id"], pos, uv, triangles, index, 1, 4, (),

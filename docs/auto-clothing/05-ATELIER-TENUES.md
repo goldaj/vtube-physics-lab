@@ -4,6 +4,18 @@
 
 ## Bilan du pilote
 
+**20 décembre · v52 à v55.** Les [retours de coupe et de matière](../../skills/live2d-outfit/references/raccords.md) font partie du skill et le [format de contrôle des bords](../../skills/live2d-outfit/references/formats.md#ajuster-un-bord-à-un-membre) fait partie du patron. Appliquer les contrôles utiles à la prochaine tenue de Jade avant de reprendre l’essai sur un autre humanoïde.
+
+| Retour observé | Correction retenue | Réemploi au prochain vêtement |
+|---|---|---|
+| Parure en double, proportions et reflets | Petite coupe à fleurs validée, volume de la robe verte et tissu mat. Préserver les détails du dessin fourni. | Vérifier les silhouettes et les pièces masquées au début du dessin. |
+| Col trop carré, bijoux décalés et bras disproportionnés | Adoucir le col et placer les attaches sur le blanc des oreilles. Garder les membres validés. | Vérifier l’implantation au cadrage d’usage. |
+| Teint plus sombre, résidus de cheveux et taches sous les mèches | Refaire les réserves du buste et sélectionner les donneurs de couleur. | `underpaint`, `edge.minAnchor`, `tone`, contrôle des deux coiffures et des matières supplémentaires. |
+| Traits d’aisselle, bras incomplets, souliers coupés | Bras communs, jambes découvertes partagées, pieds et souliers séparés du dessin v3. | `rig.replaced`, `pieces`, `seams`, contrôle de la tenue initiale dans le Core. |
+| Manches trop larges après remplacement des bras | Resserrement progressif autour de la couture intérieure. Retirer le fragment de dentelle du corsage. | Contrôler chaque bord ajusté sur la pièce qui le porte et vérifier la portée par `impact`. |
+
+Le recouvrement seul laissait passer une manche décentrée. Sur la robe gothique, les médianes initiales étaient d’environ 59 et 41 pixels de canevas au bord extérieur. Dans l’export v55, les extrêmes de la bande contrôlée sont de 5 à 7 et de 5 à 6 pixels. Ces valeurs concernent cette coupe uniquement. Le contrôle des UV a aussi détecté une première déformation du motif lors de l’export. La forme ajustée et la grille de lecture de l’image sont désormais séparées.
+
 **Suite du 20 décembre · couleurs et réserves communes.** Deux traces sur un panneau partagé ont été identifiées à partir de trois tenues. Le pilote dispose d’une [retouche à géométrie constante](../../skills/live2d-outfit/references/formats.md#corriger-une-couleur-sur-un-rig-livré). Le patron déclare une correction sélective de couleur pour la base de peau. Elle se propage à la matière locale. Pour les prochains vêtements de Jade, comparer le teint de la peau exposée au rendu de la robe verte sous le même éclairage, puis vérifier les deux coiffures et l’absence de teinte sur le vêtement. Les essais sur un autre humanoïde et la recette complète des animations restent différés.
 
 Le périmètre actuel porte sur Jade. L’utilisateur a validé la dernière étude de la parure, les pieds nus, la robe verte initiale et le placement des bijoux dans la fourrure blanche. Il reporte la vérification des animations et l’essai sur une autre morphologie. Les essais fixes, les empreintes des fichiers liés et la sélection manuelle restent vérifiables.

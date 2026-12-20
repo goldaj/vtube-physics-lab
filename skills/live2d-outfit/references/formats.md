@@ -65,6 +65,28 @@ Consulte `pieces` pour savoir quels membres existent déjà. Pour une nouvelle t
 - L’atelier refuse le double affichage et le retrait sans remplaçant. À l’export, il contrôle l’ordre initial en regroupant les pièces consécutives du même donneur. Les profils qui omettent `replaced` gardent le rendu initial.
 - Si l’ombre d’une mèche est imprimée sur la peau, délimite sa réserve avec `underpaint`. Le seuil facultatif `edge.minAnchor` de 0 à 255 écarte les sources trop sombres sur le canal `relativeTo` sans agrandir la zone de correction. Préserve l’ombre naturelle du menton.
 
+## Ajuster un bord à un membre
+
+Extrait du `rig` de la manche située à gauche sur le dessin de Jade. Le [guide des raccords](raccords.md) précise comment choisir les valeurs sur une nouvelle coupe.
+
+```json
+{
+  "taper": [396, 450, 460, 0.303],
+  "edgeFit": {
+    "against": "JAD_R21_BARE_ARM_L",
+    "side": "left",
+    "band": [1522, 1559],
+    "limits": [0, 14]
+  }
+}
+```
+
+- `taper` est facultatif. En pixels du **dessin source**, indique les hauteurs de début et de fin, l’abscisse du pivot, puis la fraction de resserrement dans [0, 1[. La courbe progressive laisse intacte la zone du haut. La grille de lecture de la texture reste affine. Les formes du rig portent la déformation. Le contrôle UV après export détecte une grille de lecture déformée par erreur.
+- `edgeFit` est indépendant de `taper`. `against` désigne un autre panneau de l’atelier visible dans tous les états du vêtement. `side` vaut `left` ou `right` **dans l’image**. `band` utilise les ordonnées du **canevas du modèle**, borne supérieure exclue. Choisir une bande pleine du bord, entre les plis et l’extrémité irrégulière des festons. Les deux pièces doivent s’y rejoindre ligne par ligne.
+- `limits` indique les deux bornes incluses du dépassement signé, en pixels du modèle. Une valeur négative indique que le membre ressort. Vérifier séparément la marge de chaque côté en fonction du dessin et de son aisance. Ne pas appliquer les réglages de la dentelle à une manche ample.
+- `layers` et `check` mesurent les masques assemblés. `verify` vérifie aussi l’ordre et la géométrie exportée, puis relève les extrêmes dans `edgePx` en suivant le déplacement vertical moyen du panneau sur les poses déclarées. Une forte rotation ou un membre croisé se contrôle visuellement. Les limites s’appliquent aux seules bandes déclarées.
+- `impact AVANT/layers.json APRES/layers.json` compare par identifiant les empreintes des panneaux, leur placement, leur rig et leurs états. L’ajout d’un état qui réemploie le même panneau ne modifie pas les états précédents. `repacked` compte les déplacements d’atlas séparément. `--only ID` refuse les changements de dessin, de visibilité ou de géométrie dans une autre tenue. Un recalage privé reste à contrôler séparément.
+
 ## Retouche de panneaux existants
 
 Utilise `revise` pour une correction locale d'un dessin. Un exemple avec la veste et son fermoir sur une même feuille est donné ci-dessous.
