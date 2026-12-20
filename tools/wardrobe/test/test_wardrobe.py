@@ -250,6 +250,41 @@ class Pattern(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "page 0 changed"):
             stage(self.profile, native, self.root/"other", "new")
 
+    def test_retouch_uses_named_panels_and_a_fresh_public_page(self):
+        before, after = self.root/"before", self.root/"after"
+        prepare(self.profile, before)
+        original = sha(before/"atlas.png")
+        straight = [[0, 0], [255, 255]]
+        self.data["sheets"][0]["tone"] = {
+            "key": [1, 0, 0, 30, 50], "red": [[0, 0], [155, 175], [255, 255]],
+            "green": straight, "blue": straight,
+        }
+        save(self.profile, self.data)
+        prepare(self.profile, after)
+        (self.root/"sample.moc3").write_bytes(b"fixture")
+        manifest = self.root/"sample.model3.json"
+        save(manifest, {"FileReferences": {"Moc": "sample.moc3", "Textures": ["before/atlas.png"]}})
+        output = self.root/"result"
+        args = parser().parse_args(["--profile", str(self.profile), "retouch", str(before), str(after),
+                                    str(output), "A", "--manifest", str(manifest), "--tag", "test", "--page", "0"])
+        with self.assertRaisesRegex(ValueError, "changed panels"):
+            run(args)
+        self.assertFalse(output.exists())
+        args.pieces.append("B")
+        summary, _ = run(args)
+        self.assertEqual(sha(before/"atlas.png"), original)
+        self.assertEqual(sha(output/"sample.moc3"), sha(self.root/"sample.moc3"))
+        texture = read(output/manifest.name)["FileReferences"]["Textures"][0]
+        self.assertEqual(texture, f"mobile/test-{summary['sha256'][:10]}/atlas.png")
+        self.assertFalse((output/"before/atlas.png").exists())
+        self.assertEqual(set(summary["panels"]), {"A", "B"})
+        with Image.open(output/texture) as page, Image.open(before/"atlas.png") as old:
+            data, previous = np.array(page), np.array(old)
+            self.assertTrue(np.array_equal(data[:, :, 3], previous[:, :, 3]))
+            self.assertTrue(np.all(data[:, :, 0][data[:, :, 3] > 0] == 175))
+        with self.assertRaisesRegex(ValueError, "new destination"):
+            run(args)
+
     def test_material_uses_exact_rig_page_layout_and_drawing(self):
         manifest = self.root/"sample.model3.json"
         moc = self.root/"sample.moc3"

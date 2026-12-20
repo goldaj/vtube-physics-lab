@@ -1,5 +1,14 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 20 décembre 2026 · Raccord du décolleté et harmonisation
+
+Synthèse partielle de la suite du chat, sans horaires individuels reconstitués. Exclusion des captures, des identifiants privés et des essais techniques bruts.
+
+- **Utilisateur** · Valide le lot précédent puis signale deux traces vertes en parure sur deux coiffures. Soupçonne le même défaut sur Local et le constate sur la robe gothique.
+- **Assistant** · Isole la cause sur une pièce commune du buste et vérifie que les zones concernées sont identiques sur les variantes. Reprend les réserves de peau et compare les deux coiffures.
+- **Utilisateur** · Demande d’adoucir la différence de teint entre le visage et le corps. Précise que toutes les tenues sauf la robe verte doivent être corrigées.
+- **Assistant** · Prend la robe verte comme référence. Transmet la correction aux pièces communes et aux matières recalées, ajoute une vérification des panneaux affectés et garde la géométrie exportée.
+
 ## 20 décembre 2026 · Variante sur un rig existant
 
 Résumé partiel des décisions de la suite du chat. Pas d’heures individuelles disponibles pour tout le lot. Les images, le paramétrage du poste et les essais figuratifs restent privés.

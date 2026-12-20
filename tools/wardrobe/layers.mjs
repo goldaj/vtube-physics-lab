@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {PNG} from 'pngjs';
 import {writePsdBuffer} from 'ag-psd';
+import {tonePanel, toneTransform} from './tone.mjs';
 
 export const hash = data => createHash('sha256').update(data).digest('hex');
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
@@ -247,6 +248,7 @@ export function build(recipe, dir, out) {
     return hash(bytes);
   }
   for(const sheet of sheets) {
+    const adjust=toneTransform(sheet.tone);
     check(plainId.test(sheet.id), 'Invalid sheet id');
     const {im,digest}=source(path.resolve(dir,sheet.file),sheet.sha256);
     if(sheet.size) check(sheet.size[0]===im.width && sheet.size[1]===im.height,'Unexpected image dimensions');
@@ -272,6 +274,7 @@ export function build(recipe, dir, out) {
       ids.add(piece.id);
       const layer=cut(material(piece.art),piece,piece.alpha || sheet.alpha);
       const {x,y,im:part}=layer;
+      tonePanel(part,y,adjust);
       const [sx,sy,tx,ty]=piece.transform || sheet.transform;
       check([sx,sy,tx,ty].every(Number.isFinite)&&sx>0&&sy>0,'Missing sheet registration');
       const filename=piece.id+'.png';
@@ -285,7 +288,7 @@ export function build(recipe, dir, out) {
     const psdHash=save(psd,writePsdBuffer({width:im.width,height:im.height,imageData:merged,children},
       {generateThumbnail:false,noBackground:true}));
     save(sheet.id+'.preview.png',png(merged));
-    documents.push({id:sheet.id,file:psd,sha256:psdHash,source:digest,size:[im.width,im.height]});
+    documents.push({id:sheet.id,file:psd,sha256:psdHash,source:digest,size:[im.width,im.height],tone:sheet.tone});
   }
   const pos=pack(layers,atlasSize);
   const atlas=blank(atlasSize,atlasSize);

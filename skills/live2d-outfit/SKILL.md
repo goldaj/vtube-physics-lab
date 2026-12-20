@@ -7,6 +7,8 @@ description: Concevoir, découper, ajuster et rigger une nouvelle tenue ou un ac
 
 Pars du modèle et du brief du propriétaire. Livre les sources éditables, le modèle exporté et des vues du résultat qu’il pourra juger. Adapte les étapes à la demande. Pour un simple avis de style, reste au stade du conseil. Un nouveau vêtement, une correction de coupe et un accessoire réutilisable n’exigent pas de reconstruire les mêmes éléments.
 
+Pour une trace de cheveu sur la peau ou une différence de teint, comparer les états à éclairage et cadrage identiques. Isoler la pièce commune avant de modifier les dessins. Suivre la [procédure de retouche sur rig livré](references/formats.md#corriger-une-couleur-sur-un-rig-livré) si seuls les pigments changent. Préserver la référence validée et contrôler chaque variante, y compris les matières chargées séparément.
+
 ## Cadrer sans répéter les questions
 
 - Lis les consignes et le journal du projet, vérifie la branche, les changements en cours et les ressources réellement disponibles. Respecte les validations successives et le périmètre différé. Pour Jade, étudie avant chaque type de retouche le tutoriel approprié, celui du propriétaire en premier. Indique-lui le lien et le geste envisagé.

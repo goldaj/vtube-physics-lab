@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {PNG} from 'pngjs';
 import {hash} from './layers.mjs';
+import {toneTransform} from './tone.mjs';
 
 const requireThat = (ok, msg) => { if (!ok) throw new Error(msg); };
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
@@ -67,10 +68,13 @@ export function register(atlas,source,layout,recipe) {
     for(const id of spec.pieces) assign(id,{...spec,bias});
   }
   const pixels=Buffer.from(atlas.data);
+  const grades=new Map((layout.documents??[]).map(doc=>[doc.id,toneTransform(doc.tone)]));
+  const color=new Uint8Array(3);
   const touched=[];
-  for(const {id,rect,atlas:[u,v]} of layout.layers) {
+  for(const {id,sheet,rect,atlas:[u,v]} of layout.layers) {
     if(!changes.has(id)) continue;
     const cfg=changes.get(id);
+    const adjust=grades.get(sheet);
     changes.delete(id);
     const [left,top,w,h]=rect;
     requireThat([...rect,u,v].every(Number.isInteger) && w>0 && h>0 && u>=0 && v>=0 &&
@@ -87,8 +91,15 @@ export function register(atlas,source,layout,recipe) {
         if(!pixels[p+3]) continue;
         const x=sourceX(line,left+i);
         if(blend>0 && alpha>0) requireThat(sample(source,x,line[1],3)>=254, 'Transparent source on '+id);
-        for(let c=0;c<3;c++)
-          pixels[p+c]=channel(mix(pixels[p+c],sample(source,x,line[1],c)+cfg.bias[c],blend));
+        if(adjust) {
+          // The SDK page is already graded. Match the incoming sample once, before the fade.
+          for(let c=0;c<3;c++) color[c]=channel(sample(source,x,line[1],c)+cfg.bias[c]);
+          adjust(color,0,y);
+        }
+        for(let c=0;c<3;c++) {
+          const value=adjust ? color[c] : sample(source,x,line[1],c)+cfg.bias[c];
+          pixels[p+c]=channel(mix(pixels[p+c],value,blend));
+        }
         pixels[p+3]=channel(pixels[p+3]*alpha);
         count++;
       }

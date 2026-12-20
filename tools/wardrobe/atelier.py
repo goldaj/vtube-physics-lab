@@ -12,7 +12,7 @@ from descriptor import inspect
 from factory import prepare, verify
 from pattern import brief_report, catalogue, compose, plan, revise
 from quality import material_check, read, require
-from runtime_pack import material, stage
+from runtime_pack import material, retouch, stage
 from trace_panels import scan
 from vts_pack import bundle, save, validate
 
@@ -64,6 +64,14 @@ def parser():
     alt.add_argument("art", type=Path)
     alt.add_argument("folder", type=Path)
     alt.add_argument("--manifest", type=Path)
+    patch = actions.add_parser("retouch", help="Update opaque panel interiors without changing the rig")
+    patch.add_argument("before", type=Path)
+    patch.add_argument("after", type=Path)
+    patch.add_argument("folder", type=Path)
+    patch.add_argument("pieces", nargs="+", metavar="PANEL")
+    patch.add_argument("--page", type=int, required=True)
+    patch.add_argument("--tag", required=True)
+    patch.add_argument("--manifest", type=Path)
     pack = actions.add_parser("vts")
     pack.add_argument("folder", type=Path)
     pack.add_argument("--manifest", type=Path)
@@ -91,7 +99,7 @@ def run(a):
         p = read(path)
     if action in ("render", "verify"):
         require(a.core and a.core.is_file(), "Provide --core or set WARDROBE_CORE")
-    if action in ("render", "verify", "vts", "material"):
+    if action in ("render", "verify", "vts", "material", "retouch"):
         if action == "render" and a.layers:
             require(not a.manifest, "Select a raw pattern or an exported manifest")
             manifest = path.parent/p["model"]
@@ -158,6 +166,8 @@ def run(a):
                 "motions": sum(data["package"]["motions"].values())}, data
     elif action == "material":
         data = material(manifest, a.layout, a.mapping, a.art, a.folder)
+    elif action == "retouch":
+        data = retouch(manifest, a.before, a.after, a.folder, a.page, a.pieces, a.tag)
     elif action == "runtime":
         data = stage(path, a.raw.resolve(strict=True), a.folder, a.tag)
         return {k: data[k] for k in ("manifest", "moc", "files", "pages", "physicsGroups")}, data

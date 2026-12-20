@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from descriptor import resources
-from quality import read, require, sha
+from quality import material_check, read, require, sha
 from vts_pack import local, save
 
 
@@ -29,12 +29,27 @@ def references(refs):
 
 def material(manifest, layout, mapping, art, dest):
     """Make a standalone runtime using existing geometry and one registered page."""
+    recipe = read(mapping)
+    return _derive(manifest, recipe["page"], dest, "material.mjs", (mapping, layout, art),
+                   expected_moc=recipe["mocSha256"])
+
+
+def retouch(manifest, before, after, dest, index, pieces, tag):
+    """Reapply an opaque interior correction to the same exported rig."""
+    require(re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,62}", tag), "Invalid release tag")
+    for folder in (before, after):
+        material_check(folder)
+    return _derive(manifest, index, dest, "retouch.mjs", (before, after, json.dumps(pieces)), tag=tag)
+
+
+def _derive(manifest, index, dest, script, args, *, expected_moc=None, tag=None):
     require(not dest.exists(), "Use a new destination")
-    spec, recipe = read(manifest), read(mapping)
+    spec = read(manifest)
     refs = spec["FileReferences"]
     resources(manifest)
-    require(sha(local(manifest.parent, refs["Moc"])) == recipe["mocSha256"], "Rig mismatch")
-    index = recipe["page"]
+    moc = sha(local(manifest.parent, refs["Moc"]))
+    if tag is None:
+        require(moc == expected_moc, "Rig mismatch")
     require(type(index) is int and 0 <= index < len(refs["Textures"]), "Invalid page")
     page = refs["Textures"][index]
     require(list(references(refs)).count(page) == 1, "Ambiguous texture page")
@@ -42,25 +57,36 @@ def material(manifest, layout, mapping, art, dest):
     with TemporaryDirectory(prefix="material-", dir=dest.parent) as tmp:
         candidate = Path(tmp)/"candidate"
         candidate.mkdir()
+        texture = Path(tmp)/"page.png"
+        cmd = ["node", str(Path(__file__).with_name(script)), str(args[0]), str(args[1]),
+               str(local(manifest.parent, page)), str(args[2]), str(texture)]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        if proc.returncode:
+            if tag:
+                reason = next((s for s in proc.stderr.splitlines() if s.startswith("Error:")), "")
+                raise ValueError("Retouch refused. "+reason[:140])
+            raise ValueError("Registration failed. Check hashes, map and source coverage.")
+        result = json.loads(proc.stdout)
+        require(result["sha256"] == sha(texture), "Texture changed during assembly")
+        new_page = page if not tag else f"mobile/{tag}-{result['sha256'][:10]}/{Path(page).name}"
         for relative in sorted(set(references(refs))):
-            src = local(manifest.parent, relative)
-            output = (candidate/relative).resolve()
+            src = texture if relative == page else local(manifest.parent, relative)
+            output = (candidate/(new_page if relative == page else relative)).resolve()
             require(output.is_relative_to(candidate.resolve()) and not output.exists(), "Invalid runtime path")
             output.parent.mkdir(parents=True, exist_ok=True)
-            if relative == page:
-                cmd = ["node", str(Path(__file__).with_name("material.mjs")), str(mapping), str(layout),
-                       str(src), str(art), str(output)]
-                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-                require(proc.returncode == 0, "Registration failed. Check hashes, map and source coverage.")
-                result = json.loads(proc.stdout)
-                require(result["sha256"] == sha(output), "Texture changed during assembly")
-            else:
-                copyfile(src, output)
+            copyfile(src, output)
         name = manifest.name
-        copyfile(manifest, candidate/name)
+        if tag:
+            refs["Textures"][index] = new_page
+            save(candidate/name, spec)
+        else:
+            copyfile(manifest, candidate/name)
+        require(sha(local(candidate, refs["Moc"])) == moc and sha(local(candidate, new_page)) == result["sha256"],
+                "Changed runtime during copy")
         resources(candidate/name)
+        require(not dest.exists(), "Destination appeared during assembly")
         candidate.rename(dest)
-    return {**result, "page": index, "manifest": name, "mocSha256": recipe["mocSha256"]}
+    return {**result, "page": index, "manifest": name, "mocSha256": moc}
 
 
 def stage(profile_path, raw, dest, tag):

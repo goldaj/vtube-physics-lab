@@ -1,5 +1,7 @@
 # Point de départ · 20 décembre 2026
 
+**Raccords de peau.** La [procédure de retouche](../skills/live2d-outfit/references/formats.md#corriger-une-couleur-sur-un-rig-livré) utilise `retouch` et les courbes `tone` du patron. Comparer les pièces communes avant de reprendre une tenue entière. Les matières de remplacement héritent du réglage avant fusion des pixels. Le lot Jade garde la robe verte comme référence de teint, l’ombre sous le menton et le MOC3. Vérifications locales réussies sur les 21 tests du socle, les 14 tests Node de l’atelier, les 17 tests Python et le skill.
+
 **Variante à rig constant.** La [commande material](../skills/live2d-outfit/references/formats.md#variante-de-texture-sur-le-même-rig) réutilise la géométrie d’un état existant. Essai sur Jade avec une page enregistrée séparément. 21 tests du socle, 8 tests Node de l’atelier et 16 tests Python passent sur le poste. Le skill est valide. Le client et la matière privée vivent hors du Lab.
 
 **Branches.** Garder `main` et `develop`. Supprimer chaque branche de travail locale et distante dès que son intégration est vérifiée dans `develop`. Les travaux de la PR 7 incluent les trois historiques de travail d’octobre. Voir [la décision du propriétaire](CHATGPT_PROJECT_HISTORY.md#20-décembre-2026--fabrication-sur-jade).

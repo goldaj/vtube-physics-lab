@@ -4,6 +4,8 @@
 
 ## Bilan du pilote
 
+**Suite du 20 décembre · couleurs et réserves communes.** Deux traces sur un panneau partagé ont été identifiées à partir de trois tenues. Le pilote dispose d’une [retouche à géométrie constante](../../skills/live2d-outfit/references/formats.md#corriger-une-couleur-sur-un-rig-livré). Le patron déclare une correction sélective de couleur pour la base de peau. Elle se propage à la matière locale. Pour les prochains vêtements de Jade, comparer le teint de la peau exposée au rendu de la robe verte sous le même éclairage, puis vérifier les deux coiffures et l’absence de teinte sur le vêtement. Les essais sur un autre humanoïde et la recette complète des animations restent différés.
+
 Le périmètre actuel porte sur Jade. L’utilisateur a validé la dernière étude de la parure, les pieds nus, la robe verte initiale et le placement des bijoux dans la fourrure blanche. Il reporte la vérification des animations et l’essai sur une autre morphologie. Les essais fixes, les empreintes des fichiers liés et la sélection manuelle restent vérifiables.
 
 | Cartes | État du périmètre actuel | Preuve et suite utile |
