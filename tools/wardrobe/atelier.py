@@ -143,7 +143,7 @@ def run(a):
     elif action == "vts":
         data = bundle(path, manifest, a.folder, a.zip)
     elif action == "check-vts":
-        data = validate(a.folder)
+        data = validate(a.folder, read(a.profile) if a.profile else None)
     elif action == "render":
         require(not a.out.exists(), "Choose a new PNG file")
         require(0 < a.scale <= 2 and a.out.suffix.lower() == ".png", "Invalid render scale or filename")

@@ -138,10 +138,39 @@ def portable(profile_path, manifest, directory, name):
 
     save(directory/(name+".model3.json"), doc)
     save(directory/(name+".vtube.json"), settings)
-    return validate(directory)
+    return validate(directory, profile)
 
 
-def validate(directory):
+def check_switches(directory, profile, expressions, actions):
+    """Validate the expressions separately from timing metadata saved by VTS."""
+    data = {}
+    for entry in expressions:
+        key = Path(entry["File"]).name
+        require(key not in data, "Duplicate expression file "+key)
+        data[key] = entry
+    fades = []
+    for param, _, labels, values in switches(profile):
+        require(len(labels) == len(values), "Mismatched switch labels")
+        for i, value in enumerate(values):
+            name = f"{param}_{i:02d}"
+            file = name+".exp3.json"
+            require(file in data and data[file]["Name"] == name, "Missing switch "+file)
+            exp = read(local(directory, data[file]["File"]))
+            expected = [{"Id": param, "Value": value, "Blend": "Overwrite"}]
+            require(exp.get("Type") == "Live2D Expression" and exp.get("Parameters") == expected
+                    and type(exp["Parameters"][0]["Value"]) in (int, float), "Invalid switch "+file)
+            require(exp.get("FadeInTime") == exp.get("FadeOutTime") == 0, "Expression fade "+file)
+            keys = [k for k in actions if k["File"] == file and k["Action"] == "ToggleExpression"
+                    and k.get("IsActive")]
+            require(keys, "No active toggle for "+file)
+            for key in keys:
+                fade = key.get("FadeSecondsAmount", 0)
+                require(type(fade) in (int, float) and 0 <= fade < float("inf"), "Invalid fade "+file)
+                fades.append(fade)
+    return {"switchActions": len(fades), "maxHotkeyFadeMs": round(max(fades, default=0)*1000, 3)}
+
+
+def validate(directory, profile=None):
     configs = list(directory.glob("*.vtube.json"))
     require(len(configs) == 1, "Expected a single VTube Studio profile")
     vts = read(configs[0])
@@ -163,9 +192,10 @@ def validate(directory):
         require(key["File"].casefold() in names, "Dangling hotkey "+key["File"])
     idle = vts["FileReferences"]["IdleAnimation"]
     require(not idle or idle in files, "Missing idle")
+    timings = check_switches(directory, profile, refs["Expressions"], actions) if profile is not None else {}
     return {"moc": sha(directory/refs["Moc"]), "textures": len(refs["Textures"]),
             "motions": len(gestures), "expressions": len(refs["Expressions"]),
-            "hotkeys": len(actions), "files": len(set(files))+2}
+            "hotkeys": len(actions), "files": len(set(files))+2, **timings}
 
 
 def bundle(profile, manifest, dest, archive=None):

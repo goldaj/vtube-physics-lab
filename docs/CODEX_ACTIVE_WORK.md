@@ -1,5 +1,7 @@
 # Point de départ · 20 décembre 2026
 
+**Branches.** Garder `main` et `develop`. Supprimer chaque branche de travail locale et distante dès que son intégration est vérifiée dans `develop`. Les travaux de la PR 7 incluent les trois historiques de travail d’octobre. Voir [la décision du propriétaire](CHATGPT_PROJECT_HISTORY.md#20-décembre-2026--fabrication-sur-jade).
+
 **Atelier installé et première série livrée sur `develop`.** [Backlog actif](auto-clothing/05-ATELIER-TENUES.md) · [Reproduction et limites](HANDOFF.md) · [Journal](CHATGPT_PROJECT_HISTORY.md)
 
 La [PR #7](https://github.com/goldaj/vtube-physics-lab/pull/7) a été fusionnée le 29 octobre dans `develop` à `7fc2184`. Les historiques des PR [#1](https://github.com/goldaj/vtube-physics-lab/pull/1) et [#6](https://github.com/goldaj/vtube-physics-lab/pull/6), fermées séparément, sont inclus. Ne pas réintégrer ces branches. Les mentions antérieures sont conservées ci-dessous pour la chronologie.

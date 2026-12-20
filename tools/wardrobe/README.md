@@ -41,7 +41,11 @@ Ce parcours reproduit le patron déjà intégré à Jade et vérifie le modèle 
 | `layers`, `check`, `render --layers` | Découper les ouvertures, préparer les réserves, écrire les PSD, ranger les matériaux dans un atlas et contrôler les correspondances alpha. L’essayage au repos est approximatif. |
 | `build` | Créer dans un répertoire neuf les mêmes couches et un CMO3. Ajouter un sélecteur aux grilles, transmettre les déformations et écrire une preuve de reprise. Réutiliser uniquement un lot intact. |
 | `verify --raw`, `runtime`, `verify` | Contrôler le MOC3 brut, puis assembler une livraison séparée conservant les actifs de la référence. Vérifier géométrie, UV, dessins, poses déclarées, transitions et fichiers liés. |
-| `vts`, `check-vts` | Préparer à partir du modèle du projet un profil VTube Studio distinct, des expressions sans fondu et un ZIP reproductible. Relire le paquet et ses raccourcis. Le comportement interactif de VTS demande un essai du lecteur. |
+| `vts`, `check-vts` | Préparer à partir du modèle du projet un profil VTube Studio distinct, des expressions sans fondu et un ZIP reproductible. Relire le paquet et ses raccourcis. Avec le patron, contrôler aussi le paramètre et la valeur de chaque action de tenue et de coiffure. |
+
+### Relire une installation VTube Studio
+
+`check-vts` sans patron vérifie les fichiers référencés. Avec `--profile` ou `WARDROBE_PROFILE`, il vérifie pour chaque choix une action active, un seul paramètre, la valeur prévue, le mode `Overwrite` et les deux fondus nuls du fichier d’expression. `switchActions` donne le nombre d’actions actives associées. `maxHotkeyFadeMs` mesure séparément la durée maximale enregistrée dans leurs réglages. Le paquet de Jade donne 0 ms avant ouverture et le profil relu sur ce poste donne 10 ms pour les cinq commandes. Les cinq expressions sont inchangées. Ce résultat porte sur les fichiers. Le comportement à l’écran demande un essai interactif. Ne remplace pas les raccourcis ni le profil de l’utilisateur.
 
 ### Limites actuelles
 

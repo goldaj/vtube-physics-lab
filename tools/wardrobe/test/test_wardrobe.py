@@ -214,6 +214,7 @@ class Pattern(unittest.TestCase):
         dest = self.root/"first"/"Candidate"
         archive = self.root/"candidate.zip"
         first = bundle(self.profile, manifest, dest, archive)
+        self.assertEqual((first["switchActions"], first["maxHotkeyFadeMs"]), (2, 0))
         second = bundle(self.profile, manifest, self.root/"second"/"Candidate", self.root/"second.zip")
         self.assertEqual(first, second)
         self.assertEqual(validate(dest)["hotkeys"], 2)
@@ -223,6 +224,27 @@ class Pattern(unittest.TestCase):
             self.assertEqual(key["FadeSecondsAmount"], 0)
             exp = read(dest/"expressions"/key["File"])
             self.assertEqual(exp["Parameters"], [{"Id": "ParamStyle", "Value": i, "Blend": "Overwrite"}])
+        config = dest/"Candidate.vtube.json"
+        settings = read(config)
+        settings["Hotkeys"][0]["FadeSecondsAmount"] = .009999999776482582
+        config.write_text(json.dumps(settings), encoding="utf-8")
+        self.assertEqual(validate(dest, self.data)["maxHotkeyFadeMs"], 10)
+        damaged = dest/"expressions"/settings["Hotkeys"][0]["File"]
+        original = damaged.read_text(encoding="utf-8")
+        for field, value in (("FadeInTime", .1), ("FadeOutTime", .3), ("Value", 1),
+                             ("Blend", "Add"), ("Id", "ParamOther"), ("Value", False)):
+            with self.subTest(field=field, new_value=value):
+                payload = json.loads(original)
+                target = payload if field.startswith("Fade") else payload["Parameters"][0]
+                target[field] = value
+                damaged.write_text(json.dumps(payload), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Expression fade|Invalid switch"):
+                    validate(dest, self.data)
+        damaged.write_text(original, encoding="utf-8")
+        settings["Hotkeys"][0]["IsActive"] = False
+        config.write_text(json.dumps(settings), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "No active toggle"):
+            validate(dest, self.data)
         with self.assertRaises(FileExistsError):
             bundle(self.profile, manifest, dest)
         (dest/motion.name).unlink()

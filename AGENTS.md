@@ -1,5 +1,7 @@
 # Reprise du 20 décembre 2026 · atelier de tenues
 
+**Branches permanentes, décision du propriétaire du 20 décembre 2026.** Garder uniquement `main` et `develop` en local et sur le dépôt distant. Dès qu’une branche de travail est fusionnée dans `develop`, vérifier que son dernier commit est inclus dans `origin/develop`, puis supprimer immédiatement cette branche distante et sa branche locale. Si la fusion a regroupé les commits, contrôler le contenu effectivement repris. Préserver les travaux non enregistrés et les répertoires de travail liés. Si la branche a avancé entre le contrôle et la suppression, intégrer d’abord les changements restants. Vérifier ensuite les deux listes de branches. Ne jamais supprimer `main` ni `develop`.
+
 Lire le [journal de conversation](docs/CHATGPT_PROJECT_HISTORY.md), le [point de reprise](docs/CODEX_ACTIVE_WORK.md) et le [backlog de réalisation](docs/auto-clothing/05-ATELIER-TENUES.md). Les indications de branches d’octobre ci-dessous sont historiques. La [PR #7](https://github.com/goldaj/vtube-physics-lab/pull/7) a été fusionnée dans `develop` à `7fc2184`, avec le prototype et les mesures. Le propriétaire demande ce chantier sur `develop` dans les deux dépôts.
 
 Les outils communs vivent dans `tools/wardrobe/`. Le modèle, les réglages et l’intégration applicative appartiennent au projet Jade. Garder hors du Lab les ressources personnelles, les binaires propriétaires et les rapports privés. Maintenir les niveaux de preuve L0 à L3 et les critères de changement de tenue du backlog.

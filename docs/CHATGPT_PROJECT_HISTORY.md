@@ -2,6 +2,16 @@
 
 ## 20 décembre 2026 · fabrication sur Jade
 
+**Utilisateur.** Demande de supprimer les branches de travail locales et distantes juste après leur fusion dans `develop`, une fois le travail en cours terminé.
+
+**Assistant, synthèse.** Les trois anciennes branches de travail du Lab sont déjà intégrées. Demande si la consigne s’étend aussi à ce dépôt.
+
+**Utilisateur.** « Oui, ne garder que main et develop dans les deux dépôts ».
+
+**Assistant, synthèse.** Inscrit cette consigne dans les deux projets et vérifie les historiques avant suppression. Les références du prototype et des deux études restent accessibles dans l’historique de `develop`.
+
+**Complément de fin de lot.** Le propriétaire demande une seule application Jade, toutes les branches du dépôt Jade dans `develop` et une mise à jour dans l’application après l’intégration de chaque version. L’assistant a testé la continuité de la signature et l’installation de la 2.2.0 par-dessus la 2.1.0. Les contrôles du Lab distinguent le fondu d’une expression et le réglage de sa commande. Les échanges d’origine sont résumés dans [le journal de Jade](https://github.com/goldaj/jade-vtuber/blob/develop/docs/operations/handoffs/2026-12-20-codex-jade-unifiee.md#échanges-accessibles), sans les réglages du poste.
+
 **Utilisateur.** « Ok, tu as mon feu vert. Je valide la robe verte par défaut et les pieds nus en sous-vêtements. » Souhaite voir les premiers rendus, avancer en autonomie et garder l’essai sur un second humanoïde pour plus tard. Il privilégie plusieurs vêtements concrets sur Jade.
 
 **Assistant, synthèse.** Présente les premières études du dessin de travail. Distingue la préparation artistique du rig et de la recette native.
