@@ -251,11 +251,26 @@ export function build(recipe, dir, out) {
     const {im,digest}=source(path.resolve(dir,sheet.file),sheet.sha256);
     if(sheet.size) check(sheet.size[0]===im.width && sheet.size[1]===im.height,'Unexpected image dimensions');
     if(sheet.underpaint) underpaint(im,sheet.underpaint,sheet.edge);
+    // Keep the sheet layout and all unchanged pieces identical during a localized redraw.
+    const variants=new Map();
+    function material(art) {
+      if(art===undefined) return im;
+      check(art && typeof art.file==='string' && /^[a-f0-9]{64}$/.test(art.sha256),
+        'Expected a pinned replacement for '+sheet.id);
+      const key=JSON.stringify([art.file,art.sha256]);
+      if(!variants.has(key)){
+        const next=source(path.resolve(dir,art.file),art.sha256).im;
+        check(next.width===im.width && next.height===im.height,'Misaligned replacement for '+sheet.id);
+        if(sheet.underpaint) underpaint(next,sheet.underpaint,sheet.edge);
+        variants.set(key,next);
+      }
+      return variants.get(key);
+    }
     const merged=blank(im.width,im.height), children=[];
     for(const piece of sheet.pieces) {
       check(plainId.test(piece.id)&&!ids.has(piece.id),'Duplicate or invalid piece '+piece.id);
       ids.add(piece.id);
-      const layer=cut(im,piece,piece.alpha || sheet.alpha);
+      const layer=cut(material(piece.art),piece,piece.alpha || sheet.alpha);
       const {x,y,im:part}=layer;
       const [sx,sy,tx,ty]=piece.transform || sheet.transform;
       check([sx,sy,tx,ty].every(Number.isFinite)&&sx>0&&sy>0,'Missing sheet registration');

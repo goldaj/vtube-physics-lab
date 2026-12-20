@@ -24,6 +24,8 @@ Utilise des chemins de sortie neufs. Les variables de cet exemple sont des chemi
 
 ## Dessin et rig
 
+Pour reprendre quelques pièces existantes, pars de `pieces ID`. Utilise [la commande `revise`](formats.md#retouche-de-panneaux-existants) sur la feuille de remplacement et les panneaux choisis. Passe ce nouveau patron à `plan`, `layers` puis `build`. Contrôle les tenues affectées et les autres états à cadrage identique. Les préférences de silhouette propres au personnage restent dans son brief.
+
 Pour l’illustration, appliquer les outils d’image disponibles selon leurs règles. Utilise des PNG RGBA. Une source multicouche peut fournir une feuille par panneau. Vérifie l’emplacement des ouvertures et les parties qui deviendront visibles. Montre la pièce à l’échelle du modèle. En cas de coupe jugée trop géométrique, rends crédibles les tensions et les raccords du vêtement sans modifier les proportions de l’avatar. Corrige un bijou en déplaçant son repère et sa transformation ensemble.
 
 L’adaptateur exige une grille complète et un repère affine au repos. Une pièce ajustée reprend les écarts locaux du maillage donneur. Une attache ponctuelle suit le voisinage d’un point. Un bord libre prend le déformateur et les clés d’un élément libre comparable, si le modèle en possède un. Vérifie l’effet en pose décalée. En cas d’élément incompatible, choisis un donneur valable ou monte le déformateur dans Cubism sur la copie. Ne désactive pas le contrôle.

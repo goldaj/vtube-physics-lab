@@ -95,8 +95,19 @@ def plan(profile_path, *, profile=None):
         names.add(key.casefold())
         with Image.open(checked(root, sheet)) as image:
             require(image.format == "PNG" and list(image.size) == sheet["size"], "Image changed "+key)
+        materials = set()
         for piece in sheet["pieces"]:
             key, binding = piece["id"], piece["rig"]
+            if "art" in piece:
+                art = piece["art"]
+                require(isinstance(art, dict) and isinstance(art.get("file"), str)
+                        and isinstance(art.get("sha256"), str), "Missing registered artwork "+key)
+                item = art["file"], art["sha256"]
+                if item not in materials:
+                    with Image.open(checked(root, art)) as variant:
+                        require(variant.format == "PNG" and list(variant.size) == sheet["size"],
+                                "Misaligned replacement "+key)
+                    materials.add(item)
             require(ID.fullmatch(key) and key.casefold() not in panel_ids, "Repeated panel "+key)
             panel_ids.add(key.casefold())
             require(ID.fullmatch(binding["part"]) and ID.fullmatch(binding["donor"]), "Invalid rig "+key)
@@ -117,6 +128,34 @@ def plan(profile_path, *, profile=None):
               "visibility": visibility, "brief": brief, "recipe": fingerprint(p)}
     result["digest"] = fingerprint(result)
     return result
+
+
+def revise(profile_path, artwork, piece_ids, output, *, brief_path=None):
+    """Repaint selected panels on one registered sheet. Keep IDs, bindings and state order."""
+    profile = read(profile_path)
+    root = profile_path.parent.resolve()
+    require(ID.fullmatch(output) and output != profile["output"], "Choose a new output name")
+    require(piece_ids and len(set(piece_ids)) == len(piece_ids), "Empty or repeated panel list")
+    wanted = set(piece_ids)
+    matches = [(s, piece) for s in profile["sheets"] for piece in s["pieces"] if piece["id"] in wanted]
+    missing = wanted - {piece["id"] for _, piece in matches}
+    require(not missing, "Unknown panels: "+", ".join(sorted(missing)))
+    require(len({s["id"] for s, _ in matches}) == 1, "Use a single registered sheet per revision")
+    image = artwork.resolve(strict=True)
+    require(image.parent == root and image.is_file(), "Keep the new artwork next to its profile")
+    mark = {"file": image.name, "sha256": sha(asset(image))}
+    for _, piece in matches:
+        piece["art"] = mark.copy()
+    profile["output"] = output
+    if brief_path is not None:
+        brief = brief_path.resolve(strict=True)
+        require(brief.parent == root, "Keep the brief beside its profile")
+        key = read(brief)["id"]
+        states = profile["rig"]["selector"]["states"]
+        require(key in states and all(states.index(key) in part["rig"]["show"] for _, part in matches),
+                "The revised panels must belong to the requested outfit")
+        profile["brief"] = brief.name
+    return profile
 
 
 def compose(profile_path, brief_path, addition):

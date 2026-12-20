@@ -7,6 +7,7 @@
 - [x] **T04–T05** · Reconstruire la base de Jade, dessiner la parure assortie et préserver la robe verte.
 - [x] **T06–T09** · Installer le skill et les outils de dessin, d’adaptation, de rig et de contrôle de l’export.
 - [x] **T10–T11** · Produire la robe gothique et l’ajouter à Config sur Web et Android.
+- [x] **Retouche de la parure** · Utiliser un nouveau dessin sur une sélection explicite de panneaux, conserver les autres pièces et signaler les états partagés. Voir [`revise`](../skills/live2d-outfit/references/formats.md#retouche-de-panneaux-existants).
 - [ ] **T12** · Terminer la vérification sur téléphone et dans VTS en session. Les vérifications des animations sont reportées.
 - [ ] **T13** · Reprendre le skill sur les prochains vêtements de Jade. La généralisation à une autre morphologie attendra ce retour d’expérience.
 

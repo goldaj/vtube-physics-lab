@@ -56,6 +56,18 @@ Structure indicative avec des coordonnées fictives. Pour chaque pièce, choisis
 - `transform` indique échelle X, échelle Y, translation X et translation Y vers le canevas. Une pièce peut redéfinir la transformation. `rig.shear` est une paire [pente, ligne pivot] dans l’image. `rig.pin` est en pixels du **canevas**. `rig.cell` contrôle la taille de grille, de 3 à 128 pixels. Un nombre plus petit densifie le maillage. Vérifier la marge d’atlas après chaque ajout.
 - Déclare les bons raccords dans `seams`. Une nouvelle feuille recouvrant toutes les anciennes pièces du dessin indique un mauvais découpage. Examine visuellement les raccords même si les aires de contact sont positives. Consigne une demande de nouveau déformateur en l’absence de donneur. Les clés et la physique existantes sont conservées.
 
+## Retouche de panneaux existants
+
+Utilise `revise` pour une correction locale d'un dessin. Un exemple avec la veste et son fermoir sur une même feuille est donné ci-dessous.
+
+```powershell
+python -B $outil revise $image $patronSuivant Coat Clasp --output Avatar_v2 --brief $fiche
+```
+
+Le PNG doit être à côté du patron, aux dimensions exactes de la feuille et dans le même repère. L’outil crée un patron voisin, renseigne `art.file` et `art.sha256` sur les pièces choisies et indique les états affectés. Il conserve les masques de la feuille, les repères, les donneurs et les autres pièces. Une retouche sur un panneau partagé touche chaque tenue qui l'utilise. Vérifie la liste renvoyée. Pour un élément qui doit varier entre deux états, utilise deux panneaux à visibilité exclusive.
+
+Le brief facultatif désigne un état existant qui utilise tous les panneaux choisis. Garde des noms distincts pour le PNG de retouche, le patron de travail et le CMO3. Compare les bords sous les bras et les raccords du vêtement sur `render --layers`. Un cadrage de même taille peut décaler le dessin. Ajuste alors les `rows` ou la transformation sur la copie. Si l’alpha fait varier les cellules visibles, le maillage peut changer même à placement d’atlas identique. Reconstruis puis contrôle l’export dans le Core.
+
 ## Contrats de sortie
 
 `BodyRigDescriptor` sépare `observed`, `declared` et `unavailable`. Le `FitPlan` contient la fiche, les panneaux, les donneurs, les visibilités et les coutures. `layers.json` contient les fichiers, placements et empreintes. `rig.json` récapitule sommets et formes clés. `receipt.json` sert à la reprise. Le `RenderReport` rassemble les mesures post-export avec la portée de la vérification. Pour intégrer le catalogue à une application, garder les ID persistants et transmettre uniquement leur valeur entière avant l’évaluation du modèle. Prévoir un repli pour une version antérieure.

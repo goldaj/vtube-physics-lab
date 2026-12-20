@@ -10,7 +10,7 @@ import sys
 
 from descriptor import inspect
 from factory import prepare, verify
-from pattern import brief_report, catalogue, compose, plan
+from pattern import brief_report, catalogue, compose, plan, revise
 from quality import material_check, read, require
 from runtime_pack import stage
 from trace_panels import scan
@@ -42,6 +42,12 @@ def parser():
     add.add_argument("brief", type=Path)
     add.add_argument("addition", type=Path)
     add.add_argument("new_profile", type=Path)
+    edit = actions.add_parser("revise", help="Replace selected panels from one aligned drawing")
+    edit.add_argument("art", type=Path)
+    edit.add_argument("new_profile", type=Path)
+    edit.add_argument("pieces", nargs="+", metavar="PANEL")
+    edit.add_argument("--output", required=True, help="New Cubism document name without extension")
+    edit.add_argument("--brief", type=Path, help="Revised brief for an existing outfit")
     for name in ("layers", "build", "check", "check-vts"):
         actions.add_parser(name).add_argument("folder", type=Path)
     qa = actions.add_parser("verify")
@@ -114,13 +120,20 @@ def run(a):
                 "original": rig["original"] if index == 0 else [], "reuse": [p["id"] for p in panels]}
         return {"state": a.state, "reuse": data["reuse"], "original": data["original"],
                 "seams": len(seams)}, data
-    if action == "compose":
+    if action in ("compose", "revise"):
         require(not a.new_profile.exists() and a.new_profile.parent.resolve() == path.parent,
                 "Choose a new profile next to the original")
-        data = compose(path, a.brief.resolve(strict=True), read(a.addition))
+        if action == "revise":
+            data = revise(path, a.art, a.pieces, a.output, brief_path=a.brief)
+        else:
+            data = compose(path, a.brief.resolve(strict=True), read(a.addition))
         # Verify in memory against material files before publishing a new profile.
         fitted = plan(path, profile=data)
         save(a.new_profile, data)
+        if action == "revise":
+            affected = {i for key in a.pieces for i in fitted["visibility"][key]}
+            return {"revised": a.pieces, "states": [fitted["catalogue"][i]["id"] for i in sorted(affected)],
+                    "plan": fitted["digest"]}, fitted
         return {"state": fitted["catalogue"][-1], "panels": len(fitted["panels"])}, fitted
     if action == "plan":
         data = plan(path)

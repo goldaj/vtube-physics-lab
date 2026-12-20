@@ -12,6 +12,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from atelier import parser, run
 from factory import prepare
 from pattern import brief_report, catalogue, compose, plan
 from quality import (area_ratio, attachment_errors, material_check, read, seam_area, sha,
@@ -138,6 +139,56 @@ class Pattern(unittest.TestCase):
         (self.root/"fabric.png").write_bytes(b"wrong")
         with self.assertRaisesRegex(ValueError, "Stale"):
             plan(self.profile)
+
+    def test_piece_can_reuse_registration_with_a_pinned_revision(self):
+        baseline = plan(self.profile)
+        image = self.root/"revision.png"
+        Image.new("RGBA", (40, 40), (160, 80, 5, 245)).save(image)
+        ref = {"file": image.name, "sha256": sha(image)}
+        self.data["sheets"][0]["pieces"][0]["art"] = ref
+        revised = plan(self.profile, profile=self.data)
+        self.assertNotEqual(baseline["digest"], revised["digest"])
+        self.assertEqual(baseline["panels"], revised["panels"])
+        Image.new("RGBA", (39, 40), (160, 80, 5, 245)).save(image)
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            plan(self.profile, profile=self.data)
+        ref["sha256"] = sha(image)
+        with self.assertRaisesRegex(ValueError, "Misaligned"):
+            plan(self.profile, profile=self.data)
+
+    def test_revise_cli_limits_changes_and_never_replaces_a_profile(self):
+        image, target = self.root/"new.png", self.root/"revised.json"
+        Image.new("RGBA", (40, 40), (160, 80, 5, 245)).save(image)
+        def revision(*pieces):
+            return run(parser().parse_args(["--profile", str(self.profile), "revise",
+                                            str(image), str(target), *pieces, "--output", "Look2",
+                                            "--brief", str(self.root/"sample.json")]))
+        for pieces in [("A", "A"), ("missing",)]:
+            with self.assertRaises(ValueError):
+                revision(*pieces)
+            self.assertFalse(target.exists())
+        summary, fitted = revision("B")
+        self.assertEqual(summary["states"], ["second"])
+        self.assertEqual(fitted, plan(target))
+        changed = read(target)
+        self.assertEqual(changed["sheets"][0]["pieces"][1].pop("art"), {"file": image.name, "sha256": sha(image)})
+        self.assertEqual(changed, dict(self.data, output="Look2"))
+        with self.assertRaisesRegex(ValueError, "new profile"):
+            revision("A")
+        self.assertEqual(read(self.profile), self.data)
+
+    def test_revise_cli_refuses_wrong_sheet_size_and_mismatched_brief(self):
+        new = self.root/"small.png"
+        Image.new("RGBA", (30, 40)).save(new)
+        args = parser().parse_args(["--profile", str(self.profile), "revise", str(new),
+                                    str(self.root/"unused.json"), "A", "--output", "Test2"])
+        with self.assertRaisesRegex(ValueError, "Misaligned"):
+            run(args)
+        args.brief = self.root/"different.json"
+        save(args.brief, dict(self.brief, id="first"))
+        with self.assertRaisesRegex(ValueError, "requested outfit"):
+            run(args)
+        self.assertFalse(args.new_profile.exists())
 
     def test_compose_keeps_indices_and_inherits_shared_seams(self):
         brief = self.root/"next.json"

@@ -1,5 +1,14 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 20 décembre 2026 · Retoucher une partie du dessin
+
+Relevé partiel de la suite de la conversation, sans horaires individuels ni ressources personnelles. Le journal de Jade conserve les décisions propres au personnage.
+
+- **Utilisateur** · Valide le premier lot et souhaite une silhouette cohérente entre la parure et la robe verte. Demande à examiner deux rendus de la parure avant la suite.
+- **Assistant** · Compare les deux études sur le même avatar. Écarte les changements involontaires du visage et des membres en utilisant une autre feuille uniquement pour les pièces désignées.
+- **Utilisateur** · « pour la version sous-vêtement, prends la version de gauche. » Demande de réserver l’autre étude pour un échange ultérieur.
+- **Assistant** · Retient quatre pièces sur vingt-deux, corrige le raccord sous les bras et réexporte le modèle depuis la session de l’éditeur déjà ouverte. Ajoute `revise` pour rendre l’opération reproductible. Les tests synthétiques du Lab restent séparés de la recette du modèle par son propriétaire.
+
 ## 20 décembre 2026 · fabrication sur Jade
 
 **Utilisateur.** Demande de supprimer les branches de travail locales et distantes juste après leur fusion dans `develop`, une fois le travail en cours terminé.
