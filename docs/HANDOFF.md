@@ -1,3 +1,12 @@
+# Passation du 20 décembre 2026 · préparation du chantier vêtements
+
+**État vérifié.** Départ sur `develop` à `7fc2184`, [PR #7 intégrée](https://github.com/goldaj/vtube-physics-lab/pull/7). Les statuts d’octobre plus bas sont historiques. Voir le [backlog T01–T13](auto-clothing/05-ATELIER-TENUES.md) et le [journal](CHATGPT_PROJECT_HISTORY.md).
+
+- En suivant la [préparation Windows](../tools/wardrobe/README.md), Python 3.11.1, dépendances vérifiées par `pip check`. Lecture des deux PSD de référence, 105 et 4 éléments en comptant les groupes. Les essais de fichier absent et de mauvais en-tête signalent chacun un échec. La validation de l’environnement de création de skills porte sur le skill existant `skill-creator`.
+- Node 24.22.3, `npm run check` réussi, `npm test` 21/21. Deux exécutions de `node tools/run-garment-quality.mjs` ont produit les mêmes 16 719 octets sur ce poste. Démo de 8 s, 41 instants, 72 triangles par instant, aucune inversion ni dégénérescence mesurée. Le glissement nul des épaules est attendu par construction. Ce contrôle reste synthétique.
+- Dans Jade, partir du CMO3 v50.1 et inspecter les maillages réellement visibles. Le rendu mobile et les deux profils VTS divergent. Conserver la calibration installée. Les dessins de référence du propriétaire restent privés. Une image en sous-vêtements entre deux tenues est admise. Contrôler les volumes sur le tissu devant et derrière.
+- **À la reprise**, vérifier la session de Cubism PRO 5.3.05 et Turboism puis la source active avant T01. Aucun éditeur ouvert pour cet inventaire, aucune opération VTS en direct, aucune validation artistique ou mobile des nouvelles tenues. Aucune suppression de source.
+
 > **État consolidé 29/10/2026 :** les travaux de la PR #6 (mesures de qualité) sont désormais dans la branche de la PR #7 avec le prototype #1. Les mentions « séparé » ci-dessous sont historiques ; la PR #7 est l'unique entrée de reprise pour Codex.
 
 ## Nouveau handoff R&D indépendant — PR #7 (27/10/2026)

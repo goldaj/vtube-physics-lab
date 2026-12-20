@@ -1,5 +1,25 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 20 décembre 2026 · atelier de vêtements 2D
+
+**Utilisateur, synthèse du message initial.** Préparer le terrain, annoncer le moment où tout est prêt, puis réaliser un skill Codex pour GPT 6.3 Astra et des outils locaux déterministes qui économisent les tokens. Conserver le Lab générique pour d’autres humanoïdes. Prendre Jade comme pilote, avec une base en sous-vêtements assortis, la robe verte existante et le choix de tenue dans Config. Développer sur `develop` dans le Lab et dans Jade. Reporter le dressing. La première création reprend la description par Jade d’une robe noire rétro gothique chic, détails rouge sang et argent, collants et bottines.
+
+**Assistant, synthèse.** Identifie les dépôts, les différences de générations Live2D et les zones à reconstruire. Étudie les tutoriels de découpe et réimport. Prépare le poste et les vérifications. Propose d’abord d’éviter toute image de la tenue de base entre deux robes.
+
+**Utilisateur, précision verbatim.** « pas grave si on fait apparaître les sous vêtements pendant une image, le temps du changement. C'est même pour ça qu'on lui mets des sous vêtements »
+
+**Assistant, synthèse.** Corrige le critère de transition. Une image de base est acceptable. Les anciennes et nouvelles robes ne doivent jamais se superposer.
+
+**Utilisateur, précisions successives résumées.** S’inspirer de la coupe 3D avec une matière plus réaliste et des détails plus fins. Conserver les volumes de Jade visibles dans le tissu et en améliorer la lecture à l’avant comme à l’arrière. Rappelle puis fournit de nouveau la référence textile initiale.
+
+**Assistant, synthèse.** Retrouve la comparaison 3D et confirme que l’image fournie correspond à la référence du 16 décembre. Retient le relief et les plis de la référence pour l’avant, la coupe 3D pour le dos, la palette de Jade pour les deux. Consigne les critères, les contrôles effectués et la prochaine action dans le [backlog](auto-clothing/05-ATELIER-TENUES.md) et la [passation](HANDOFF.md).
+
+**Utilisateur, seconde référence résumée.** Fournit une image pour les plis, la fluidité du tissu et le relief du dos. Maintenir le design et la couleur de la culotte de Jade.
+
+**Assistant, synthèse.** Distingue la coupe et la palette 3D des indications de matière des deux références. Ajoute un contrôle spécifique du dos à T05. Les deux images restent dans l’atelier privé.
+
+**Couverture.** Échanges accessibles de la préparation, dans l’ordre, résumés par rôle sauf citation signalée. La date est celle du travail. Les horaires individuels non attestés, images, chemins privés, identifiants, secrets et sorties brutes sont exclus. Les conversations absentes et la discussion 3D complète ne sont pas reconstituées.
+
 **Attention : archive partielle.** Les anciennes conversations complètes ne sont pas disponibles ici; seuls quelques extraits résumés ont pu être retrouvés. Ne pas inventer de transcript intégral ni d'horodatages.
 
 ## 2026-09-13 (récupération mémoire, résumés non verbatim)

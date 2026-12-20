@@ -1,5 +1,9 @@
 # VTube Physics Lab / Live2D Remote Lab
 
+**Travail en cours sur `develop`** · [Créer des tenues 2D depuis une description](docs/auto-clothing/05-ATELIER-TENUES.md) · [Préparer le poste](tools/wardrobe/README.md) · [Reprendre le travail](docs/CODEX_ACTIVE_WORK.md)
+
+Le mannequin de test et ses mesures sont disponibles. La fabrication de vêtements natifs, le skill Codex et les trois tenues de Jade sont planifiés.
+
 **Statut :** phase de recherche et première expérimentation indépendante des outils propriétaires.
 
 ## Vision consolidée

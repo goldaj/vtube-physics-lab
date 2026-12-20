@@ -1,3 +1,16 @@
+# Priorité du 20 décembre 2026 · tenues Live2D
+
+[Backlog de réalisation et critères de recette](auto-clothing/05-ATELIER-TENUES.md) · [Préparer l’environnement](../tools/wardrobe/README.md)
+
+- [x] Vérifier le point de départ des deux dépôts, les outils locaux, les PSD et le banc synthétique.
+- [ ] **T01–T03** · Prouver l’export natif, les mesures et la bascule exclusive sur copies.
+- [ ] **T04–T05** · Reconstruire la base de Jade, dessiner la parure assortie et préserver la robe verte.
+- [ ] **T06–T09** · Créer le skill et les outils réutilisables de dessin, d’adaptation, de rig et d’export.
+- [ ] **T10–T12** · Produire la tenue gothique, l’ajouter à Config et contrôler les animations sur les lecteurs réels.
+- [ ] **T13** · Évaluer la généralisation sur un exemple inédit et installer le skill validé.
+
+Les plans d’octobre restent les références de recherche. Les mentions d’état et de branches ci-dessous sont datées.
+
 > **État consolidé 29/10/2026 :** les travaux de la PR #6 (mesures de qualité) sont désormais dans la branche de la PR #7 avec le prototype #1. Les mentions « séparé » ci-dessous sont historiques ; la PR #7 est l'unique entrée de reprise pour Codex.
 
 ## Nouveau programme cible auto-clothing générique (PR #7, 27/10/2026)
