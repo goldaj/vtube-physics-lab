@@ -1,10 +1,10 @@
 # Point de départ · 20 décembre 2026
 
-**Préparation effectuée sur `develop`.** [Backlog actif](auto-clothing/05-ATELIER-TENUES.md) · [Reproduction et limites](HANDOFF.md) · [Journal](CHATGPT_PROJECT_HISTORY.md)
+**Atelier installé et première série livrée sur `develop`.** [Backlog actif](auto-clothing/05-ATELIER-TENUES.md) · [Reproduction et limites](HANDOFF.md) · [Journal](CHATGPT_PROJECT_HISTORY.md)
 
 La [PR #7](https://github.com/goldaj/vtube-physics-lab/pull/7) a été fusionnée le 29 octobre dans `develop` à `7fc2184`. Les historiques des PR [#1](https://github.com/goldaj/vtube-physics-lab/pull/1) et [#6](https://github.com/goldaj/vtube-physics-lab/pull/6), fermées séparément, sont inclus. Ne pas réintégrer ces branches. Les mentions antérieures sont conservées ci-dessous pour la chronologie.
 
-**Prochaine action de fabrication** · T01 sur une copie de la source Jade v50.1 et T02 sur le mannequin. L’environnement et le contrôle de lecture sont prêts. L’éditeur, les nouveaux dessins, le skill et l’application n’ont pas encore fait l’objet de cette passe de production.
+**Prochaine action de fabrication** · Invoquer [live2d-outfit](../skills/live2d-outfit/SKILL.md) sur la prochaine description destinée à Jade. Le patron v51 ajoute les états de parure et de robe gothique à la référence v50.1. Conserver cette référence, les deux PSD, les trois indices et les choix du propriétaire. La recette animée et le second humanoïde sont reportés. Voir la [commande d’atelier](../tools/wardrobe/README.md) et le [bilan T01 à T13](auto-clothing/05-ATELIER-TENUES.md#bilan-du-pilote).
 
 > **État consolidé 29/10/2026 :** les travaux de la PR #6 (mesures de qualité) sont désormais dans la branche de la PR #7 avec le prototype #1. Les mentions « séparé » ci-dessous sont historiques ; la PR #7 est l'unique entrée de reprise pour Codex.
 

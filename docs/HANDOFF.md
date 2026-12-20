@@ -1,4 +1,14 @@
-# Passation du 20 décembre 2026 · préparation du chantier vêtements
+# Passation du 20 décembre 2026 · première série sur Jade
+
+La [fiche de fabrication](auto-clothing/05-ATELIER-TENUES.md#bilan-du-pilote) donne les résultats par carte et les limites. Le [skill](../skills/live2d-outfit/SKILL.md) et les [outils locaux](../tools/wardrobe/README.md) sont disponibles. Les sources et le sélecteur manuel sont dans [Jade](https://github.com/goldaj/jade-vtuber/blob/develop/docs/operations/handoffs/2026-12-20-codex-tenues-live2d.md).
+
+La version 51 se reconstruit en repartant du patron, des deux dessins et du CMO3 version 50.1. Ne pas appliquer une seconde fois les ajouts au CMO3 version 51. La commande `build` produit le document éditable. Le passage par l’éditeur pour le MOC3 SDK 5.0 reste nécessaire. La commande `runtime` prépare la livraison et `vts` construit un modèle séparé. Pour reprendre après interruption, conserver les sources modifiées, comparer les empreintes et choisir un nouveau dossier si le contenu a changé.
+
+Les tests locaux du Lab couvrent 21 cas du socle, 5 de découpe et 12 de géométrie, de recette et de conditionnement. La validation indépendante a fait ajouter la question d’identité quand le contexte est insuffisant et la reprise automatique des coutures communes. La relecture de l’export a détecté un décalage d’environ 6 pixels sur les bretelles. La transformation oblique est désormais transmise jusqu’à la texture. L’erreur maximale mesurée en coordonnées de texture après correction est de 0,00012 pixel.
+
+Le pilote atteint L1. Les 18 rendus fixes du propriétaire sont locaux. Les vérifications sur animations et sur une autre morphologie sont reportées. Pour le prochain lot, demander au propriétaire sa prochaine tenue quand elle n’est pas encore donnée. L’exemple de boléro a servi à la validation de la fiche.
+
+## Préparation initiale du chantier vêtements
 
 **État vérifié.** Départ sur `develop` à `7fc2184`, [PR #7 intégrée](https://github.com/goldaj/vtube-physics-lab/pull/7). Les statuts d’octobre plus bas sont historiques. Voir le [backlog T01–T13](auto-clothing/05-ATELIER-TENUES.md) et le [journal](CHATGPT_PROJECT_HISTORY.md).
 

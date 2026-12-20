@@ -1,38 +1,63 @@
-# Préparer l’atelier de vêtements 2D
+# Atelier de tenues Live2D
 
-[Backlog de fabrication](../../docs/auto-clothing/05-ATELIER-TENUES.md) · [Banc de mesure du mannequin](../../docs/GARMENT_QUALITY_BENCHMARK.md)
+[Skill de Codex](../../skills/live2d-outfit/SKILL.md) · [Formats du patron](../../skills/live2d-outfit/references/formats.md) · [Guide de fabrication et d’export](../../skills/live2d-outfit/references/atelier.md) · [Backlog](../../docs/auto-clothing/05-ATELIER-TENUES.md)
 
-Ce dossier réunit les outils réutilisables du Lab. Pour l’instant, seul le **contrôle de préparation** est disponible. Il fonctionne en lecture seule. Il vérifie Node, Python et les dépendances épinglées, puis ouvre, si demandé, les PSD locaux pour compter les calques et relever les dimensions. Il ne valide ni le rendu, ni les droits, ni la connexion à un éditeur.
+Pour une tenue, indique le modèle et décris la silhouette. Par exemple, « $live2d-outfit, crée pour Jade une robe de scène noire avec jupe évasée, liseré et ceinture grenat, manches bouffantes et broche argentée. Conserve ses deux coiffures. » Le skill interprète la demande, réunit les ambiguïtés utiles, produit ou adapte le dessin avec l’outil d’illustration autorisé et s’appuie sur les commandes locales pour les opérations répétitives.
 
-## Environnement de référence Windows
+## Installation sur Windows
 
-Depuis la racine du Lab, avec Python 3.11 et Node 22 ou supérieur. La variable `$env:VIRTUAL_ENV` n’est pas nécessaire. Adapter la racine si l’installation locale diffère. L’environnement Python, les caches et les fichiers de travail vivent en dehors de Git.
+Prévoir Python 3.11, Node 22 ou supérieur et Git LFS pour les ressources du projet de modèle. Depuis la racine du Lab, avec les chemins du poste local.
 
 ```powershell
-$racine = 'D:\Codex'
-$env:TEMP = Join-Path $racine 'tmp'
-$env:TMP = $env:TEMP
-$env:PIP_CACHE_DIR = Join-Path $racine 'caches\pip'
-$env:npm_config_cache = Join-Path $racine 'caches\npm'
-$atelier = Join-Path $racine 'tools\vtube-physics-lab\wardrobe-py311'
-$py = Join-Path $atelier 'Scripts\python.exe'
-if (!(Test-Path -LiteralPath $atelier)) { python -m venv $atelier }
-& $py -m pip install --only-binary=:all: -r tools/wardrobe/requirements.txt
-& $py -m pip check
-& $py -B tools/wardrobe/preflight.py
-npm run check
+$mod = Join-Path $repoModele 'jade-modeling'
+$profil = Join-Path $mod 'assets\live2d\r21_professional_art\working_v005\tenues\patron.json'
+$adaptateur = Join-Path $mod 'tools'
+& .\tools\wardrobe\setup.ps1 -ProfilePath $profil -Adapter $adaptateur -Core $bibliothequeCore -LinkSkill
+```
+
+`$repoModele` est le dépôt de Jade et `$bibliothequeCore` la DLL Cubism Core de la version cible déjà installée. Les arguments de profil, d’adaptateur et de Core sont facultatifs pour les tests synthétiques. L’installation par défaut utilise `D:\Codex` pour Python, les temporaires et les caches. Les chemins spécifiques au poste figurent dans `tools\vtube-physics-lab\atelier.local.json` sous cette racine, en dehors du dépôt. Une jonction vers le skill versionné évite une copie concurrente. Pour une installation différente, définir `WARDROBE_HOME` et, si nécessaire, `WARDROBE_LAB` et `WARDROBE_PYTHON`. Avec `-UseInstalled`, seules la validation et la configuration locale sont effectuées. Si le skill ne figure pas encore dans la session, appeler son lanceur directement.
+
+## Travailler localement
+
+```powershell
+$outil = 'skills/live2d-outfit/scripts/outfit.py'
+python -B $outil inspect
+python -B $outil brief
+python -B $outil pieces gothic
+python -B $outil plan
+python -B $outil build $lot
+python -B $outil --report $rapport verify $lot
+python -B $outil render $image --state gothic --pose appui-gauche
+python -B $outil vts $dossierVts --zip $archive
+```
+
+Ce parcours reproduit le patron déjà intégré à Jade et vérifie le modèle déjà exporté. Les variables de sortie désignent des emplacements neufs. Pour une nouvelle création, intercaler le dessin, `scan`, `compose`, l’essayage, l’export dans Cubism et la préparation `runtime` décrits dans le guide. Une option globale comme `--profile`, `--adapter`, `--core` ou `--report` précède la commande. Les commandes écrivent un résumé JSON monoligne et renvoient un code non nul à l’échec.
+
+| Action | Résultat et limites |
+|---|---|
+| `inspect`, `catalogue`, `pieces ID` | Décrire la source et les donneurs observés, le catalogue, les panneaux réutilisables et les raccords. Un manifeste seul permet un inventaire limité. |
+| `brief [fiche]`, `scan PNG` | Séparer questions artistiques et omissions locales. Relever les contours et zones ambiguës de la feuille, filtrables par boîte et couleur. |
+| `compose`, `plan` | Étendre un patron dans un nouveau fichier, préserver les indices et hériter des coutures communes. Prévoir les panneaux visibles, les donneurs et la taille de l’atlas. |
+| `layers`, `check`, `render --layers` | Découper les ouvertures, préparer les réserves, écrire les PSD, ranger les matériaux dans un atlas et contrôler les correspondances alpha. L’essayage au repos est approximatif. |
+| `build` | Créer dans un répertoire neuf les mêmes couches et un CMO3. Ajouter un sélecteur aux grilles, transmettre les déformations et écrire une preuve de reprise. Réutiliser uniquement un lot intact. |
+| `verify --raw`, `runtime`, `verify` | Contrôler le MOC3 brut, puis assembler une livraison séparée conservant les actifs de la référence. Vérifier géométrie, UV, dessins, poses déclarées, transitions et fichiers liés. |
+| `vts`, `check-vts` | Préparer à partir du modèle du projet un profil VTube Studio distinct, des expressions sans fondu et un ZIP reproductible. Relire le paquet et ses raccourcis. Le comportement interactif de VTS demande un essai du lecteur. |
+
+### Limites actuelles
+
+Le rig utilise le sérialiseur du propriétaire et ses déformateurs. Le module de confiance `wardrobe_adapter.py` du dépôt cible expose les fonctions d’archive, de géométrie et de grilles. Le Lab ne redistribue ni SDK, ni dessin personnel, ni réglage d’installation. La réimportation requiert de conserver les chemins relatifs des PSD. Une version différente de l’éditeur, une grille incomplète, une source sans gabarit d’image simple ou une nouvelle physique sans donneur nécessitent une adaptation. Un atlas supplémentaire est disponible par construction, de 256 à 4 096 pixels de côté. Le rendu de contrôle lit la géométrie avec le Core puis utilise une rastérisation logicielle. Observer le lecteur final pour les matériaux et la lumière.
+
+La première série a été éprouvée sur une seule source éditable et ses deux coiffures. Le choix discret est vérifié sur fichiers. Les gestes et la physique sont préservés par empreinte. La validation animée, les autres morphologies et l’usage sans adaptation sur tout humanoïde restent ouverts.
+
+## Tests sans modèle privé
+
+```powershell
 npm test
-node tools/run-garment-quality.mjs
+npm ci --prefix tools/wardrobe --ignore-scripts --no-fund --no-audit
+npm test --prefix tools/wardrobe
+python -m pip install -r tools/wardrobe/requirements.txt
+python tools/wardrobe/preflight.py
+python -m unittest discover -s tools/wardrobe/test -p "test_*.py"
 ```
 
-PyYAML sert aussi à valider le futur skill avec `quick_validate.py` de `skill-creator`. Le Lab ne redistribue ni l’éditeur, ni son plugin, ni les modèles ou le Core.
-
-## Lecture facultative de sources locales
-
-```powershell
-& $py -B tools/wardrobe/preflight.py --psd $sourceCorps --psd $sourceCoiffure
-```
-
-Définir les deux variables avec les chemins des fichiers locaux voulus ou ne fournir qu’un seul `--psd`. Les entrées sont numérotées dans l’ordre des arguments. `canvas` contient largeur et hauteur en pixels. `roots` compte les calques et dossiers de premier niveau et `descendants` inclut chaque dossier et son contenu. Le JSON ne contient ni chemin, ni nom de calque, ni image. Le code de sortie vaut zéro pour un contrôle réussi et un en cas d’écart. Un pointeur Git LFS doit être matérialisé avant lecture.
-
-Deux canevas différents demandent de retrouver leurs origines et transformations d’import. Un redimensionnement global ferait dériver les attaches. Garder les sources, rapports détaillés et rendus réels dans l’espace de travail du modèle. La CI du Lab utilise des exemples synthétiques.
+Utiliser le Python de l’environnement isolé ou un environnement de test neuf. Les témoins géométriques et les échantillons de tissu sont créés par les tests. Les sorties privées, exports de travail et dépendances installées restent hors du suivi Git.

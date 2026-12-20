@@ -3,11 +3,12 @@
 [Backlog de réalisation et critères de recette](auto-clothing/05-ATELIER-TENUES.md) · [Préparer l’environnement](../tools/wardrobe/README.md)
 
 - [x] Vérifier le point de départ des deux dépôts, les outils locaux, les PSD et le banc synthétique.
-- [ ] **T01–T03** · Prouver l’export natif, les mesures et la bascule exclusive sur copies.
-- [ ] **T04–T05** · Reconstruire la base de Jade, dessiner la parure assortie et préserver la robe verte.
-- [ ] **T06–T09** · Créer le skill et les outils réutilisables de dessin, d’adaptation, de rig et d’export.
-- [ ] **T10–T12** · Produire la tenue gothique, l’ajouter à Config et contrôler les animations sur les lecteurs réels.
-- [ ] **T13** · Évaluer la généralisation sur un exemple inédit et installer le skill validé.
+- [x] **T01–T03** · Export SDK 5.0, contrôles géométriques et événements de tenue exclusifs sur le modèle de Jade.
+- [x] **T04–T05** · Reconstruire la base de Jade, dessiner la parure assortie et préserver la robe verte.
+- [x] **T06–T09** · Installer le skill et les outils de dessin, d’adaptation, de rig et de contrôle de l’export.
+- [x] **T10–T11** · Produire la robe gothique et l’ajouter à Config sur Web et Android.
+- [ ] **T12** · Terminer la vérification sur téléphone et dans VTS en session. Les vérifications des animations sont reportées.
+- [ ] **T13** · Reprendre le skill sur les prochains vêtements de Jade. La généralisation à une autre morphologie attendra ce retour d’expérience.
 
 Les plans d’octobre restent les références de recherche. Les mentions d’état et de branches ci-dessous sont datées.
 

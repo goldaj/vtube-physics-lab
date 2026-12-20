@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {PNG} from 'pngjs';
+import {readPsd} from 'ag-psd';
+import {spanAt, cut, bleed, pack, traceHem, build, hash} from '../layers.mjs';
+
+function swatch(w=20, h=20) {
+  return {width:w, height:h, data:Buffer.from(Array.from({length:w*h},()=>[100,99,66,255]).flat())};
+}
+const panel = {id:'Panel',rows:[[2,1,18],[16,1,18]],holes:[[[6,7,10],[13,7,10]]]};
+const pixel = (im,x,y,k=3) => im.data[(y*im.width+x)*4+k];
+
+test('cut honours both ends, holes, overlap fades and zero-alpha margins', () => {
+  assert.deepEqual(spanAt([[0,2,4],[4,4,8]],2),[3,6]);
+  assert.equal(spanAt(panel.rows,1),null);
+  const {im,x,y} = cut(swatch(),{...panel,fade:[2,2]});
+  assert.equal(pixel(im,3-x,2-y),0);
+  assert.equal(pixel(im,3-x,3-y),128);
+  assert.equal(pixel(im,3-x,6-y),255);
+  assert.equal(pixel(im,8-x,8-y),0);
+  assert.equal(pixel(im,7-x,8-y),128);
+  assert.equal(pixel(im,0,9),0);
+  assert.equal(pixel(im,im.width-1,9),0);
+  assert.throws(()=>cut(swatch(),{rows:[[1,0,2],[1,1,2]]}),/increasing/);
+  assert.throws(()=>cut(swatch(),{rows:[[21,0,2],[25,1,2]]}),/Invalid cut/);
+});
+
+test('trim follows the contrasting ribbon, rejects holes and suppresses one-pixel outliers', () => {
+  const im=swatch(), option={box:[2,4,10,14],channel:0,relativeTo:1,limit:52,allowance:1};
+  for(let x=2;x<=10;x++) im.data[4*(7*20+x)]=240;
+  im.data[4*(11*20+7)]=250;
+  assert.equal(traceHem(im,option).get(7),8);
+  const layer=cut(im,{...panel,trim:option});
+  assert.equal(pixel(layer.im,4-layer.x,9-layer.y),0);
+  im.data[4*(7*20+4)]=100;
+  assert.throws(()=>traceHem(im,option),/Missing contrasting trim/);
+});
+
+test('texture colour bleed cannot create opaque coverage', () => {
+  const im=swatch(13,13);
+  im.data.fill(0);
+  im.data.set([139,21,56,255],4*(13*6+6));
+  bleed(im,3);
+  assert.equal(pixel(im,6,6),255);
+  assert.equal(pixel(im,7,6),0);
+  assert.equal(pixel(im,7,6,0),139);
+  assert.equal(pixel(im,10,6,0),0);
+});
+
+test('packing preserves order, eight transparent pixels per side, no collisions, no overflow', () => {
+  const items = [25,12,30,31,16,5,8].map((n,i)=>({im:{width:n,height:i+8}}));
+  const xy=pack(items,128);
+  assert.deepEqual(pack(items,128),xy);
+  const seen=new Set();
+  for(const [i,[x,y]] of xy.entries()) {
+    const {width:w,height:h}=items[i].im;
+    assert.ok(x>=8 && y>=8 && x+w<=120 && y+h<=120);
+    for(let b=y-8;b<y+h+8;b++)for(let a=x-8;a<x+w+8;a++) {
+      const k=b*128+a;
+      assert.equal(seen.has(k),false);
+      seen.add(k);
+    }
+  }
+  assert.throws(()=>pack(items,32),/Atlas full/);
+});
+
+test('deterministic PSD, declared layers and atlas from a synthetic swatch', t => {
+  const folder=fs.mkdtempSync(path.join(os.tmpdir(),'wardrobe-'));
+  t.after(()=>fs.rmSync(folder,{recursive:true,force:true}));
+  const image=PNG.sync.write(swatch());
+  fs.writeFileSync(path.join(folder,'swatch.png'),image);
+  const sheet={id:'Sheet',file:'swatch.png',size:[20,20],sha256:hash(image),
+    transform:[2,2,8,2],pieces:[panel,{id:'Pin',rows:[[6,7,10],[13,7,10]]}]};
+  const recipe={version:1,rig:{selector:{id:'ParamLook'}},atlasSize:256,sheets:[sheet]};
+  const a=path.join(folder,'a'), b=path.join(folder,'b');
+  assert.deepEqual(build(recipe,folder,a),build(recipe,folder,b));
+  const psd=readPsd(fs.readFileSync(path.join(a,'Sheet.psd')),{skipLayerImageData:true,skipCompositeImageData:true});
+  assert.deepEqual(psd.children.map(x=>x.name),['Panel','Pin']);
+  assert.throws(()=>build(recipe,folder,a),/EEXIST/);
+  sheet.pieces.push(panel);
+  assert.throws(()=>build(recipe,folder,b),/Duplicate/);
+  sheet.sha256='bad';
+  assert.throws(()=>build(recipe,folder,b),/changed/);
+});

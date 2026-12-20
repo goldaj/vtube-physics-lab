@@ -1,0 +1,15 @@
+{
+  "name": "live2d-wardrobe-tools",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "ag-psd": "30.2.0",
+    "pngjs": "7.0.0"
+  }
+}

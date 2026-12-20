@@ -2,7 +2,9 @@
 
 Lire le [journal de conversation](docs/CHATGPT_PROJECT_HISTORY.md), le [point de reprise](docs/CODEX_ACTIVE_WORK.md) et le [backlog de réalisation](docs/auto-clothing/05-ATELIER-TENUES.md). Les indications de branches d’octobre ci-dessous sont historiques. La [PR #7](https://github.com/goldaj/vtube-physics-lab/pull/7) a été fusionnée dans `develop` à `7fc2184`, avec le prototype et les mesures. Le propriétaire demande ce chantier sur `develop` dans les deux dépôts.
 
-Les outils communs vivent dans `tools/wardrobe/`. Le modèle, les réglages et l’intégration applicative appartiennent au projet Jade. Garder hors du Lab les ressources personnelles, les binaires propriétaires et les rapports privés. Maintenir les niveaux de preuve L0 à L3 et les critères de changement de tenue du backlog. La préparation s’arrête avant fabrication.
+Les outils communs vivent dans `tools/wardrobe/`. Le modèle, les réglages et l’intégration applicative appartiennent au projet Jade. Garder hors du Lab les ressources personnelles, les binaires propriétaires et les rapports privés. Maintenir les niveaux de preuve L0 à L3 et les critères de changement de tenue du backlog.
+
+Le 20 décembre, le propriétaire a donné son feu vert pour la fabrication. Valider d’abord les tenues sur Jade, avec la robe verte par défaut et les pieds nus en sous-vêtements. Reporter l’essai sur un autre humanoïde.
 
 ## Contexte des travaux d’octobre
 

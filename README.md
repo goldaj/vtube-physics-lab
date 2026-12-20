@@ -2,9 +2,9 @@
 
 **Travail en cours sur `develop`** · [Créer des tenues 2D depuis une description](docs/auto-clothing/05-ATELIER-TENUES.md) · [Préparer le poste](tools/wardrobe/README.md) · [Reprendre le travail](docs/CODEX_ACTIVE_WORK.md)
 
-Le mannequin de test et ses mesures sont disponibles. La fabrication de vêtements natifs, le skill Codex et les trois tenues de Jade sont planifiés.
+Le [skill Codex live2d-outfit](skills/live2d-outfit/SKILL.md) et les [outils de fabrication](tools/wardrobe/README.md) ont servi à reproduire le premier lot de Jade. Le vêtement d’origine, la base en parure et la robe rétro gothique se choisissent sur le même modèle. Les illustrations et les sources éditables restent chez le propriétaire du modèle.
 
-**Statut :** phase de recherche et première expérimentation indépendante des outils propriétaires.
+**Périmètre du pilote.** Mesures synthétiques et modèle natif contrôlé sur Jade. L’essai des animations et celui sur une autre morphologie sont reportés.
 
 ## Vision consolidée
 

@@ -1,0 +1,234 @@
+"""Small non-figurative fixtures. Never require an editor, network or proprietary Core."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from factory import prepare
+from pattern import brief_report, catalogue, compose, plan
+from quality import (area_ratio, attachment_errors, material_check, read, seam_area, sha,
+                     state_at, visibility_errors)
+from rig import lattice, transfer
+from runtime_pack import stage
+from trace_panels import components, scan, simplify
+from vts_pack import bundle, validate
+
+
+def save(path, data):
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+
+class Geometry(unittest.TestCase):
+    def test_control_anchors_and_occlusion(self):
+        points = np.array([[1., 2.], [3., 4.]])
+        self.assertEqual(attachment_errors(points.copy(), points), [])
+        wrong = points.copy()
+        wrong[1] += [6, 0]
+        self.assertEqual(attachment_errors(wrong, points), [1])
+        self.assertTrue(attachment_errors(points*np.nan, points))
+        visibility = {"old": [0], "body": [1, 2], "coat": [2]}
+        self.assertEqual(visibility_errors(visibility, {"old": 0, "body": 1, "coat": 1}, 2), [])
+        self.assertEqual(visibility_errors(visibility, {"old": 1, "body": 1, "coat": 1}, 2), ["old"])
+        self.assertEqual(visibility_errors(visibility, {"old": 0, "body": .5}, 1), ["body", "coat"])
+
+    def test_winding_bad_face_and_non_affine_donor(self):
+        rest = np.array([[0., 0.], [10., 0.], [0., 10.], [10., 10.]])
+        tri = np.array([[0, 1, 2]])
+        self.assertEqual(area_ratio(rest, rest, tri)[0], 1)
+        self.assertLess(area_ratio(rest[[0, 2, 1, 3]], rest, tri)[0], 0)
+        distorted = rest.copy()
+        distorted[3, 0] += 3
+        with self.assertRaisesRegex(ValueError, "Non-affine"):
+            transfer(rest, distorted, rest, [distorted])
+
+    def test_weighted_transfer_and_rigid_attachment_not_canvas_pinning(self):
+        rest = np.array([[0., 0.], [8., 0.], [0., 10.], [8., 10.]])
+        local = rest/10 + 3
+        moved = local + [[.2, 0], [.1, -.4], [.2, 0], [1, 0]]
+        warped = transfer(rest, local, rest, [local, moved])
+        np.testing.assert_allclose(warped[1], moved)
+        pin = transfer(rest, local, rest, [local, moved], pin=[0., 0.])
+        np.testing.assert_allclose(pin[1], local+[.2, 0])
+        self.assertGreater(np.linalg.norm(pin[1]-pin[0]), 0)
+
+    def test_grid_trim_and_seam(self):
+        mask = np.zeros((96, 96), np.uint8)
+        with self.assertRaisesRegex(ValueError, "Empty"):
+            lattice(mask, 8)
+        mask[6:9, 6:9] = 255
+        vertices, triangles, edges = lattice(mask, 8)
+        self.assertLess(vertices[:, 0].max(), mask.shape[1])
+        self.assertEqual(triangles.shape[1], 3)
+        self.assertEqual(len(edges), len(set(map(tuple, edges))))
+        self.assertEqual(seam_area(((0, 0), mask), ((2, 2), mask)), 1)
+        self.assertEqual(seam_area(((0, 0), mask), ((3, 3), mask)), 0)
+
+    def test_direct_events_seek_and_same_tick(self):
+        events = [(1., 2), (2., 1), (2., 0)]
+        self.assertEqual([state_at(events, t) for t in (0, 1, 1.99, 2., 1., 0)], [0, 2, 2, 0, 2, 0])
+        with self.assertRaisesRegex(ValueError, "Unsorted"):
+            state_at(events[::-1], 0)
+
+    def test_trace_concavity_keeps_review_flag_and_split_components(self):
+        m = np.zeros((10, 12), bool)
+        m[2:7, 0:4] = True
+        m[3:5, 1:3] = False
+        m[7:9, 8:10] = True
+        sections = components(m, 30, 50, 1, .2)
+        self.assertEqual([p["pixels"] for p in sections], [16, 4])
+        self.assertEqual(sections[0]["box"], [30, 52, 34, 57])
+        self.assertTrue(sections[0]["review"])
+        self.assertEqual(len(simplify([[1, 1, 2], [2, 1, 8], [3, 1, 2]], .5)), 3)
+
+
+class Pattern(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.profile = self.root/"pattern.json"
+        art = self.root/"fabric.png"
+        Image.new("RGBA", (40, 40), (155, 99, 30, 255)).save(art)
+        source = self.root/"sample.cmo3"
+        source.write_bytes(b"fixture for material tests only")
+        self.rig = {"canvas": [80, 80], "regions": {"waist": "Mesh"}, "sourceSha256": sha(source),
+                    "original": ["Mesh"], "selector": {"id": "ParamStyle", "name": "Look",
+                    "states": ["first", "second"]}, "labels": ["Original", "Next"], "seams": [["A", "B", 1]]}
+        self.brief = {"version": 1, "label": "Next", "id": "second", "model": "Test",
+                      "description": "Two strips", "pieces": [{"name": "Fabric", "region": "waist", "fit": "free"}]}
+        save(self.root/"sample.json", self.brief)
+        pieces = [{"id": name, "rows": [[i+2, 6, 28], [i+22, 6, 28]],
+                   "rig": {"part": "PartTest", "donor": "Mesh", "order": 500+i, "show": [1]}}
+                  for i, name in ((0, "A"), (10, "B"))]
+        self.data = {"version": 1, "output": "Example", "brief": "sample.json", "targets": ["vts"],
+                     "source": source.name, "rig": self.rig, "atlasSize": 256, "profile": "Test",
+                     "sheets": [{"file": art.name, "sha256": sha(art), "transform": [2, 2, 0, 0],
+                                 "size": [40, 40], "id": "TestPanel", "pieces": pieces}]}
+        save(self.profile, self.data)
+
+    def test_brief_questions_and_identity(self):
+        complete = brief_report(self.data, self.brief)
+        self.assertEqual(complete["questions"], [])
+        self.assertTrue(complete["ok"])
+        self.assertEqual(len(brief_report(self.data, {"description": "Un truc différent"})["questions"]), 2)
+        self.assertFalse(brief_report(self.data, dict(self.brief, model="Other"))["ok"])
+        self.assertEqual(brief_report(self.data, dict(self.brief, id="third"))["mode"], "new")
+        self.assertFalse(brief_report(self.data, dict(self.brief, visibility="overlay"))["ok"])
+
+    def test_existing_source_art_and_states(self):
+        original = plan(self.profile)
+        self.assertEqual(original, plan(self.profile))
+        self.assertEqual(scan(self.root/"fabric.png", box=(2, 2, 12, 12))["components"][0]["pixels"], 100)
+        bad = read(self.profile)
+        bad["rig"]["selector"]["states"][1] = "first"
+        with self.assertRaises(ValueError):
+            catalogue(bad["rig"])
+        bad = read(self.profile)
+        bad["sheets"][0]["pieces"][0]["rig"]["show"] = [0]
+        with self.assertRaisesRegex(ValueError, "preserved"):
+            plan(self.profile, profile=bad)
+        (self.root/"fabric.png").write_bytes(b"wrong")
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            plan(self.profile)
+
+    def test_compose_keeps_indices_and_inherits_shared_seams(self):
+        brief = self.root/"next.json"
+        save(brief, dict(self.brief, id="third", label="Three"))
+        extra = {"version": 1, "id": "third", "output": "Variant", "reuse": ["A", "B"],
+                 "sheets": [{"id": "Accessory", "file": "fabric.png", "transform": [1, 1, 0, 0],
+                             "pieces": [{"id": "Pin", "rows": [[5, 8, 15], [12, 8, 15]],
+                                         "rig": {"part": "PartPin", "region": "waist", "order": 510}}]}]}
+        result = compose(self.profile, brief, extra)
+        fitted = plan(self.profile, profile=result)
+        self.assertEqual(fitted["visibility"], {"Mesh": [0], "A": [1, 2], "B": [1, 2], "Pin": [2]})
+        self.assertEqual(fitted["seams"], [["A", "B", 1], ["A", "B", 2]])
+        self.assertEqual(result["sheets"][-1]["pieces"][0]["rig"]["donor"], "Mesh")
+        self.assertEqual(read(self.profile), self.data)
+        with self.assertRaisesRegex(ValueError, "Missing shared"):
+            compose(self.profile, brief, dict(extra, reuse=["bad"]))
+
+    def test_psd_build_reuse_and_stale_failures(self):
+        dest = self.root/"cut"
+        self.assertFalse(prepare(self.profile, dest)["reuse"])
+        self.assertTrue(prepare(self.profile, dest)["reuse"])
+        self.assertEqual(material_check(dest)["seams"], 1)
+        save(self.profile, dict(self.data, atlasSize=512))
+        with self.assertRaisesRegex(ValueError, "changed"):
+            prepare(self.profile, dest)
+        save(self.profile, self.data)
+        (dest/"A.png").write_bytes(b"invalid")
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            material_check(dest)
+        with self.assertRaisesRegex(ValueError, "files changed"):
+            prepare(self.profile, dest)
+
+    def test_runtime_keeps_old_pages_rejects_accidental_repaints(self):
+        baseline = self.root/"reference.json"
+        native = self.root/"raw.model3.json"
+        (self.root/"previous.moc3").write_bytes(b"fixture-old")
+        (self.root/"export.moc3").write_bytes(b"fixture-new")
+        (self.root/"other.png").write_bytes(b"fixture-page")
+        save(self.root/"display.json", {})
+        save(self.root/"physics.json", {"PhysicsSettings": [{}]})
+        save(baseline, {"FileReferences": {"Moc": "previous.moc3", "Textures": ["fabric.png"],
+                                           "Physics": "physics.json"}})
+        save(native, {"FileReferences": {"Moc": "export.moc3", "Textures": ["fabric.png", "other.png"],
+                                         "DisplayInfo": "display.json"}})
+        save(self.profile, dict(self.data, model=baseline.name, delivery={"manifest": "Model.model3.json"}))
+        target = self.root/"app"
+        result = stage(self.profile, native, target, "new")
+        self.assertEqual(result["pages"], 2)
+        self.assertEqual(result["physicsGroups"], 1)
+        refs = read(target/"Model.model3.json")["FileReferences"]
+        self.assertEqual(refs["Textures"][0], "fabric.png")
+        self.assertEqual((target/refs["Moc"]).read_bytes(), b"fixture-new")
+        self.assertFalse((target/"previous.moc3").exists())
+        with self.assertRaisesRegex(ValueError, "new staging"):
+            stage(self.profile, native, target, "new")
+        broken = read(native)
+        broken["FileReferences"]["Textures"][0] = "other.png"
+        save(native, broken)
+        with self.assertRaisesRegex(ValueError, "page 0 changed"):
+            stage(self.profile, native, self.root/"other", "new")
+
+    def test_portable_package_distinct_identity_and_switches(self):
+        motion = self.root/"idle.motion3.json"
+        save(motion, {})
+        manifest = self.root/"sample.model3.json"
+        (self.root/"sample.moc3").write_bytes(b"non-runtime fixture")
+        save(manifest, {"FileReferences": {"Moc": "sample.moc3", "Textures": ["fabric.png"],
+             "Motions": {"Idle": [{"File": motion.name}]}, "Expressions": []}})
+        template = self.root/"template.vtube.json"
+        save(template, {"Name": "Original", "ModelFolder": "<VTS_MODEL_BASE_PATH_PLACEHOLDER>",
+                        "FileReferences": {"Model": manifest.name},
+                        "Hotkeys": [{"Action": "ToggleExpression", "File": "exp.exp3.json"}]})
+        save(self.profile, dict(self.data, delivery={"vtsTemplate": template.name}))
+        dest = self.root/"first"/"Candidate"
+        archive = self.root/"candidate.zip"
+        first = bundle(self.profile, manifest, dest, archive)
+        second = bundle(self.profile, manifest, self.root/"second"/"Candidate", self.root/"second.zip")
+        self.assertEqual(first, second)
+        self.assertEqual(validate(dest)["hotkeys"], 2)
+        self.assertEqual(read(template)["Name"], "Original")
+        for i, key in enumerate(read(dest/"Candidate.vtube.json")["Hotkeys"]):
+            self.assertFalse(key["IsGlobal"])
+            self.assertEqual(key["FadeSecondsAmount"], 0)
+            exp = read(dest/"expressions"/key["File"])
+            self.assertEqual(exp["Parameters"], [{"Id": "ParamStyle", "Value": i, "Blend": "Overwrite"}])
+        with self.assertRaises(FileExistsError):
+            bundle(self.profile, manifest, dest)
+        (dest/motion.name).unlink()
+        with self.assertRaises(FileNotFoundError):
+            validate(dest)
+
+
+if __name__ == "__main__":
+    unittest.main()

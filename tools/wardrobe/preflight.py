@@ -27,6 +27,16 @@ def main():
     except (OSError, ValueError, subprocess.SubprocessError):
         errors.append("node:unavailable")
 
+    here = Path(__file__).resolve().parent
+    expected_node = json.loads((here / "package.json").read_text("utf-8"))["dependencies"]
+    report["modules"] = {}
+    for package, version in expected_node.items():
+        spec = here / "node_modules" / package / "package.json"
+        resolved = json.loads(spec.read_text("utf-8"))["version"] if spec.is_file() else None
+        report["modules"][package] = resolved
+        if resolved != version:
+            errors.append(f"{package}:expected-{version}")
+
     for line in Path(__file__).with_name("requirements.txt").read_text("utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue

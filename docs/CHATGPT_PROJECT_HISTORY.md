@@ -1,5 +1,27 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 20 décembre 2026 · fabrication sur Jade
+
+**Utilisateur.** « Ok, tu as mon feu vert. Je valide la robe verte par défaut et les pieds nus en sous-vêtements. » Souhaite voir les premiers rendus, avancer en autonomie et garder l’essai sur un second humanoïde pour plus tard. Il privilégie plusieurs vêtements concrets sur Jade.
+
+**Assistant, synthèse.** Présente les premières études du dessin de travail. Distingue la préparation artistique du rig et de la recette native.
+
+**Utilisateur, synthèse des retours successifs.** Retenir la plus petite coupe et supprimer l’effet de double épaisseur. Restaurer les volumes de la référence et faire varier la transparence du tissu du haut. Éviter les brillances humides et les plis artificiels. Affiner les détails du soutien-gorge.
+
+**Assistant, synthèse.** Reprend la matière mate, les bordures, les ombres et les attaches, en gardant les sources d’inspiration privées. Ces échanges ordonnés couvrent le début de la fabrication. Les heures individuelles absentes, les fichiers personnels et les transcriptions techniques sont exclus.
+
+**Utilisateur.** Après les premières études, « on peut partir sur ce dernier dessin. Il est parfait. » Autorise la prise de contrôle, demande de privilégier outils locaux, MCP et ligne de commande. Précise « j'avais déjà ouvert cubism, il ne faut pas l'ouvrir 2 fois ».
+
+**Assistant, synthèse.** Réutilise ensuite la session de l’éditeur pour le lot de vêtements. Présente un premier dessin gothique puis reprend la coupe et la lumière.
+
+**Utilisateur, synthèse.** Les bras donnent une impression de disproportion. « en fait le carré fait trop carré parfait ». Demande les boucles près des pointes des oreilles, légèrement rapprochées, puis plus bas sur la fourrure blanche.
+
+**Assistant, synthèse.** Réduit les manches et arrondit les coins du col. Réutilise les bras et le cou du modèle et déplace les attaches. Présente les vues avec les deux coiffures.
+
+**Utilisateur.** « top » après le déplacement des bijoux.
+
+**Assistant, synthèse.** Monte le lot, réexporte et contrôle les pièces, corrige les bretelles et l’ourlet, prépare Config et un paquet VTS séparé. Livre les outils et le skill. Les validations de dessins et les essais de pose sont distingués d’une recette animée. Cette suite couvre les échanges disponibles, sans les images privées ni les messages techniques. Les horodatages individuels manquants ne sont pas reconstitués.
+
 ## 20 décembre 2026 · atelier de vêtements 2D
 
 **Utilisateur, synthèse du message initial.** Préparer le terrain, annoncer le moment où tout est prêt, puis réaliser un skill Codex pour GPT 6.3 Astra et des outils locaux déterministes qui économisent les tokens. Conserver le Lab générique pour d’autres humanoïdes. Prendre Jade comme pilote, avec une base en sous-vêtements assortis, la robe verte existante et le choix de tenue dans Config. Développer sur `develop` dans le Lab et dans Jade. Reporter le dressing. La première création reprend la description par Jade d’une robe noire rétro gothique chic, détails rouge sang et argent, collants et bottines.
