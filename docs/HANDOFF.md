@@ -1,3 +1,7 @@
+# Passation du 21 décembre 2026 · étude NeDO
+
+Le [dossier de recherche](recherche/nedo/README.md) distingue les résultats du manuscrit, les mesures du MOC3 v57 et la simulation synthétique. La [proposition d’essai](recherche/nedo/04-protocole.md) concerne le signal puis le déphasage du ruban. Le modèle et l’application sont inchangés. Conserver les traces privées hors dépôt.
+
 # Passation du 21 décembre 2026 · temps et jetons
 
 Le [suivi des mesures](auto-clothing/06-MESURES-FABRICATION.md) regroupe les résultats vérifiés du gilet de Jade et le protocole à reprendre avec le [skill](../skills/live2d-outfit/SKILL.md). Il sépare le travail de création des tâches d’intégration. Les rapports privés restent dans le projet du modèle. La comparaison entre plusieurs fabrications reste ouverte.

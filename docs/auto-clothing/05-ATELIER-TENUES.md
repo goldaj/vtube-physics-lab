@@ -4,6 +4,8 @@
 
 ## Bilan du pilote
 
+**21 décembre · Dynamique en mouvement.** La [sonde NeDO sur le gilet v57](../recherche/nedo/02-jade.md) distingue l’amplitude forcée du rig et l’étendue réellement observée sur six secondes. Les [essais proposés pour T12](../recherche/nedo/04-protocole.md) séparent l’influence de l’entrée, du nombre de commandes et du solveur. La validation visuelle reste ouverte.
+
 Le [suivi des temps et des jetons](06-MESURES-FABRICATION.md) commence avec la tenue d’hiver de Jade v57. La première mesure couvre la fabrication jusqu’au contrôle natif. Elle exclut l’intégration dans Jade.
 
 **20 décembre · Jade v57, gilet et flanelle.** Le patron réutilise les bras et le raccord du cou et ajoute douze pièces. Le premier essayage a révélé des jours aux épaules et aux hanches. Le deuxième prolonge la matière sous les pièces mobiles. Les deux revers, les manches et les jambes suivent leurs donneurs. Les [zones de mouvement](../../skills/live2d-outfit/references/formats.md#animer-un-pan-de-tissu) des pans et du ruban réutilisent une sortie de la physique. Deux courses forcées dans le modèle exporté donnent des déplacements maximaux de 13,124 et 11,029 pixels de canevas. Une modification de l’atlas a exigé de recaler la matière privée. La portée visuelle des changements se limite au nouvel état. La recette en direct et le transfert à une autre silhouette restent à faire.

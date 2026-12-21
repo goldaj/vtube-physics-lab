@@ -1,5 +1,7 @@
 # Point de départ · 21 décembre 2026
 
+**Recherche NeDO.** Lire le [dossier expérimental](recherche/nedo/README.md) avant de travailler sur la dynamique du gilet. Une seule commande pilote encore la maille et le ruban. Le premier essai proposé isole l’entrée puis l’inertie du ruban. Ne pas considérer les résultats synthétiques comme une validation visuelle.
+
 **Mesures de fabrication.** Le [tableau par tenue](auto-clothing/06-MESURES-FABRICATION.md) contient le premier relevé de Jade v57. Pour le prochain vêtement, mesurer du choix validé jusqu’au contrôle natif, puis ajouter une ligne avant de passer à l’intégration. Garder les compteurs bruts sur le poste.
 
 **Jade v57.** La tenue choisie est le gilet sauge sur haut écru avec pantalon en flanelle et chaussons unis. L’état `winter` réutilise les proportions de la v56. Le [bilan du pilote](auto-clothing/05-ATELIER-TENUES.md#bilan-du-pilote) précise les réserves de matière et le contrôle de mouvement. Les deux extrêmes ont été relevés dans le MOC3. Le rapport `verify` inclut désormais `swayPx`.

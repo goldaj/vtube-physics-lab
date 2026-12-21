@@ -1,5 +1,7 @@
 # VTube Physics Lab / Live2D Remote Lab
 
+**Recherche textile** · [NeDO et les vêtements de Jade](docs/recherche/nedo/README.md) · Diagnostic du gilet v57, prototype numérique reproductible et choix de physique à tester.
+
 **Travail en cours sur `develop`** · [Créer des tenues 2D depuis une description](docs/auto-clothing/05-ATELIER-TENUES.md) · [Préparer le poste](tools/wardrobe/README.md) · [Reprendre le travail](docs/CODEX_ACTIVE_WORK.md)
 
 Le [skill Codex live2d-outfit](skills/live2d-outfit/SKILL.md) et les [outils de fabrication](tools/wardrobe/README.md) ont servi à préparer les tenues de Jade. La robe verte, la parure, la robe rétro gothique et le gilet d’hiver se choisissent sur le même modèle. Les illustrations et les sources éditables restent chez le propriétaire du modèle.

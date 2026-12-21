@@ -2,6 +2,9 @@
 
 [Backlog de réalisation et critères de recette](auto-clothing/05-ATELIER-TENUES.md) · [Préparer l’environnement](../tools/wardrobe/README.md)
 
+- [x] **Étude du 21 décembre** · [NeDO et dynamique vestimentaire](recherche/nedo/README.md), sonde v57 et expérience numérique.
+- [ ] **Piste proposée, T12** · [Comparer A0, A1 et A2](recherche/nedo/04-protocole.md) sur Jade si le travail de dynamique est lancé. Préserver la robe verte et relire la physique du paquet livré.
+
 - [x] Vérifier le point de départ des deux dépôts, les outils locaux, les PSD et le banc synthétique.
 - [x] **T01–T03** · Export SDK 5.0, contrôles géométriques et événements de tenue exclusifs sur le modèle de Jade.
 - [x] **T04–T05** · Reconstruire la base de Jade, dessiner la parure assortie et préserver la robe verte.

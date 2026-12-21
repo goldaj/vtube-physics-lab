@@ -1,5 +1,12 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 21 décembre 2026 · Recherche sur le réalisme des vêtements
+
+Échange disponible dans le fil de Jade, première question citée, demande complémentaire et réponse résumées. Les heures individuelles ne sont pas établies. Les données privées, les échanges intermédiaires et les sorties brutes des outils sont exclus.
+
+- **Utilisateur** · « est-ce qu'on peut utiliser le Neuro Deformable Optimizer de l'université de Dalian (ou recoder une version simplifiée) afin de donner un meilleur réalisme aux vêtements de Jade ? » Demande une étude complète et scientifique dans un répertoire dédié du dépôt et une synthèse dans le fil.
+- **Assistant** · Identifie Neural Deformable Optimizer de Dalian et NVIDIA, étudie les sources et les droits, mesure le canal partagé du gilet v57 et compare plusieurs calculs sur des bandes synthétiques. Le [dossier](recherche/nedo/README.md) propose de tester d’abord le signal puis une réponse indépendante du ruban. Cette piste n’a pas été appliquée au modèle.
+
 ## 21 décembre 2026 · Mesures de fabrication dans le Lab
 
 Échange disponible dans le fil de Jade. Question reproduite et réponse résumée. Les heures individuelles des messages ne sont pas établies. Les relevés du compte, les journaux bruts et les ressources privées sont exclus.
