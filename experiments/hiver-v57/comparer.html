@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:; img-src data:">
+<title>Jade · Le gilet d’hiver en mouvement</title>
+<style>
+:root{color-scheme:light;--papier:#f6f2e9;--sapin:#163e37;--baie:#862e38;--trait:#d1d2c4;--doux:#4e625c;--blanc:#fffdf7;
+font:16px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--papier);color:var(--sapin)}
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+main{width:min(96vw,calc((100svh - 306px)*3.56),1700px);min-width:min(96vw,1040px);margin:clamp(12px,3.8vh,45px) auto 28px}
+[hidden]{display:none!important}
+header,nav,footer,.row,.toolbar,.capsule,.actions,.legend,.vote{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,nav,footer,.row{justify-content:space-between}
+h1,.jade{font:400 clamp(22px,2.4vw,36px)/1.2 Georgia,serif;letter-spacing:-.7px}
+.jade{font-style:italic;display:flex;align-items:center;gap:8px;font-size:clamp(26px,2.6vw,41px);border-right:1px solid #adb8ad;padding-right:20px;margin-right:6px}
+header{margin-bottom:20px}
+nav{border-top:1px solid var(--trait);padding:14px 0}
+button,select{font:inherit;font-weight:600;line-height:1.15;background:transparent;color:inherit;cursor:pointer;border:none;border-radius:8px;padding:10px 13px}
+button,select,a,input{touch-action:manipulation;accent-color:var(--baie)}
+button:hover,select:hover{background:#e8e7dc}
+:focus-visible{outline:3px solid #b95448;outline-offset:3px}
+button[aria-pressed=true],#play,.primary{background:var(--sapin);color:white}
+button[aria-pressed=true]:hover,#play:hover,.primary:hover{background:#23564d}
+button:disabled,input:disabled{opacity:.45;cursor:default}
+.capsule{border-radius:11px;padding:3px;gap:1px;background:#e8e8dd}
+.capsule button{padding:9px 16px}
+#blind,.outlined{border:1px solid #96a99e}
+#blind{background:var(--blanc)}
+#blind:hover{background:#e8e8df}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{background:#e2d6c6;border-radius:13px 13px 0 0;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.legend{display:grid;grid-template-columns:1fr 54px 1fr;gap:0;margin:0 0 13px}
+.side{display:flex;justify-content:center;align-items:center;padding:7px;min-height:53px;gap:10px}
+.side select{max-width:100%;font-size:clamp(14px,1.3vw,19px);text-align:center}
+.side span{font-weight:600}
+#swap,#prev,#next{font-size:21px;padding:6px 12px}
+#swap{height:36px;border-radius:25px;border:1px solid var(--trait)}
+.toolbar{padding:14px 16px;border-radius:14px;gap:10px;background:var(--blanc);border:1px solid var(--trait);font-variant-numeric:tabular-nums}
+#play{min-width:100px}
+#timeline{min-width:125px;flex:1;margin:0 5px;cursor:pointer}
+output{font-size:15px;color:var(--doux)}
+select#speed{border:1px solid var(--trait);padding:8px 10px}
+.vote{justify-content:center;gap:8px;min-height:46px;margin:6px auto 13px}
+.vote p{font-weight:600;padding-right:10px}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+details p{max-width:960px;margin:8px 0}
+p,footer{color:var(--doux);font-size:15px}
+footer{margin-top:14px}
+a{color:var(--baie);text-underline-offset:.2em}
+#cue{color:var(--baie)}
+#cue:disabled{visibility:hidden}
+#help{color:var(--baie);background:#fffaf0;border:1px solid #bbe0c6;padding:14px;margin-bottom:12px;border-radius:8px}
+dialog{background:var(--blanc);color:var(--sapin);padding:24px;width:min(94vw,610px);border-radius:14px;border:1px solid var(--trait)}
+dialog::backdrop{background:#0d302bc4}
+dialog h2{margin:0 0 10px;font:29px Georgia,serif}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+th,td{border-bottom:1px solid var(--trait);padding:8px 6px}
+dialog p{margin:14px 0}
+video{position:fixed;left:0;bottom:0;pointer-events:none;width:1px;height:1px;opacity:0}
+@media (max-width:850px){:root{font-size:14px}.toolbar{gap:4px;padding:10px}#timeline{order:-1;flex-basis:100%}#speed{margin-left:auto}nav{gap:7px}.capsule button{padding:8px 11px}.actions{gap:8px}}
+@media (max-width:640px){.panels{gap:4px}main{margin-top:15px}header{margin-bottom:12px}.jade{padding-right:8px;margin-right:0}.legend{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr)}.side,.side select,#swap{padding:4px}.side{min-height:42px}.side select{font-size:12px}.toolbar{flex-wrap:wrap}#play{min-width:78px}#prev,#next{font-size:17px;padding:6px}.toolbar output{font-size:12px}.capsule button{padding:7px 8px}#cue{padding:6px 0;font-size:13px}p,footer{font-size:13px}}
+</style>
+<main>
+<header>
+ <div class="row"><span class="jade"><svg viewBox="0 0 40 56" width="32" aria-hidden="true">
+ <path fill="#163e37" d="M18 37Q-2 32 4 5Q21 15 18 37M20 33Q17 14 38 10Q38 28 20 33"/>
+ <path stroke="#f6f2e9" stroke-width="1.25" d="M18 37L9 16M19 34L32 16"/>
+ <g fill="#862e38"><circle cx="13" cy="39" r="5"/><circle cx="25" cy="39" r="5"/><circle cx="19" cy="49" r="5"/></g></svg>Jade</span>
+ <h1>Le gilet d’hiver</h1></div>
+ <button id="blind">Comparer à l’aveugle</button>
+</header>
+<nav aria-label="Vues">
+ <div class="actions">
+  <div class="capsule" aria-label="Mouvement" role="group">
+   <button id="test" aria-pressed="true">Appuis</button><button id="idle" aria-pressed="false">Repos</button>
+  </div>
+  <button id="cue">↺ &nbsp;Changement d’appui</button>
+ </div>
+ <div class="capsule" aria-label="Cadrage" role="group">
+  <button id="whole" aria-pressed="true">Gilet</button><button id="hem" aria-pressed="false">Ourlet</button><button id="bow" aria-pressed="false">Ruban</button>
+ </div>
+</nav>
+<video id="source" playsinline muted preload="auto" src="Plans-synchronises.mp4"></video>
+<p id="help" role="alert" hidden>Ouvre cette page dans un navigateur compatible H.264. Vérifie que le fichier <strong>Plans-synchronises.mp4</strong> est dans le même dossier que cette page.</p>
+<div class="panels">
+ <figure><canvas id="left" width="1280" height="720" aria-label="Vue gauche"></canvas></figure>
+ <figure><canvas id="right" width="1280" height="720" aria-label="Vue droite"></canvas></figure>
+</div>
+<div class="legend">
+ <div class="side"><select id="a" aria-label="Version à gauche"></select><span hidden>Gauche</span></div>
+ <button id="swap" aria-label="Inverser les côtés" title="Inverser les côtés">⇄</button>
+ <div class="side"><select id="b" aria-label="Version à droite"></select><span hidden>Droite</span></div>
+</div>
+<div class="vote" hidden id="vote">
+ <p id="question" aria-live="polite"></p>
+ <button data-answer="0" class="outlined">Gauche</button><button data-answer="-1" class="outlined">Égalité</button><button data-answer="1" class="outlined">Droite</button>
+</div>
+<div class="toolbar" role="group" aria-label="Lecture en boucle">
+ <button id="play">Lecture</button>
+ <button id="prev" title="Image précédente" aria-label="Image précédente">‹</button>
+ <button id="next" title="Image suivante" aria-label="Image suivante">›</button>
+ <input id="timeline" type="range" min="0" max="389" step="1" value="0" aria-label="Position dans la séquence">
+ <output id="time" for="timeline">0,00 / 13 s</output>
+ <select id="speed" aria-label="Vitesse">
+  <option value="1">1 ×</option><option value=".5">0,5 ×</option><option value=".25">0,25 ×</option>
+ </select>
+</div>
+<footer><span id="note">Appuis dirigés · Cadrage suivi à la taille · 30 images/s</span>
+ <a href="Comparatif-Jade-Hiver.mp4">Voir le montage complet ↗</a></footer>
+<details>
+ <summary>Comment juger le mouvement&nbsp;?</summary>
+ <p>Observe d’abord le bord du gilet par rapport aux carreaux, puis les deux pointes du ruban quand Jade s’arrête. Le plan « Repos » reprend la boucle de 36 secondes. L’espace commande la lecture. Les flèches gauche et droite avancent d’une image dans chaque sens.</p>
+ <p>Le mode à l’aveugle masque les noms et présente les six paires dans un ordre aléatoire. Commence chaque paire à la même vitesse. Tu peux reprendre un passage avant de choisir. Les réponses restent en mémoire le temps de la série. La page affiche ensuite ton relevé, sans établir de classement ni transmettre de données.</p>
+</details>
+<dialog id="report" aria-labelledby="titre"><h2 id="titre">Ta lecture des six paires</h2>
+<p>Les noms correspondent aux positions que tu viens de voir.</p>
+<table><thead><tr><th>Gauche</th><th>Droite</th><th>Choix</th></tr></thead><tbody id="results"></tbody></table>
+<p id="context"></p>
+<form method="dialog"><button class="primary">Revenir au gilet</button></form></dialog>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const video=$("source"), bar=$("timeline"), menus=[$("a"),$("b")];
+const names=["A0 · Actuel v57","A1 · Mouvement lié","A2 · Ruban libre","B · Brins séparés"];
+const ctx=["left","right"].map(id=>$(id).getContext("2d",{alpha:false}));
+const clips={test:[0,390],idle:[390,1080]};
+const crops={whole:[0,0,1280,720],hem:[168,189,944,531],bow:[352,77,576,324]};
+let clip="test", crop="whole", pair=[0,2], trial=null, frame=0, seek=0, playing=false;
+function draw(){
+ if(video.readyState<2||video.seeking)return;
+ const [x,y,w,h]=crops[crop];
+ pair.forEach((v,i)=>{
+  ctx[i].imageSmoothingQuality="high";
+  ctx[i].drawImage(video,(v%2)*1280+x,Math.floor(v/2)*720+y,w,h,0,0,1280,720);
+ });
+}
+function display(f){
+ frame=f;bar.value=f;
+ $("time").textContent=(f/30).toFixed(2).replace(".",",")+" / "+(clips[clip][1]/30)+" s";
+}
+function jump(f){
+ const [first,count]=clips[clip];
+ const i=Math.max(0,Math.min(count-1,Number(f)));
+ display(i);
+ seek=(first+i+.15)/30;
+ if(video.readyState>=1)video.currentTime=seek;
+}
+function run(on){
+ playing=on;
+ $("play").textContent=on?"Pause":"Lecture";
+ if(on) video.play().catch(e=>{if(e.name!=="AbortError")run(false)});
+ else video.pause();
+}
+function tick(time){
+ if(video.seeking||video.readyState<2)return;
+ const [first,count]=clips[clip];
+ const f=Math.floor(time*30+.001)-first;
+ if(f<0||f>=count){if(playing)jump(0);return}
+ display(f);draw();
+}
+if("requestVideoFrameCallback" in video){
+ const shown=(now,data)=>{if(playing)tick(data.mediaTime);video.requestVideoFrameCallback(shown)};
+ video.requestVideoFrameCallback(shown);
+}else{
+ const poll=()=>{if(playing)tick(video.currentTime);requestAnimationFrame(poll)};
+ requestAnimationFrame(poll);
+}
+video.onloadedmetadata=()=>{
+ if(video.videoWidth!==2560||video.videoHeight!==1440||Math.abs(video.duration-49)>.02)$("help").hidden=false;
+ if(seek>0)video.currentTime=seek;
+};
+video.onloadeddata=draw;
+video.onseeked=draw;
+video.onended=()=>{if(playing){jump(0);run(true)}};
+video.onerror=()=>$("help").hidden=false;
+if(video.error)video.onerror();
+const step=k=>{run(false);jump(frame+k)};
+$("play").onclick=()=>run(!playing);
+$("prev").onclick=()=>step(-1);
+$("next").onclick=()=>step(1);
+bar.oninput=()=>{run(false);jump(bar.value)};
+$("speed").onchange=()=>{video.playbackRate=Number($("speed").value)};
+$("cue").onclick=()=>{jump(95);run(true)};
+function selectGroup(keys,id){for(const k of keys)$(k).setAttribute("aria-pressed",k===id)}
+for(const k of Object.keys(clips))$(k).onclick=()=>{
+ clip=k;selectGroup(Object.keys(clips),k);
+ bar.max=clips[k][1]-1;$("cue").disabled=k!=="test";
+ $("note").textContent=(k==="test"?"Appuis dirigés":"Boucle d’origine")+" · Cadrage suivi à la taille · 30 images/s";
+ jump(0);
+};
+for(const k of Object.keys(crops))$(k).onclick=()=>{crop=k;selectGroup(Object.keys(crops),k);draw()};
+function label(){menus.forEach((s,i)=>s.value=String(pair[i]));draw()}
+menus.forEach((s,i)=>{
+ names.forEach((text,j)=>s.add(new Option(text,j)));
+ s.onchange=()=>{
+  const n=Number(s.value);
+  if(n===pair[1-i])pair.reverse();else pair[i]=n;
+  label();
+ };
+});
+$("swap").onclick=()=>{pair.reverse();label()};
+function anonymous(on){
+ $("blind").textContent=on?"Quitter la série":"Comparer à l’aveugle";
+ $("swap").style.visibility=on?"hidden":"visible";
+ $("vote").hidden=!on;
+ menus.forEach(s=>{s.hidden=on;s.nextElementSibling.hidden=!on});
+ if(!on){pair=trial.saved;trial=null;label();return}
+ const shuffle=list=>{
+  for(let i=list.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];
+  }
+  return list;
+ };
+ // Chacune des quatre variantes apparaît au moins une fois de chaque côté.
+ const [u,v,w,x]=shuffle([0,1,2,3]);
+ const list=shuffle([[u,v],[v,w],[w,x],[x,u],[u,w],[v,x]]);
+ trial={saved:pair,list,answers:[]};advance();
+}
+function advance(){
+ const i=trial.answers.length;
+ if(i<6){
+  $("question").textContent="Paire "+(i+1)+" / 6 · Quel mouvement préfères-tu ?";
+  pair=trial.list[i];jump(0);run(true);return;
+ }
+ run(false);
+ const tbody=$("results");tbody.replaceChildren();
+ trial.answers.forEach(({p,answer})=>{
+  const tr=tbody.insertRow();
+  [names[p[0]],names[p[1]],answer===-1?"Égalité":names[p[answer]]].forEach(t=>tr.insertCell().textContent=t);
+ });
+ $("context").textContent="Dernière vue de chaque paire, dans l’ordre des essais. "+trial.answers.map(({view},j)=>(j+1)+" · "+view).join(" / ");
+ anonymous(false);$("report").showModal();
+}
+$("blind").onclick=()=>anonymous(!trial);
+$("report").onclose=()=>{$("results").replaceChildren();$("context").textContent=""};
+document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{
+ if(!trial)return;
+ trial.answers.push({p:pair.slice(),answer:Number(b.dataset.answer),
+  view:$(clip).textContent+" / "+$(crop).textContent+" / "+$("speed").selectedOptions[0].textContent});
+ advance();
+});
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||$("report").open||e.target.matches("input,select"))return;
+ if(e.code==="Space"&&(!e.target.matches("button")||!e.target.matches(":focus-visible"))){e.preventDefault();run(!playing)}
+ if(e.code==="ArrowLeft"||e.code==="ArrowRight"){e.preventDefault();step(e.code==="ArrowLeft"?-1:1)}
+});
+label();
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)run(true);
+</script>
+</html>

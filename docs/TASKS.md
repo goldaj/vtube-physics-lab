@@ -3,7 +3,8 @@
 [Backlog de réalisation et critères de recette](auto-clothing/05-ATELIER-TENUES.md) · [Préparer l’environnement](../tools/wardrobe/README.md)
 
 - [x] **Étude du 21 décembre** · [NeDO et dynamique vestimentaire](recherche/nedo/README.md), sonde v57 et expérience numérique.
-- [ ] **Piste proposée, T12** · [Comparer A0, A1 et A2](recherche/nedo/04-protocole.md) sur Jade si le travail de dynamique est lancé. Préserver la robe verte et relire la physique du paquet livré.
+- [x] **T12, pilote L1** · [Comparer A0, A1, A2 et l’essai B sur les brins](../experiments/hiver-v57/README.md). Trois paquets relus indépendamment et film produit. La v57 livrée est préservée.
+- [ ] **T12, appréciation** · Recueillir le choix du propriétaire en mouvement, égalité possible. Si un changement est retenu, mesurer la cadence du lecteur cible et contrôler les raccords et les sélections à chaud avant intégration.
 
 - [x] Vérifier le point de départ des deux dépôts, les outils locaux, les PSD et le banc synthétique.
 - [x] **T01–T03** · Export SDK 5.0, contrôles géométriques et événements de tenue exclusifs sur le modèle de Jade.

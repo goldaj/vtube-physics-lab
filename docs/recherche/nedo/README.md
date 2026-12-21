@@ -2,6 +2,8 @@
 
 **Étude de faisabilité du 21 décembre 2026 · VTube Physics Lab · Jade v57**
 
+**Suite expérimentale du même jour.** Le [pilote du gilet v57](../../../experiments/hiver-v57/README.md) met en œuvre la comparaison A0, A1 et A2, avec une troisième proposition exploratoire pour les deux pointes du lien. Dans ce film, B désigne les brins. La voie B du document de faisabilité étudie la géométrie à commandes constantes. La [mesure sur les arêtes](../../../experiments/hiver-v57/resultats.md) en est une première étape hors ligne. Cette page conserve les conclusions d’origine.
+
 **Oui, surtout comme source de méthodes pour préparer les mouvements.** Le premier essai recommandé consiste à donner au ruban une inertie indépendante des pans du gilet dans Cubism. Le solveur 3D complet deviendrait utile comme référence hors ligne si des plis ou des contacts difficiles résistent à une simulation plus simple. Aucune modification du modèle, du lecteur ou des tenues dans ce lot.
 
 ## Les trois résultats qui orientent la décision

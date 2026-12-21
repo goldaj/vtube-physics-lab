@@ -1,0 +1,116 @@
+{
+  "equalJson": [
+    "separation",
+    "montage",
+    "lecture",
+    "reglage",
+    "geometrie",
+    "recette",
+    "couverture",
+    "cadence",
+    "intervalles"
+  ],
+  "npz": 22,
+  "arrays": 108,
+  "timingRepeat": {
+    "warm": 32,
+    "count": 120,
+    "batch": 128,
+    "blocks": 16,
+    "passes": 4,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "angleRequested": "D3D11",
+    "timing": {
+      "A0": {
+        "imageMs": {
+          "n": 480,
+          "p50": 4.0,
+          "p95": 7.11,
+          "p99": 12.3
+        },
+        "inputAndPhysicsUs": {
+          "n": 64,
+          "p50": 32.421875,
+          "p95": 73.90625,
+          "p99": 136.25
+        }
+      },
+      "A1": {
+        "imageMs": {
+          "n": 480,
+          "p50": 4.1,
+          "p95": 7.9,
+          "p99": 9.1
+        },
+        "inputAndPhysicsUs": {
+          "n": 64,
+          "p50": 33.59375,
+          "p95": 45.078125,
+          "p99": 49.8828125
+        }
+      },
+      "A2": {
+        "imageMs": {
+          "n": 480,
+          "p50": 4.1,
+          "p95": 7.805,
+          "p99": 8.642
+        },
+        "inputAndPhysicsUs": {
+          "n": 64,
+          "p50": 34.375,
+          "p95": 42.0703125,
+          "p99": 43.2578125
+        }
+      },
+      "B": {
+        "imageMs": {
+          "n": 480,
+          "p50": 4.1,
+          "p95": 6.705,
+          "p99": 7.784
+        },
+        "inputAndPhysicsUs": {
+          "n": 64,
+          "p50": 34.375,
+          "p95": 46.7578125,
+          "p99": 80.7578125
+        }
+      }
+    }
+  },
+  "films": {
+    "Comparatif-Jade-Hiver": {
+      "sha256": [
+        "6ca5b1adaec26d4e5b4e8e207da8643c9b704f49cbd85fa5f5d096283e1ba5b2",
+        "c80068e8099b23027e20d0cea31c1f002da4cb99226c6ccb434e25ead1ddecc4"
+      ],
+      "seconds": [
+        129.6463028,
+        129.1672149
+      ],
+      "frames": 1590,
+      "meanSSIM": 0.9986304,
+      "minSSIM": 0.996025,
+      "minSSIMframe0": 1034,
+      "minPSNRdB": 46.85,
+      "identicalFrames": 318
+    },
+    "Plans-synchronises": {
+      "sha256": [
+        "0a155b8d5becaa8401c9d5ba5036b5f925478fc6bcf2e68c39fa65874e84365b",
+        "d3535f28f272f6a256a40705b28d9d4aa09cdbd8b5701fb82bec0c80373acbc0"
+      ],
+      "seconds": [
+        191.3066155,
+        192.0325571
+      ],
+      "frames": 1470,
+      "meanSSIM": 0.9978151,
+      "minSSIM": 0.99548,
+      "minSSIMframe0": 119,
+      "minPSNRdB": 47.6,
+      "identicalFrames": 35
+    }
+  }
+}

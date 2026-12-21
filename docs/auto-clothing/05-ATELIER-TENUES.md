@@ -4,6 +4,8 @@
 
 ## Bilan du pilote
 
+**21 décembre · Gilet d’hiver en mouvement, T12.** Le [pilote L1](../../experiments/hiver-v57/README.md) et ses [résultats](../../experiments/hiver-v57/resultats.md) comparent la v57 à trois propositions avec 16 pièces hivernales. Le profil de coupe et l’export résident dans la branche d’étude de Jade. Pour une prochaine tenue, inspecter le contenu de chaque calque avant de lui attribuer une inertie. Prolonger la matière cachée, séparer les extrémités, garder le nœud et les motifs fixes relativement à leur parent et vérifier les réserves aux deux extrêmes. Contrôler la cadence dans le lecteur cible. Les seuils de cette expérience ne sont pas des constantes universelles.
+
 **21 décembre · Dynamique en mouvement.** La [sonde NeDO sur le gilet v57](../recherche/nedo/02-jade.md) distingue l’amplitude forcée du rig et l’étendue réellement observée sur six secondes. Les [essais proposés pour T12](../recherche/nedo/04-protocole.md) séparent l’influence de l’entrée, du nombre de commandes et du solveur. La validation visuelle reste ouverte.
 
 Le [suivi des temps et des jetons](06-MESURES-FABRICATION.md) commence avec la tenue d’hiver de Jade v57. La première mesure couvre la fabrication jusqu’au contrôle natif. Elle exclut l’intégration dans Jade.

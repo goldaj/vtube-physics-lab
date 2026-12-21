@@ -1,5 +1,13 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 21 décembre 2026 · Comparer le gilet d’hiver en mouvement
+
+Extraits du fil de Jade et synthèse de la réalisation. Les horaires individuels ne sont pas établis. Les journaux de calcul bruts, les images de l’avatar, les sorties des logiciels et la configuration du poste restent locaux.
+
+- **Utilisateur** · « Ok je valide ton plan. On va partir sur le gilet d'hiver de Jade pour commencer. » Demande une découpe des vêtements selon le besoin, un film de trois variantes comparées à l’actuel et une démarche scientifique reproductible. Il choisit une branche dédiée de Jade et un répertoire dédié sur `develop` du Lab. Cette décision ouvre une branche expérimentale temporaire dans Jade, distincte des deux branches permanentes.
+- **Utilisateur** · Autorise les outils locaux, les MCP et les lignes de commande, signale les logiciels déjà ouverts et demande de réutiliser leurs instances.
+- **Assistant** · Fige le [protocole](../experiments/hiver-v57/protocole.md), initialement à `d665382`, puis l’amende à `a8bf570` avant le réglage dynamique. Sépare les parties du gilet, corrige les réserves et les poignets, exporte les formes et calibre les trajectoires. Conserve les dessins et les paquets sur [la branche de Jade à 7d7be59](https://github.com/goldaj/jade-vtuber/tree/7d7be59c5eae244d27a9d202cb8e3df220d507b5/jade-modeling/recherche/hiver-v57). Fournit le montage de 53 secondes, le lecteur local par paires et [les résultats L1](../experiments/hiver-v57/resultats.md). Le jugement visuel et le choix d’intégration restent au propriétaire. Aucun changement de version.
+
 ## 21 décembre 2026 · Recherche sur le réalisme des vêtements
 
 Échange disponible dans le fil de Jade, première question citée, demande complémentaire et réponse résumées. Les heures individuelles ne sont pas établies. Les données privées, les échanges intermédiaires et les sorties brutes des outils sont exclus.
