@@ -332,7 +332,12 @@ class Document:
                 raise ValueError(f"Unresolved link {t.attrib}")
         xml = self.header + ET.tostring(self.root, encoding="utf-8").replace(b"\n", b"\r\n") + b"\r\n\r\n"
         raw = [RawMember(k, v) for k, v in self.images.items()]
-        result = rebuild_caff_with_raw_members(self.source, members=raw, replacement_main_xml=xml)
+        if raw:
+            result = rebuild_caff_with_raw_members(self.source, members=raw, replacement_main_xml=xml)
+        else:
+            # A second rigging pass keeps the existing PSDs and atlas byte-for-byte.
+            from wardrobe_adapter import replace_document_xml
+            result = replace_document_xml(self.source, xml)
         if document_layout(result)[-1] != xml:
             raise ValueError("Round-trip validation failed")
         with output.open("xb") as f:

@@ -19,8 +19,35 @@ from quality import (area_ratio, attachment_errors, edge_margin, material_check,
                      state_at, visibility_errors)
 from rig import lattice, registered_points, sway_offsets, transfer
 from runtime_pack import stage
+from secondary import physics, stroke
 from trace_panels import components, scan, simplify
 from vts_pack import bundle, validate
+
+
+class SecondaryMotionTest(unittest.TestCase):
+    def test_attachment_and_swing(self):
+        points = np.array([[10., 20.], [10., 40.]])
+        pin = {"pivot": [10, 20], "degrees": 30, "bend": 10}
+        plus, minus = (stroke(points, pin, sign) for sign in (1, -1))
+        np.testing.assert_array_equal(plus[0], [0, 0])
+        np.testing.assert_allclose(plus[:, 0], [0, 10])
+        np.testing.assert_allclose(plus, minus * [-1, 1])
+        hem = {"zones": [{"x": [2, 8, 15, 25], "y": [25, 35, 40, 50], "delta": [3, 0]}]}
+        np.testing.assert_array_equal(stroke(points, hem, -1), [[0, 0], [-3, 0]])
+
+    def test_secondary_preserves_original_and_has_a_unique_output(self):
+        donor = {"Id": "A", "Input": [{}], "Vertices": [{}, {"Position": {"Y": 1}}],
+                 "Output": [{"Destination": {"Id": "x"}}]}
+        base = {"Meta": {"PhysicsDictionary": [{"Id": "A"}]}, "PhysicsSettings": [donor]}
+        channel = {"group": "B", "name": "Hem", "settings": [.8, .7, 1, 6, 2], "parameter": "y"}
+        recipe = {"input": "A", "channels": [channel]}
+        result = physics(base, recipe)
+        self.assertEqual(result["Meta"]["VertexCount"], 4)
+        self.assertEqual(result["PhysicsSettings"][1]["Vertices"][1]["Position"]["Y"], 6)
+        self.assertEqual(donor["Vertices"][1]["Position"]["Y"], 1)
+        channel["parameter"] = "x"
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            physics(base, recipe)
 
 
 def save(path, data):

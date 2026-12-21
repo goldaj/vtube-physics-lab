@@ -1,5 +1,13 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 21 décembre 2026 · Intégration de la dynamique aux tenues habituelles
+
+Extrait du fil Jade résumé, sans horodatage individuel, médias ni données privées.
+
+- Utilisateur — adopter le gilet dynamique pour Cozy, retirer le choix séparé, adapter toutes les autres tenues et distinguer l’outillage générique des données de Jade sur les deux branches develop.
+- Utilisateur — conserver directement la version présente dans l’application.
+- Assistant — ajout de la [déformation secondaire](../tools/wardrobe/README.md) et de tests synthétiques dans le Lab. L’export du modèle, les paramètres de chaque vêtement et la migration du sélecteur relèvent de Jade.
+
 ## 21 décembre 2026 · Intégration dans une tenue séparée
 
 Extrait du fil Jade et réponse résumée. Heure des messages non relevée. Les traces, les images de l’application et ses réglages restent locaux.

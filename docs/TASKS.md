@@ -1,5 +1,7 @@
 # Priorité du 20 décembre 2026 · tenues Live2D
 
+21 décembre — inertie des tenues portées intégrée via [l’atelier](../tools/wardrobe/README.md). Le choix séparé du pilote v57 relève de l’historique.
+
 [Backlog de réalisation et critères de recette](auto-clothing/05-ATELIER-TENUES.md) · [Préparer l’environnement](../tools/wardrobe/README.md)
 
 - [x] **Étude du 21 décembre** · [NeDO et dynamique vestimentaire](recherche/nedo/README.md), sonde v57 et expérience numérique.

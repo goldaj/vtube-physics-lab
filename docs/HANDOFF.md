@@ -1,5 +1,7 @@
 # Passation du 21 décembre 2026 · gilet v57 en mouvement
 
+Mise à jour v58 — le gilet rejoint Cozy hiver. Pour les autres pièces, voir [secondary](../tools/wardrobe/README.md) et la recette `working_v005/tenues/inertie.json` dans Jade. Le comparatif qui suit reste reproductible sur les révisions citées.
+
 Le [pilote](../experiments/hiver-v57/README.md) est dans `experiments/hiver-v57/` sur `develop` du Lab. [La branche Jade](https://github.com/goldaj/jade-vtuber/tree/7d7be59c5eae244d27a9d202cb8e3df220d507b5/jade-modeling/recherche/hiver-v57) porte le CMO, le PSD, la page 04, le MOC3 et les variantes temporelles. Le témoin v57 livré reste inchangé. Le [lanceur](../experiments/hiver-v57/reproduction.md) reconstruit les paquets sans toucher au bureau. Les vidéos et les mesures brutes sont dans le rapport local `Jade-Hiver-Dynamique-2026-12-21`.
 
 La [revue L1](../experiments/hiver-v57/resultats.md) quantifie l’effet du gain, de la séparation des matières et de la cadence. Attendre la préférence du propriétaire avant de retenir un cas. Une mise en production demanderait de réévaluer les changements de tenue, l’atlas, les arrêts au retour de pause et le pas physique de lecture. Aucun essai VTS en session, aucun autre humanoïde et aucune mise à jour de Jade dans ce lot.

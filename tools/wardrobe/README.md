@@ -1,5 +1,9 @@
 # Atelier de tenues Live2D
 
+Pour ajouter de l’inertie à un modèle déjà habillé, appeler `secondary.apply(document, recipe)` avant `document.save(...)` et exporter la physique renvoyée par `secondary.physics(base, recipe)`. La recette appartient au dépôt du personnage. Elle indique un paramètre modèle (`template`), un pendule à un segment (`input`) et les `channels` à ajouter. Chaque canal précise `name`, `group`, `parameter`, `settings` (mobilité, délai, accélération, rayon, gain) et les `panels` par identifiant `mesh`. Choisir des `zones` comme pour `sway` ou un `pivot` avec longueur de transition `bend` en pixels et angle `degrees` pour un pendant.
+
+Chaque pièce doit posséder sa propre grille référencée, sans cible de morphing, et un repère affine au repos. Les trois clés −1, 0 et +1 se combinent avec chaque pose existante. Contrôler au centre l’identité des positions et des opacités, puis les attaches et les triangles aux extrêmes sur le MOC exporté.
+
 Le [tableau des temps et des jetons par tenue](../../docs/auto-clothing/06-MESURES-FABRICATION.md) donne les résultats sur Jade et la méthode de calcul. Il couvre la fabrication entière, y compris les essayages et le rig. Les durées renvoyées par chaque commande ne couvrent que son exécution.
 
 Pour [animer un pan de tissu](../../skills/live2d-outfit/references/formats.md#animer-un-pan-de-tissu) sur un donneur au repos, `rig.sway` crée trois formes pilotées par un paramètre existant. `verify` compare le mouvement mesuré sur l’export au déplacement attendu et renvoie le maximum par pièce dans `swayPx`. Il contrôle aussi les attaches fixes et la géométrie aux deux extrêmes.
