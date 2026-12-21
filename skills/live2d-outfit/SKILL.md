@@ -32,6 +32,8 @@ Si le dessin fourni reprend la silhouette et les déformations d’un état exis
 
 ## Exécuter avec peu de contexte
 
+Pour une nouvelle tenue de Jade ou une mesure demandée, démarre le relevé dès la validation de la référence. Après le contrôle natif et avant l’intégration, arrête-le et complète le [suivi des temps et des jetons](../../docs/auto-clothing/06-MESURES-FABRICATION.md#ajouter-une-mesure) du Lab.
+
 Depuis le dossier de ce skill, lance `python -B scripts/outfit.py`. Chaque commande renvoie une seule ligne JSON. Utilise `--report CHEMIN_NEUF` avant la sous-commande pour garder les détails sur disque. Ne verse ni XML, ni atlas, ni inventaire intégral dans le chat. Si le lanceur manque de dépendances, lis [le guide opératoire](references/atelier.md).
 
 1. `inspect`, puis `catalogue`. Vérifie que le profil local vise le bon avatar avant toute écriture. Distingue les faits mesurés des repères déclarés. Lis [les formats](references/formats.md) pour rédiger une petite fiche JSON. `brief FICHE` sépare les questions artistiques des problèmes techniques. Utilise un identifiant stable et conserve les états antérieurs.

@@ -1,3 +1,7 @@
+# Passation du 21 décembre 2026 · temps et jetons
+
+Le [suivi des mesures](auto-clothing/06-MESURES-FABRICATION.md) regroupe les résultats vérifiés du gilet de Jade et le protocole à reprendre avec le [skill](../skills/live2d-outfit/SKILL.md). Il sépare le travail de création des tâches d’intégration. Les rapports privés restent dans le projet du modèle. La comparaison entre plusieurs fabrications reste ouverte.
+
 # Passation du 20 décembre 2026 · première série sur Jade
 
 **Variante à rig constant.** [Commande material](../skills/live2d-outfit/references/formats.md#variante-de-texture-sur-le-même-rig). Une carte de repères et quatre empreintes lient le dessin, la page exportée, le plan de coupe et le MOC3. La sortie reprend tous les fichiers référencés. Sur la base v52, le montage local remappe six pièces et en retire deux, sans nouvelle géométrie. Quatorze panneaux restent identiques. Contrôles sur trois poses fixes du moteur natif et essayage WebGL avec remise en place de la page d’origine. La configuration et le sélecteur relèvent du dépôt client. Aucune ressource personnelle dans le Lab. L’exemple ne valide ni une animation complète ni une autre anatomie.

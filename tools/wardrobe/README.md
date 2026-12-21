@@ -1,5 +1,7 @@
 # Atelier de tenues Live2D
 
+Le [tableau des temps et des jetons par tenue](../../docs/auto-clothing/06-MESURES-FABRICATION.md) donne les résultats sur Jade et la méthode de calcul. Il couvre la fabrication entière, y compris les essayages et le rig. Les durées renvoyées par chaque commande ne couvrent que son exécution.
+
 Pour [animer un pan de tissu](../../skills/live2d-outfit/references/formats.md#animer-un-pan-de-tissu) sur un donneur au repos, `rig.sway` crée trois formes pilotées par un paramètre existant. `verify` compare le mouvement mesuré sur l’export au déplacement attendu et renvoie le maximum par pièce dans `swayPx`. Il contrôle aussi les attaches fixes et la géométrie aux deux extrêmes.
 
 Le réglage [`rig.limbFit`](../../skills/live2d-outfit/references/formats.md#ajuster-un-membre-continu) permet d’ajuster un bras et sa main sur un maillage continu tout en maintenant la couture du haut. Le patron conserve les proportions validées pour les prochaines tenues. Les points du PSD restent dans leur repère source.

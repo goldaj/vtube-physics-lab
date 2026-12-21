@@ -4,6 +4,8 @@
 
 ## Bilan du pilote
 
+Le [suivi des temps et des jetons](06-MESURES-FABRICATION.md) commence avec la tenue d’hiver de Jade v57. La première mesure couvre la fabrication jusqu’au contrôle natif. Elle exclut l’intégration dans Jade.
+
 **20 décembre · Jade v57, gilet et flanelle.** Le patron réutilise les bras et le raccord du cou et ajoute douze pièces. Le premier essayage a révélé des jours aux épaules et aux hanches. Le deuxième prolonge la matière sous les pièces mobiles. Les deux revers, les manches et les jambes suivent leurs donneurs. Les [zones de mouvement](../../skills/live2d-outfit/references/formats.md#animer-un-pan-de-tissu) des pans et du ruban réutilisent une sortie de la physique. Deux courses forcées dans le modèle exporté donnent des déplacements maximaux de 13,124 et 11,029 pixels de canevas. Une modification de l’atlas a exigé de recaler la matière privée. La portée visuelle des changements se limite au nouvel état. La recette en direct et le transfert à une autre silhouette restent à faire.
 
 **20 décembre · v56 validée sur proposition visuelle.** Le [réglage d’un membre continu](../../skills/live2d-outfit/references/formats.md#ajuster-un-membre-continu) conserve le haut de manche, ajuste la longueur des bras et redimensionne chaque main au poignet. Les deux pièces communes de Jade ont été modifiées une seule fois. La comparaison de la pose neutre exportée avec l’avant/après donne un écart inférieur à 0,001 pixel du canevas pour les deux maillages. Les textures et le reste de la silhouette sont identiques. Réutiliser les mesures du modèle livré pour les prochaines manches et les gants.

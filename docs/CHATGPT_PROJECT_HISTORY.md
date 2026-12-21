@@ -1,5 +1,12 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 21 décembre 2026 · Mesures de fabrication dans le Lab
+
+Échange disponible dans le fil de Jade. Question reproduite et réponse résumée. Les heures individuelles des messages ne sont pas établies. Les relevés du compte, les journaux bruts et les ressources privées sont exclus.
+
+- **Utilisateur** · « tu as bien tout documenter, notamment les mesures en temps et en tokens, dans l'outil VTuber Studio Lab ? »
+- **Assistant** · Vérifie que le bilan v57 décrivait la méthode et les retouches, tandis que le rapport local de Jade contenait les chiffres. Recalcule les écarts et ajoute au Lab le [tableau des mesures](auto-clothing/06-MESURES-FABRICATION.md). Le skill dirige les prochains relevés vers cette même page, avant l’intégration applicative.
+
 ## 20 décembre 2026 · Tenue d’hiver de Jade
 
 Journal partiel des décisions du fil accessible. Les réponses sont résumées par rôle. Les images, données privées et compteurs de compte restent hors de ce dépôt.

@@ -2,7 +2,9 @@
 
 **Travail en cours sur `develop`** · [Créer des tenues 2D depuis une description](docs/auto-clothing/05-ATELIER-TENUES.md) · [Préparer le poste](tools/wardrobe/README.md) · [Reprendre le travail](docs/CODEX_ACTIVE_WORK.md)
 
-Le [skill Codex live2d-outfit](skills/live2d-outfit/SKILL.md) et les [outils de fabrication](tools/wardrobe/README.md) ont servi à reproduire le premier lot de Jade. Le vêtement d’origine, la base en parure et la robe rétro gothique se choisissent sur le même modèle. Les illustrations et les sources éditables restent chez le propriétaire du modèle.
+Le [skill Codex live2d-outfit](skills/live2d-outfit/SKILL.md) et les [outils de fabrication](tools/wardrobe/README.md) ont servi à préparer les tenues de Jade. La robe verte, la parure, la robe rétro gothique et le gilet d’hiver se choisissent sur le même modèle. Les illustrations et les sources éditables restent chez le propriétaire du modèle.
+
+[Temps et jetons par tenue](docs/auto-clothing/06-MESURES-FABRICATION.md) · Le gilet sauge et le pantalon de flanelle ont demandé **16 min 59 s** et **163 490 jetons hors cache**, du dessin de référence validé au contrôle du modèle animé, avant intégration.
 
 **Périmètre du pilote.** Mesures synthétiques et modèle natif contrôlé sur Jade. L’essai des animations et celui sur une autre morphologie sont reportés.
 

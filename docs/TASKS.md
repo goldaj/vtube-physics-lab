@@ -10,7 +10,8 @@
 - [x] **Variante à rig constant** · Recaler le dessin par repères, conserver les UV et le MOC3 et assembler un dossier autonome. [Contrat de material](../skills/live2d-outfit/references/formats.md#variante-de-texture-sur-le-même-rig).
 - [x] **Retouche de la parure** · Utiliser un nouveau dessin sur une sélection explicite de panneaux, conserver les autres pièces et signaler les états partagés. Voir [`revise`](../skills/live2d-outfit/references/formats.md#retouche-de-panneaux-existants).
 - [ ] **T12** · Terminer la vérification sur téléphone et dans VTS en session. Les vérifications des animations sont reportées.
-- [ ] **T13** · Reprendre le skill sur les prochains vêtements de Jade. La généralisation à une autre morphologie attendra ce retour d’expérience.
+- [x] **T13 · Premier relevé** · Documenter le [temps et les jetons du gilet de Jade](auto-clothing/06-MESURES-FABRICATION.md) avant l’intégration.
+- [ ] **T13 · Suite** · Reprendre le skill sur les prochains vêtements de Jade et comparer les mesures à périmètre égal. La généralisation à une autre morphologie attendra ce retour d’expérience.
 
 Les plans d’octobre restent les références de recherche. Les mentions d’état et de branches ci-dessous sont datées.
 
