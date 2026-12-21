@@ -27,3 +27,13 @@ Au repos le dessin doit rester celui de la tenue approuvée. Le panneau historiq
 ## Limites
 
 Il s’agit du pilote natif de l’étude. Aucun résultat de performance du réseau NeDO ne lui est attribué. Ni mise à jour Android, ni installation VTS, ni fusion dans Jade avant le choix. Les sources r21 vivent sur la branche dédiée de Jade. Le Lab conserve méthodes, code et résultats agrégés. Les images, le film et les traces détaillées restent sur le poste.
+
+## Amendement du 21 décembre, avant réglage temporel
+
+Le premier export statique a dévoilé deux défauts à pleine course. La réserve de carreaux manquait à gauche et le bord vert restait imprimé dessous. Les masques ont été repris. Le haut gaufré et le nœud ont aussi été détachés. La première vérification des nouvelles découpes précède le présent amendement. Les signaux des trois candidats et les gestes réservés restent à exécuter.
+
+- Les trois candidats partageront une même forme de tricot. Comparer hors ligne une consigne lisse et sa projection élastique sur la grille. Conserver la projection si elle abaisse le 95e centile de l’allongement absolu des arêtes à excursion horizontale égale, n’inverse aucun triangle et ne soulève pas le bas de plus de 18 px du canevas. Une courbure à racine fixe s’applique aux deux brins.
+- Identifier B du film comme **B / brins**. L’expérience « B / géométrie » du plan de faisabilité, à paramètres temporels fixes, reste une question distincte. La comparaison de formes hors ligne ne démontre aucun bénéfice perceptuel.
+- Séparer les essais d’appui de réglage, l’appui asymétrique réservé et la boucle de 36 s. Évaluer à pas de 1/60 et 1/30 s. Régler à 60 Hz. Viser des pointes de 65 à 85 % de la demi-course sur le geste de réglage, sans contact avec les butées, et un résidu inférieur à 2 % deux secondes après arrêt. Il s’agit de seuils de fabrication fixés pour ce pilote.
+- Rejeter une dérive des attaches au-delà de 0,1 px du canevas à parent identique, une inversion supplémentaire ou un nouveau jour visible. Contrôler que les paramètres existants suivent les mêmes valeurs à 0,00001 près lors de la comparaison. Évaluer séparément le changement du seul gain sur l’ancienne géométrie. Le contrôleur d’origine et la géométrie d’origine restent dans A0.
+- Les conclusions concernent le lecteur local à pas imposé. Identifier les éventuels ajustements après examen des contrôles. Identifier séparément tout essai de cadence irrégulière ou source de mouvement synthétique.
