@@ -6,6 +6,12 @@ Le gilet peut suivre le buste tout en laissant les extrémités du ruban continu
 
 L’[étude de faisabilité NeDO](../../docs/recherche/nedo/README.md) a motivé une première expérience légère. Une projection élastique hors ligne prépare les formes de la maille. Les groupes de physique Cubism animent ces formes à la lecture. Aucun poids neuronal ni solveur 3D n’est utilisé. La préférence pour une inertie ou une autre reste à mesurer.
 
+## Essai dans Jade pour Android
+
+Le pilote est accessible depuis [Jade pour Android 2.4.3](https://github.com/goldaj/jade-vtuber/blob/26939fce3ad23b2ec9e505521c8f1c91ae9bcf5d/android/jade/README.md#essayer-le-gilet-en-mouvement). **Config → Apparence → Tenue → Test dynamique** ouvre **Physique** et **Rejouer les appuis · 13 s**. B est le point d’entrée pour observer les brins séparés. A2 les réunit, A1 y associe le tricot. Revenir à **Cozy hiver** rétablit le témoin A0. La commande de rejeu appartient aux seuls essais A1, A2 et B. Le film conserve la comparaison simultanée avec A0.
+
+Le [contrôle sur émulateur](https://github.com/goldaj/jade-vtuber/blob/26939fce3ad23b2ec9e505521c8f1c91ae9bcf5d/docs/operations/handoffs/2026-12-21-codex-test-dynamique.md#protocole-et-vérification-distincte) porte sur les trois valeurs de sortie de Cubism Java. Le rejeu suit les 780 échantillons de [gestes.py](gestes.py) pour les trois entrées du solveur textile. La lecture à l’écran et les expressions continuent à la cadence de l’application. Les écarts observés sur Android ont leur propre tableau, séparé des relevés Web du pilote. Le téléphone physique et la préférence visuelle restent à documenter.
+
 ## Voir et reproduire
 
 - [Protocole avant réglage](protocole.md) et amendement · [méthode et contrôles](methode.md) · [résultats détaillés](resultats.md) · [données agrégées](resultats.json) · [répétition](repetition.json).

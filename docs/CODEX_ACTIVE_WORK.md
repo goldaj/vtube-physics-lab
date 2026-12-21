@@ -1,5 +1,7 @@
 # Point de départ · 21 décembre 2026
 
+**Suite dans Jade pour Android 2.4.3.** La [tenue Test dynamique](../experiments/hiver-v57/README.md#essai-dans-jade-pour-android) est intégrée à `develop`. La branche d’expérience a été retirée après vérification de son inclusion. Pour une répétition stricte, utiliser le commit Jade `7d7be59`. Pour essayer les trois mouvements dans la même application, partir de `26939fc`. La v57 habituelle reste le témoin.
+
 **Dynamique du gilet v57.** Consulter le [pilote du 21 décembre](../experiments/hiver-v57/README.md), puis le [guide de reproduction](../experiments/hiver-v57/reproduction.md). Le témoin livré garde une commande. Les trois propositions isolées sur la branche Jade `codex/jade-hiver-dynamique` ont été rendues et mesurées. Le propriétaire juge le comparatif. B du film désigne les brins séparés. La [faisabilité NeDO](recherche/nedo/README.md) reste une étude distincte. Préserver la livraison et les médias locaux.
 
 **Mesures de fabrication.** Le [tableau par tenue](auto-clothing/06-MESURES-FABRICATION.md) contient le premier relevé de Jade v57. Pour le prochain vêtement, mesurer du choix validé jusqu’au contrôle natif, puis ajouter une ligne avant de passer à l’intégration. Garder les compteurs bruts sur le poste.

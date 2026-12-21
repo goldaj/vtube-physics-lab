@@ -1,5 +1,12 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 21 décembre 2026 · Intégration dans une tenue séparée
+
+Extrait du fil Jade et réponse résumée. Heure des messages non relevée. Les traces, les images de l’application et ses réglages restent locaux.
+
+- **Utilisateur** · « Tu peux me créer une nouvelle tenue dans l'application Test dynamique, puis mettre ce que tu viens de faire dans develop dans ce nouvel encart, sans toucher aux tenues existanes. Comme ça on est sûr de ne pas casser l'actuel. »
+- **Assistant** · Les trois variantes de l’[étude](../experiments/hiver-v57/README.md#essai-dans-jade-pour-android) ont rejoint Jade sur `develop` avec une sélection indépendante et un rejeu du geste. B est le réglage de départ choisi par Codex. L’avis du propriétaire reste ouvert.
+
 ## 21 décembre 2026 · Comparer le gilet d’hiver en mouvement
 
 Extraits du fil de Jade et synthèse de la réalisation. Les horaires individuels ne sont pas établis. Les journaux de calcul bruts, les images de l’avatar, les sorties des logiciels et la configuration du poste restent locaux.
