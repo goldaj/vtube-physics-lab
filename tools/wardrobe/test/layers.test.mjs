@@ -13,6 +13,21 @@ function swatch(w=20, h=20) {
 const panel = {id:'Panel',rows:[[2,1,18],[16,1,18]],holes:[[[6,7,10],[13,7,10]]]};
 const pixel = (im,x,y,k=3) => im.data[(y*im.width+x)*4+k];
 
+test('a scalloped upper edge reveals the limb only across the opening', () => {
+  const source=swatch();
+  const spec={...panel,holes:[],upperEdge:[[4,4],[8,8],[12,4],[16,8]]};
+  const {im,x,y}=cut(source,spec);
+  const alpha=(col,row)=>pixel(im,col-x,row-y);
+  assert.equal(alpha(3,3),255);
+  assert.equal(alpha(17,3),255);
+  assert.deepEqual([4,8,12,16].map(col=>alpha(col,6)),[255,0,255,0]);
+  assert.equal(alpha(6,6),128);
+  assert.equal(alpha(6,8),255);
+  assert.equal(pixel(source,8,6),255);
+  for(const upperEdge of [[[4,4]], [[4,4],[4,5]], [[2,4],[20,5]], [[3,-1],[4,2]]])
+    assert.throws(()=>cut(source,{...spec,upperEdge}),/upperEdge/);
+});
+
 test('cut honours both ends, holes, overlap fades and zero-alpha margins', () => {
   assert.deepEqual(spanAt([[0,2,4],[4,4,8]],2),[3,6]);
   assert.equal(spanAt(panel.rows,1),null);

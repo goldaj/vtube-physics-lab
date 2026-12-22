@@ -2,6 +2,13 @@
 
 Ouvre la ligne qui correspond au travail du jour. Les choix artistiques de Jade sont propres à ce profil. Les opérations sur les panneaux et les contrôles de bord se réutilisent sur un autre avatar.
 
+## Ouverture et accessoires superposés
+
+1. Séparer le revers derrière le membre et la dentelle devant. Utiliser le même donneur et les mêmes lignes d’ajustement des deux côtés de l’ouverture. Couper la partie avant avec [`upperEdge`](formats.md#envelopper-un-membre).
+2. À l’assemblage, insérer la chaussure devant les pieds ou les chaussettes, puis le revers du pantalon devant les chaussures. Préserver les rangs intermédiaires. Une permutation de deux rangs peut remettre les orteils au premier plan. Traiter les deux côtés ensemble si les conventions droite/gauche diffèrent.
+3. Contrôler les ouvertures de la chaussure avec et sans collant. Pour une bride qui inclut la peau, utiliser le panneau ajouré du lecteur. Garder la partie structurelle du pantalon visible quand un accessoire remplace le nœud.
+4. Tester l’ordre des pièces visibles pour chaque assemblage proposé. Contrôler aussi les pixels du modèle de près sur fond contrasté et en appui sur chaque jambe.
+
 ## Avant de dessiner
 
 1. Repère la dernière référence validée et la tenue initiale dans le projet et son journal. Relève les proportions à cadrage constant, tête, épaules, poitrine, coudes, poignets, taille, genoux et chevilles. L’échelle de l’écran du téléphone dépend du zoom.

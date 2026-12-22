@@ -130,6 +130,18 @@ def stage(profile_path, raw, dest, tag):
     with TemporaryDirectory(prefix="runtime-", dir=dest.parent) as tmp:
         candidate = Path(tmp)/"candidate"
         candidate.mkdir()
+        # Optional dressing-only fronts share their original UVs. Keep both
+        # the editor export and every original page byte-for-byte unchanged.
+        if "openFronts" in delivery:
+            config = delivery["openFronts"]
+            index = config["sourcePage"]
+            require(type(index) is int and 0 <= index < len(before["Textures"])-1,
+                    "Invalid source page for open fronts")
+            source = active[before["Textures"][index]]
+            staged = Path(tmp)/"fronts.png"
+            subprocess.run(["node", str(Path(__file__).with_name("fronts.mjs")), json.dumps(config),
+                            str(source), str(active[page]), str(staged)], check=True, timeout=120)
+            active[page] = staged
         for relative, src in active.items():
             output = (candidate/relative).resolve()
             require(output.is_relative_to(candidate.resolve()) and not output.exists(), "Invalid runtime path")

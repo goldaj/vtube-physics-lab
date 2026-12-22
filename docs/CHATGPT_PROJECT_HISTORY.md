@@ -1,5 +1,12 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 22 décembre 2026 · Ouvertures et empilement
+
+Résumé des messages accessibles du fil Jade. Horaires individuels incomplets. Images, données privées et résultats bruts exclus.
+
+- Utilisateur — le bord des socquettes passe devant les jambes à l’ouverture. En Cozy sans socquettes, les pieds passent devant les chaussures roses. Revérifier les assemblages.
+- Assistant — [coupe du revers et façade ajourée](../skills/live2d-outfit/references/formats.md#envelopper-un-membre) ajoutées à l’atelier. L’application hôte garde le choix des panneaux et l’ordre de rendu. 18 tests Node et 28 tests Python réussis dans le Lab. Intégration du profil Jade v60 et contrôle du catalogue mobile sur le poste, validation sur le téléphone du propriétaire ouverte.
+
 ## 22 décembre 2026 · Extension par calques et barrettes
 
 Extrait résumé du fil Jade. La date de travail et les mesures sont disponibles. Les heures individuelles des échanges, les médias, les configurations et le détail des sorties techniques restent hors du journal.

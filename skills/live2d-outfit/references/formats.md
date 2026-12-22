@@ -131,6 +131,23 @@ Extrait du `rig` de la manche située à gauche sur le dessin de Jade. Le [guide
 - `layers` et `check` mesurent les masques assemblés. `verify` vérifie aussi l’ordre et la géométrie exportée, puis relève les extrêmes dans `edgePx` en suivant le déplacement vertical moyen du panneau sur les poses déclarées. Une forte rotation ou un membre croisé se contrôle visuellement. Les limites s’appliquent aux seules bandes déclarées.
 - `impact AVANT/layers.json APRES/layers.json` compare par identifiant les empreintes des panneaux, leur placement, leur rig et leurs états. L’ajout d’un état qui réemploie le même panneau ne modifie pas les états précédents. `repacked` compte les déplacements d’atlas séparément. `--only ID` refuse les changements de dessin, de visibilité ou de géométrie dans une autre tenue. Un recalage privé reste à contrôler séparément.
 
+## Envelopper un membre
+
+Pour une ouverture de manche ou de chaussette, ajouter sur la pièce de devant, au même niveau que `rows`, un tracé tel que `"upperEdge": [[10, 34], [17.5, 37], [25, 34]]`. Indiquer des points `[x,y]` en pixels source, par abscisses strictement croissantes. Le patron interpole la coupe sur cette plage seulement et conserve l’antialiasing. La pièce arrière reprend les mêmes axes et recouvre toute la ligne. Voir les [contrôles de raccord](raccords.md#ouverture-et-accessoires-superposés).
+
+Si un accessoire existant contient aussi de la peau peinte, `runtime` peut réserver une version ajourée sur la nouvelle page mobile. Renseigner `delivery.openFronts` sur la fiche. Exemple schématique pour un dessin plus rouge que le cuir.
+
+```json
+{
+  "sourcePage": 2,
+  "sha256": "<empreinte de la page source>",
+  "rects": [[24, 32, 144, 224]],
+  "opening": {"endY": 128, "channel": 0, "relativeTo": 1, "threshold": [2, 10]}
+}
+```
+
+Les pages doivent avoir les mêmes dimensions. Les rectangles `[gauche,haut,droite,bas]` en pixels de texture excluent la droite et le bas. Réserver quatre pixels libres autour de chacun sur la nouvelle page. Au-dessus de `endY`, la différence entre les canaux RVB indiqués (0 à 2) commande la transparence entre les deux seuils. En dessous, la matière reste intacte. Vérifier le résultat en gros plan sur une base claire et foncée. Les UV restent ceux de la pièce initiale. Le lecteur choisit la page ajourée uniquement quand la matière sous-jacente est portée. L’export brut de l’éditeur reste inchangé.
+
 ## Animer un pan de tissu
 
 `piece.rig.sway` lie une partie du maillage à un paramètre existant. Ce réglage convient à un ourlet ou à un cordon. Le donneur a une seule forme au repos, sans liaison directe ni `pin`. Son parent peut suivre le buste. Choisis pour le tissu un paramètre distinct de ceux qui déplacent déjà ce parent. Conserve les donneurs articulés pour les manches et le pantalon.

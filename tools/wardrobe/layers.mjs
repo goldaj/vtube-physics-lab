@@ -126,6 +126,19 @@ function underpaint(im, regions, edge) {
   }
 }
 
+// A cuff's front lip can undulate several times on one scanline. Trace it
+// in x and leave the uncut return on a separate mesh behind the limb.
+function upperContour(points, im) {
+  check(Array.isArray(points) && points.length >= 2 && points.every((p,i) =>
+    Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)
+    && p[0]>=0 && p[0]<im.width && p[1]>=0 && p[1]<im.height
+    && (!i || points[i-1][0]<p[0])), 'Expected [x,y] upperEdge points in increasing x order');
+  const rows = points.map(([x,y])=>[x,y,y]);
+  const edge = new Map();
+  for (let x=Math.ceil(points[0][0]); x<=points.at(-1)[0]; ++x) edge.set(x,spanAt(rows,x)[0]);
+  return edge;
+}
+
 export function cut(im, piece, alpha = [0,255]) {
   const {rows, holes=[], feather=0.8, fade=[0,0]}=piece;
   validateRows(rows);
@@ -137,6 +150,7 @@ export function cut(im, piece, alpha = [0,255]) {
   const h = Math.min(im.height, Math.ceil(rows.at(-1)[0])+2)-y;
   check(w>0 && h>0 && feather>0 && alpha[0]>=0 && alpha[1]>alpha[0] && alpha[1]<=255, 'Invalid cut '+piece.id);
   const out=blank(w,h);
+  const upper=piece.upperEdge ? upperContour(piece.upperEdge,im) : null;
   const lower=piece.trim ? traceHem(im,piece.trim) : null;
   let count=0;
   for(let j=0;j<h;++j) {
@@ -153,6 +167,7 @@ export function cut(im, piece, alpha = [0,255]) {
     for(let i=0;i<w;++i) {
       const gx=i+x;
       let d=Math.min(gx-span[0],span[1]-gx);
+      if(upper?.has(gx)) d=Math.min(d,gy-upper.get(gx));
       if(lower?.has(gx)) d=Math.min(d,lower.get(gx)-gy);
       for(const [a,b] of skips) d=Math.min(d,Math.max(a-gx,gx-b));
       if(d < -feather) continue;
