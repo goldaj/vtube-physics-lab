@@ -80,6 +80,18 @@ def registered_points(layer, points, *, material=False):
     rig = layer["rig"]
     points = np.asarray(points, dtype=float)
     pos = points * [sx, sy] + [tx, ty]
+    if "rails" in rig and not material:
+        # Per-section registration (source Y, centre X, canvas Y, centre X,
+        # width scale). The original material and editable UVs stay affine.
+        rails = np.asarray(rig["rails"], dtype=float)
+        if (rails.ndim != 2 or rails.shape[1] != 5 or len(rails) < 2 or not np.isfinite(rails).all()
+                or np.any(np.diff(rails[:, [0, 2]], axis=0) <= 0) or np.any(rails[:, 4] <= 0)):
+            raise ValueError("Invalid registration rails on " + layer["id"])
+        x, y = (points + layer["rect"][:2]).T
+        if y.min() < rails[0, 0] or y.max() > rails[-1, 0]:
+            raise ValueError("Incomplete registration rails on " + layer["id"])
+        mid, target_y, centre, scale = [np.interp(y, rails[:, 0], column) for column in rails.T[1:]]
+        pos = np.column_stack((centre + (x-mid)*scale, target_y))
     if "taper" in rig or "shear" in rig:
         left, top = layer["rect"][:2]
         y = top + points[:, 1]
@@ -189,12 +201,12 @@ def sway_offsets(points, zones):
     return delta
 
 
-def rig_grid(doc, node, donor, selector, states, show, local=None, draw=None, sway=None):
+def rig_grid(doc, node, donor, selector, states, show, local=None, draw=None, sway=None, *, source_grid=None):
     """Append the discrete channel as the slowest dimension. Preserve all old keyforms."""
     from wardrobe_adapter import grid_block, binding_block, set_array
 
     new = local is not None
-    old_grid, bindings, order, forms, _ = grid_info(doc, donor)
+    old_grid, bindings, order, forms, _ = source_grid or grid_info(doc, donor)
     if (new and not show) or not set(show) <= set(range(states)):
         raise ValueError("Invalid visibility plan")
     if len(field(node, "_morphTargets")):
@@ -265,7 +277,8 @@ def build(source, folder, output, psd_dir="."):
         raise ValueError("Use a new .cmo3 output path")
     spec = json.loads((folder/"layers.json").read_text("utf-8"))
     cfg = spec["rig"]
-    replaced = set(replacements(spec).values())
+    extension = cfg.get("extend")
+    replaced = set() if extension else set(replacements(spec).values())
     selector = cfg["selector"]
     states = len(selector["states"])
     if spec["version"] != 1 or not 2 <= states <= 16 or len(set(selector["states"])) != states:
@@ -280,7 +293,14 @@ def build(source, folder, output, psd_dir="."):
     template = doc.meshes[cfg["template"]]
     if len(direct(template, "keyforms")) != 1 or len(field(template, "clipGuidList")):
         raise ValueError("Mesh template must be static and unmasked")
-    guid = doc.selector(selector)
+    if extension:
+        from extend import add_option, separate_accessory, without_selectors
+        guid = add_option(doc, selector, extension["visible"])
+        accessory = extension.get("accessory")
+        if accessory:
+            separate_accessory(doc, accessory)
+    else:
+        guid = doc.selector(selector)
     doc.add_materials(spec, folder, psd_dir)
     summary = {"source": digest, "selector": selector["id"], "states": selector["states"], "pieces": {}}
     for row in spec["layers"]:
@@ -295,7 +315,20 @@ def build(source, folder, output, psd_dir="."):
         # Apply nonlinear fitting only to the keyforms, never to the source sampling grid.
         reference = registered_points(row, pts, material=True)
         replace_geometry(node, reference.ravel(), uv.ravel(), tri.ravel(), edges.ravel())
-        _, bindings, _, forms, rest = grid_info(doc, donor)
+        grid = grid_info(doc, donor)
+        control, count_states = guid, states
+        if extension:
+            axes = {guid}
+            if accessory:
+                hair_id = accessory["selector"]["id"]
+                hair_guid = ref(doc.params[hair_id], "guid")
+                axes.add(hair_guid)
+            if "selector" in rig:
+                if not accessory or rig["selector"] != hair_id:
+                    raise ValueError("Unknown selector on " + row["id"])
+                control, count_states = hair_guid, len(accessory["selector"]["states"])
+            grid = without_selectors(grid, axes)
+        _, bindings, _, forms, rest = grid
         sway = None
         if "sway" in rig:
             sway = rig["sway"]["parameter"]
@@ -310,10 +343,14 @@ def build(source, folder, output, psd_dir="."):
                              pin=rig.get("pin"))
         if not np.isfinite(local).all():
             raise ValueError(f"Non-finite geometry on {row['id']}")
-        count = rig_grid(doc, node, donor, guid, states, rig["show"], local, rig["order"], sway)
+        count = rig_grid(doc, node, donor, control, count_states, rig["show"], local, rig["order"], sway,
+                         source_grid=grid)
         summary["pieces"][row["id"]] = dict(vertices=len(pts), triangles=len(tri), forms=count,
                                              donor=rig["donor"], show=rig["show"])
-    for name in cfg["original"]:
+        if "selector" in rig:
+            # Editor rest and Core rest may differ by the translation of a hair deformer.
+            summary["pieces"][row["id"]]["donorAnchor"] = positions(donor).mean(axis=0).tolist()
+    for name in (() if extension else cfg["original"]):
         mesh = doc.meshes[name]
         show = [] if name in replaced else [0]
         count = rig_grid(doc, mesh, mesh, guid, states, show)

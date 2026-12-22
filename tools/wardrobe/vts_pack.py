@@ -37,6 +37,10 @@ def switches(profile):
     yield selector["id"], selector["name"], rig["labels"], range(len(selector["states"]))
     if rig.get("hairLabels"):
         yield rig["hair"], rig.get("hairName", "Hair"), rig["hairLabels"], rig["hairStates"]
+    accessory = rig.get("extend", {}).get("accessory")
+    if accessory:
+        clip = accessory["selector"]
+        yield clip["id"], clip["name"], accessory.get("labels", clip["states"]), range(len(clip["states"]))
 
 
 def portable(profile_path, manifest, directory, name):

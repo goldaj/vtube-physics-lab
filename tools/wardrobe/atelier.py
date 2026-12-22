@@ -130,16 +130,24 @@ def run(a):
         return data, data
     if action == "catalogue":
         data = {"selector": p["rig"]["selector"]["id"], "options": catalogue(p["rig"])}
+        if accessory := p["rig"].get("extend", {}).get("accessory"):
+            data["accessory"] = {"selector": accessory["selector"]["id"], "options": catalogue(accessory)}
         return data, data
     if action == "pieces":
         rig = p["rig"]
         index = rig["selector"]["states"].index(a.state)
         fitted = plan(path)
-        panels = [entry for entry in fitted["panels"] if index in entry["show"]]
+        panels = [entry for entry in fitted["panels"] if "selector" not in entry and index in entry["show"]]
+        extension = rig.get("extend")
+        if extension:
+            require(index == len(rig["selector"]["states"])-1, "Use that garment's source profile for its pieces")
+            original = extension["visible"]
+        else:
+            original = [key for key in rig["original"] if index in fitted["visibility"][key]]
         seams = [[a, b] for a, b, i in fitted["seams"] if index == i]
         data = {"version": 1, "type": "GarmentDescriptor", "state": a.state,
                 "panels": panels, "seams": seams, "regions": rig["regions"],
-                "original": [key for key in rig["original"] if index in fitted["visibility"][key]],
+                "original": original,
                 "reuse": [p["id"] for p in panels]}
         return {"state": a.state, "reuse": data["reuse"], "original": data["original"],
                 "seams": len(seams)}, data

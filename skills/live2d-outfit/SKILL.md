@@ -1,6 +1,6 @@
 ---
 name: live2d-outfit
-description: Créer, ajuster ou réparer une tenue sur un avatar humanoïde Live2D existant. Utiliser pour les vêtements de Jade, les raccords du corps, les manches, les ombres, les accessoires, les patrons PSD, le rig Cubism et les changements exclusifs dans VTube Studio.
+description: Créer, ajuster ou réparer une tenue sur un avatar humanoïde Live2D existant. Utiliser pour les vêtements de Jade, les raccords du corps, les manches, les ombres, les barrettes interchangeables, les patrons PSD, le rig Cubism et les changements exclusifs dans VTube Studio.
 ---
 
 # Atelier de tenues Live2D
@@ -8,6 +8,12 @@ description: Créer, ajuster ou réparer une tenue sur un avatar humanoïde Live
 Pars du modèle et du brief du propriétaire. Livre les sources éditables, le modèle exporté et des vues du résultat qu’il pourra juger. Adapte les étapes à la demande. Pour un simple avis de style, reste au stade du conseil. Un nouveau vêtement, une correction de coupe et un accessoire réutilisable n’exigent pas de reconstruire les mêmes éléments.
 
 Pour une trace de cheveu sur la peau ou une différence de teint, comparer les états à éclairage et cadrage identiques. Isoler la pièce commune avant de modifier les dessins. Suivre la [procédure de retouche sur rig livré](references/formats.md#corriger-une-couleur-sur-un-rig-livré) si seuls les pigments changent. Préserver la référence validée et contrôler chaque variante, y compris les matières chargées séparément.
+
+## Ajouter une tenue à un sélecteur déjà animé
+
+Si le modèle possède déjà un sélecteur de tenue, utilise le [profil d’extension](references/formats.md#étendre-une-garde-robe-existante). Identifie le dernier couple CMO3 et manifeste livré. Une recette qui refabrique le lot précédent part forcément de sa propre base, donc choisis le nouveau point de départ explicitement. Garde le modèle, ses mesures, les dessins et les tables d’application dans le dépôt du personnage.
+
+Pour une barrette, sépare le choix de l’accessoire du choix de coupe. Contrôle les deux mouvements sur le rendu, barrette présente et absente. Pour plusieurs vêtements, vérifie aussi le haut seul, le bas seul, la superposition avec les anciens habits et le retrait des accessoires. Si un chronométrage est demandé, relève les compteurs avant le premier dessin et après le premier contrôle natif, selon le [protocole du Lab](../../docs/auto-clothing/06-MESURES-FABRICATION.md).
 
 ## Réutiliser les corrections acquises
 

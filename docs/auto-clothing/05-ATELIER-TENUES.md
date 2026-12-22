@@ -1,5 +1,9 @@
 # Atelier de tenues Live2D · backlog de réalisation
 
+## Extension du 22 décembre 2026
+
+Le [profil d’extension](../../skills/live2d-outfit/references/formats.md#étendre-une-garde-robe-existante) ajoute un état à un sélecteur animé sans rejouer les anciennes découpes. Sur Jade v59, la séparation de la décoration et le réglage de la largeur par hauteur ont été éprouvés avec un PSD de 14 calques, 9 contacts et 8 813 nouveaux sommets. Le même patron redonne le même CMO3. Le contrôle Core couvre 90 états et poses, dont 72 comparaisons avec l’ancienne géométrie à déplacement maximal nul. Le [relevé](06-MESURES-FABRICATION.md#jade-v59) exclut la publication. La validation visuelle sur le téléphone et le transfert à un autre avatar restent ouverts.
+
 **20 décembre 2026 · Premier lot réalisé sur Jade r21 v51.** [Outillage](../../tools/wardrobe/README.md) · [Skill](../../skills/live2d-outfit/SKILL.md) · [Passation](../HANDOFF.md) · [Journal](../CHATGPT_PROJECT_HISTORY.md) · [Modèle et intégration](https://github.com/goldaj/jade-vtuber/blob/develop/docs/operations/handoffs/2026-12-20-codex-tenues-live2d.md)
 
 ## Bilan du pilote

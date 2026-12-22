@@ -1,4 +1,6 @@
-# Point de départ · 21 décembre 2026
+# Point de départ · 22 décembre 2026
+
+**Jade v59 · Rose poudré**. Commencer par le [skill](../skills/live2d-outfit/SKILL.md), le [format d’extension](../skills/live2d-outfit/references/formats.md#étendre-une-garde-robe-existante), le [bilan](auto-clothing/05-ATELIER-TENUES.md#extension-du-22-décembre-2026) et la [mesure](auto-clothing/06-MESURES-FABRICATION.md#jade-v59). Pour reproduire cette tenue, utiliser le profil `rose.json` de Jade avec sa base v58. Pour la tenue suivante, créer son propre profil sur la base v59 et réutiliser le sélecteur de barrette existant. Les choix artistiques et la recette Android restent dans Jade. Essai sur un deuxième avatar à venir.
 
 **Jade v58 / Android 2.4.5.** Cozy hiver reprend le gilet intégré à l’application. Le [module de l’atelier](../tools/wardrobe/README.md) ajoute des axes secondaires indépendants aux autres tenues. Le pilote et les instructions de comparaison ci-dessous décrivent le lot précédent.
 

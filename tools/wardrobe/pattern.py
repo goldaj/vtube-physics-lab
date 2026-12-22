@@ -115,16 +115,21 @@ def plan(profile_path, *, profile=None):
             require(type(binding.get("cell", 16)) is int and 3 <= binding.get("cell", 16) <= 128,
                     "Invalid mesh spacing "+key)
             require(len(set(binding["show"])) == len(binding["show"]), "Repeated visibility "+key)
-            panels.append({"id": key, "sheet": sheet["id"], "registration": piece.get("transform", sheet["transform"]),
+            panels.append({"id": key, "sheet": sheet["id"], "registration": piece["transform"] if "transform" in piece else sheet["transform"],
                            **binding})
     visibility = expected_pieces({"rig": rig, "layers": [{"id": row["id"], "rig": row} for row in panels]})
     for a, b, state in rig.get("seams", []):
         require(a != b and state in visibility[a] and state in visibility[b], f"Undefined seam {a}/{b}")
-    require(len(rig["original"]) == len(set(rig["original"])) and rig["original"], "Original parts missing")
+    original = rig.get("original", [])
+    if "extend" not in rig:
+        require(original and len(original) == len(set(original)), "Original parts missing")
     result = {"version": 1, "type": "FitPlan", "profile": p["profile"], "source": rig["sourceSha256"],
-              "catalogue": catalogue(rig), "panels": panels, "original": rig["original"],
+              "catalogue": catalogue(rig), "panels": panels, "original": original,
               "seams": rig.get("seams", []), "selector": rig["selector"]["id"], "atlasSize": p["atlasSize"],
               "visibility": visibility, "brief": brief, "recipe": fingerprint(p)}
+    if "extend" in rig:
+        result["extend"] = rig["extend"]
+        result["selectors"] = {p["id"]: p.get("selector", result["selector"]) for p in panels}
     result["digest"] = fingerprint(result)
     return result
 

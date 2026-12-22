@@ -13,13 +13,46 @@ from core_review import CoreModel, Drawable, render, with_bg
 from rig import lattice, registered_points, replacements
 
 
-def fit(meshes, folder, pattern, index, state, drawable):
+def extension_base(model, rig, state, params):
+    """Reuse the source poses, removing only the previous outfit for the appended option."""
+    extra = rig["extend"]
+    accessory = extra.get("accessory", {})
+    axis = rig["selector"]["id"]
+    last = len(rig["selector"]["states"])-1
+    accessory_id = accessory.get("selector", {}).get("id")
+    params = dict(params)
+    chosen = params.get(accessory_id, 0)
+    if accessory_id:
+        if chosen not in range(len(accessory["selector"]["states"])):
+            raise ValueError("Invalid accessory key")
+        if accessory_id not in model.param_ids:
+            params.pop(accessory_id, None)
+    if state == last:
+        frames = [model.drawables({**params, axis: i})[0] for i in range(last)]
+        hidden = {group[0].name for group in zip(*frames) if len({d.opacity for d in group}) > 1}
+    meshes = model.drawables({**params, axis: state if state < last else 0})[0]
+    detached = accessory.get("detach", {})
+    for d, order in zip(meshes, model.draw_orders()):
+        if d.name in detached:
+            d.opacity = float(chosen in detached[d.name])
+        elif state == last:
+            if d.name in extra["visible"]:
+                d.opacity = 1.
+            elif d.name in hidden:
+                d.opacity = 0.
+        d.order = int(order) + d.order/(len(meshes)+1)
+    return meshes, chosen
+
+
+def fit(meshes, folder, pattern, index, state, drawable, accessory=0):
     entries = {m.name: m for m in meshes}
-    for name in pattern["rig"]["original"] if state else set(replacements(pattern).values()):
-        entries[name].opacity = 0.0
+    extension = "extend" in pattern["rig"]
+    if not extension:
+        for name in pattern["rig"]["original"] if state else set(replacements(pattern).values()):
+            entries[name].opacity = 0.0
     for layer in pattern["layers"]:
         rig = layer["rig"]
-        if state not in rig["show"]:
+        if (accessory if "selector" in rig else state) not in rig["show"]:
             continue
         donor = entries[rig["donor"]]
         with Image.open(checked(folder, layer)) as img:
@@ -28,7 +61,7 @@ def fit(meshes, folder, pattern, index, state, drawable):
         uv = (points + layer["atlas"]) / pattern["atlas"]["size"]
         uv[:, 1] = 1 - uv[:, 1]
         meshes.append(drawable(layer["id"], pos, uv, triangles, index, 1, 4, (),
-                               donor.order + (rig["order"]-500) * .01))
+                               rig["order"] if extension else donor.order + (rig["order"]-500) * .01))
 
 
 def main():
@@ -51,14 +84,20 @@ def main():
         raise ValueError("Non-finite pose value")
     if not 0 < opt.scale <= 2 or opt.out.exists():
         raise ValueError("Use a new render output and a positive scale up to 2")
-    meshes, _ = m.drawables(params)
     tex = [root / n for n in refs["Textures"]]
     if opt.layers:
         pattern = json.loads((opt.layers/"layers.json").read_text("utf-8"))
         if not 0 <= opt.state < len(pattern["rig"]["selector"]["states"]):
             raise ValueError("Invalid state")
-        fit(meshes, opt.layers, pattern, len(tex), opt.state, Drawable)
+        accessory = 0
+        if "extend" in pattern["rig"]:
+            meshes, accessory = extension_base(m, pattern["rig"], opt.state, params)
+        else:
+            meshes, _ = m.drawables(params)
+        fit(meshes, opt.layers, pattern, len(tex), opt.state, Drawable, accessory)
         tex.append(checked(opt.layers, pattern["atlas"]))
+    else:
+        meshes, _ = m.drawables(params)
     crop = np.asarray(opt.crop or (0, 0, int(m.canvas.x), int(m.canvas.y)))
     x0, y0, x1, y1 = crop
     if not (0 <= x0 < x1 <= m.canvas.x and 0 <= y0 < y1 <= m.canvas.y):

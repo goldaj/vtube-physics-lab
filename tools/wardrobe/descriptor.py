@@ -69,10 +69,11 @@ def inspect(profile_path, adapter=None, core=None):
                     pages=len(doc.collection("_textureAtlases")))
         seen["textureSources"] = [{"name": Path(n.text).name, "available": (source.parent/n.text).is_file()}
                                   for n in doc.root.iter() if n.get("xs.n") == "psdFile" and n.text]
-        require(rig["selector"]["from"] in doc.params and rig["selector"]["id"] not in doc.params,
-                "Invalid parameter template or selector already present")
+        require(rig["selector"]["from"] in doc.params and
+                (rig["selector"]["id"] in doc.params) == ("extend" in rig),
+                "Selector presence must match the extension mode")
         names = {p["rig"]["donor"] for s in config["sheets"] for p in s["pieces"]}
-        names.update([*rig["original"], rig["template"], *rig["regions"].values()])
+        names.update([*rig.get("original", []), *rig.get("extend", {}).get("visible", []), rig["template"], *rig["regions"].values()])
         seen["donors"] = {}
         for name in sorted(names):
             require(name in doc.meshes, "Missing donor "+name)

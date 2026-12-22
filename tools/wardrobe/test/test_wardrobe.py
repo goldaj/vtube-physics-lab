@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 import numpy as np
 from PIL import Image
@@ -13,15 +14,57 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from atelier import parser, run
+from extend import without_selectors
 from factory import prepare
 from pattern import brief_report, catalogue, compose, plan
-from quality import (area_ratio, attachment_errors, edge_margin, material_check, read, seam_area, sha,
+from quality import (area_ratio, attachment_errors, edge_margin, expected_pieces, material_check, read, seam_area, sha,
                      state_at, visibility_errors)
 from rig import lattice, registered_points, sway_offsets, transfer
 from runtime_pack import stage
 from secondary import physics, stroke
 from trace_panels import components, scan, simplify
 from vts_pack import bundle, validate
+
+
+class AppendTest(unittest.TestCase):
+    def test_registration_respects_source_and_editable_uv(self):
+        points = np.array([[0, 0], [1, 5], [2, 10]])
+        row = {"id": "test", "canvas": [2, 2, 4, 6], "rect": [10, 20, 2, 10],
+               "rig": {"rails": [[20, 10, 50, 30, 2], [30, 12, 70, 50, 4]]}}
+        np.testing.assert_allclose(registered_points(row, points), [[30, 50], [40, 60], [50, 70]])
+        np.testing.assert_allclose(registered_points(row, points, material=True), points*2 + [4, 6])
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            registered_points(row, points + [0, 1])
+        row["rig"]["rails"][1][4] = -1
+        with self.assertRaisesRegex(ValueError, "Invalid"):
+            registered_points(row, points)
+
+    def test_removed_axis_preserves_motion_and_nonzero_default(self):
+        bindings = [ET.fromstring(f'<b><k xs.n="parameterGuid" xs.ref="{name}"/></b>')
+                    for name in ("clothing", "wind")]
+        keys = [(i, j) for j in range(3) for i in range(2)]
+        grid = ("src", bindings, keys, list(range(6)), 3)
+        self.assertIs(without_selectors(grid, {"unknown"}), grid)
+        self.assertEqual(without_selectors(grid, {"clothing"})[1:],
+                         ([bindings[1]], [(0,), (1,), (2,)], [1, 3, 5], 1))
+        self.assertEqual(without_selectors(grid, {"wind", "clothing"})[1:], ([], [()], [3], 0))
+
+    def test_disjoint_selectors(self):
+        spec = {"selector": {"id": "outfit", "states": ["old", "new"]}, "hair": "hair",
+                "extend": {"visible": ["foot"], "accessory": {
+                    "selector": {"id": "clips", "states": ["none", "first", "second"]},
+                    "labels": ["None", "First", "Second"], "detach": {"first": [1]}}}}
+        clothes = {"id": "skirt", "rig": {"show": [1]}}
+        clip = {"id": "second", "rig": {"selector": "clips", "show": [2]}}
+        pattern = {"rig": spec, "layers": [clothes, clip]}
+        self.assertEqual(expected_pieces(pattern), {"skirt": [1], "second": [2]})
+        for row, name, invalid in ((clothes, "show", [0]), (clip, "selector", "hair"),
+                                   (clip, "show", [3]), (clip, "show", [])):
+            original = row["rig"][name]
+            row["rig"][name] = invalid
+            with self.assertRaises(ValueError):
+                expected_pieces(pattern)
+            row["rig"][name] = original
 
 
 class SecondaryMotionTest(unittest.TestCase):

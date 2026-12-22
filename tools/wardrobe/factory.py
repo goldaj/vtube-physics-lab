@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def inputs(profile, adapter):
-    files = [HERE/name for name in ("layers.mjs", "tone.mjs", "pattern.py", "quality.py", "rig.py", "cubism_document.py",
+    files = [HERE/name for name in ("layers.mjs", "tone.mjs", "pattern.py", "quality.py", "rig.py", "extend.py", "cubism_document.py",
                                      "requirements.txt", "package-lock.json")]
     if adapter:
         files += [adapter/"wardrobe_adapter.py", *sorted(adapter.glob("cmo3_*.py"))]

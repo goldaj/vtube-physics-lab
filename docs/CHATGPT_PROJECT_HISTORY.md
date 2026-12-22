@@ -1,5 +1,13 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 22 décembre 2026 · Extension par calques et barrettes
+
+Extrait résumé du fil Jade. La date de travail et les mesures sont disponibles. Les heures individuelles des échanges, les médias, les configurations et le détail des sorties techniques restent hors du journal.
+
+- Utilisateur — fabriquer la première proposition rose, conserver les deux autres, rendre chaque couche sélectionnable, dissocier la décoration de la coupe et réutiliser les outils du Lab. Chronométrer la fabrication avec rig et animations et relever l’évolution du quota.
+- Utilisateur — détailler la passation finale pour le prochain agent.
+- Assistant — [processus d’extension](../skills/live2d-outfit/references/formats.md#étendre-une-garde-robe-existante), barrette à sélecteur indépendant, contrôles et [mesure v59](auto-clothing/06-MESURES-FABRICATION.md#jade-v59). Les dessins, animations et lecteurs restent dans le projet du personnage.
+
 ## 21 décembre 2026 · Intégration de la dynamique aux tenues habituelles
 
 Extrait du fil Jade résumé, sans horodatage individuel, médias ni données privées.

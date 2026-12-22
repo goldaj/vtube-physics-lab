@@ -79,6 +79,11 @@ class CoreModel:
     def params(self, suffix):
         return np.ctypeslib.as_array(self.get("Parameter" + suffix, C.POINTER(FP)), shape=(self.n_params,))
 
+    def draw_orders(self):
+        """Draw priorities before Cubism converts them to a contiguous render order."""
+        orders = self.get("DrawableDrawOrders", C.POINTER(IP))
+        return np.ctypeslib.as_array(orders, shape=(self.n_drawables,)).copy()
+
     def drawables(self, pose):
         vals = self.params("Values")
         vals[:] = self.param_defaults

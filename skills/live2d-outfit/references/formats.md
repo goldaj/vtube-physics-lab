@@ -25,6 +25,31 @@ Exemple de structure à adapter à la demande et aux noms publiés par le profil
 
 `fit` vaut `fitted` pour le tissu solidaire, `free` pour le bord mobile, `attached` pour le bijou ou la pièce fixée. Les régions sont des clés du profil. Indique le `model` déjà identifié dans le contexte, en utilisant le nom du profil confirmé. Les champs `base`, `default`, `artDirection`, `preserve` et `targets` précisent le contexte. `brief` indique les omissions locales et les questions. Complète la fiche avec le contexte fourni avant de les poser.
 
+## Étendre une garde-robe existante
+
+Utilise ce chemin pour ajouter **une** valeur à la fin d’un axe de tenue déjà animé. Garde le profil de fabrication précédent intact. Donne à `source` le CMO3 actuel, à `rig.sourceSha256` son empreinte et à `model` une copie figée du manifeste qui correspond au CMO3. Le chemin de sortie `delivery.manifest` doit rester distinct. Conserve les valeurs et libellés historiques dans le même ordre. Un profil d’extension décrit uniquement les nouvelles feuilles.
+
+```json
+{
+  "selector": {"id":"ParamOutfit","name":"Tenue","from":"ParamHair","states":["day","night","tea"]},
+  "labels": ["Jour","Nuit","Thé"],
+  "extend": {
+    "visible": ["SleevelessArmLeft","SleevelessArmRight"],
+    "accessory": {
+      "selector": {"id":"ParamClip","name":"Barrettes","from":"ParamHair","states":["none","flower","bow"]},
+      "labels": ["Sans","Fleur","Nœud"],
+      "detach": {"HairFlower":[1]}
+    }
+  }
+}
+```
+
+- Cet extrait se place dans `rig`. Omets `original` et `replaced`. La liste `extend.visible` énumère uniquement les maillages déjà pilotés par la tenue qui doivent rester présents sur la nouvelle valeur, par exemple les bras. Les éléments du corps sans axe de tenue restent intacts.
+- Garde les identifiants de calques uniques. Ici les habits ont `show: [2]`. Pour le nœud, ajoute `selector: "ParamClip"` et `show: [2]` au rig de ce calque. Le même entier désigne deux axes distincts. L’ancien ornement quitte l’axe binaire de coupe grâce à `detach`. Pour réutiliser l’axe de barrette au lot suivant, garde sa définition et vide `detach`. Omets le bloc accessoire si la tenue ne touche aucun ornement. L’atelier conserve les axes de mouvement du donneur, même après l’axe de choix.
+- Pour ajuster la largeur par hauteur, chaque ligne de `rails` donne `[yFeuille, xCentreFeuille, yCanevas, xCentreCanevas, échelleHorizontale]`. Les deux Y croissent strictement, couvrent le panneau entier et la largeur reste positive. Conserve un `transform` affine pour les UV du PSD. Les rails ne déforment que les formes du maillage.
+- Utilise `inspect`, `catalogue`, `plan`, `pieces tea`, puis `build`. L’aperçu `render --layers` aide au placement statique. Seul l’export permet de juger les déformateurs et les masques réels. Passe ensuite `verify` avec le manifeste produit. Contrôle `maxSourceDriftPx`, les rapports d’aire strictement positifs, les attaches et `swayPx`. Une translation du parent de la barrette figure séparément dans `parentOffsetsPx`. Ne la compense pas une seconde fois.
+- Une évolution du code, des matières ou du profil invalide le dossier de fabrication. Choisis un nouveau dossier. Des changements simultanés de plage de physique, de plusieurs valeurs ou de la topologie existante demandent un chantier distinct.
+
 ## Ajout d’état
 
 Structure indicative avec des coordonnées fictives. Pour chaque pièce, choisis les coordonnées de la feuille réelle. Inclure dans `reuse` toutes les pièces **déjà découpées** qu’il faut conserver, y compris les portions de peau visibles. Une robe complète ne doit pas recouvrir une autre robe. Si un vêtement de référence et le corps ne forment qu’une image, séparer les éléments utiles. La référence originale reste accessible à l’état zéro.

@@ -38,8 +38,48 @@ def state_at(events, instant, default=0):
     return events[where-1][1] if where else default
 
 
+def extension_pieces(spec, layers):
+    """Only new artwork. Existing mesh keys come from the source model, not a second pattern."""
+    extension = spec["extend"]
+    accessory = extension.get("accessory", {})
+    states = spec["selector"]["states"]
+    secondary = accessory.get("selector", {})
+    last = len(states)-1
+    require(last >= 1 and not spec.get("original") and not spec.get("replaced"),
+            "An extension must preserve its source panels")
+    shared = extension["visible"]
+    detached = accessory.get("detach", {})
+    require(len(shared) == len(set(shared)) and not set(shared).intersection(detached), "Ambiguous shared panels")
+    if accessory:
+        ids = secondary["states"]
+        require(secondary["id"] not in (spec["selector"]["id"], spec.get("hair"))
+                and len(set(ids)) == len(ids) == len(accessory["labels"]) and len(ids) >= 2,
+                "Invalid accessory selector")
+        for key, values in detached.items():
+            require(values and all(type(v) is int and 0 <= v < len(ids) for v in values),
+                    "Invalid accessory visibility "+key)
+    plan = {}
+    main = False
+    for layer in layers:
+        key, binding = layer["id"], layer["rig"]
+        values = binding["show"]
+        require(key not in plan and key not in shared and key not in detached, "Duplicate panel "+key)
+        if "selector" in binding:
+            require(accessory and binding["selector"] == secondary["id"]
+                    and values and all(type(i) is int and 0 <= i < len(ids) for i in values),
+                    "Incorrect accessory selector or key "+key)
+        else:
+            require(values == [last] and type(values[0]) is int, "New garment must only use the new key "+key)
+            main = True
+        plan[key] = values
+    require(main, "New clothing state has no panels")
+    return plan
+
+
 def expected_pieces(pattern):
     spec = pattern["rig"]
+    if "extend" in spec:
+        return extension_pieces(spec, pattern["layers"])
     retired = set(replacements(pattern).values())
     plan = {key: [] if key in retired else [0] for key in spec["original"]}
     n = len(spec["selector"]["states"])
@@ -190,7 +230,7 @@ def material_check(folder):
         require(not any((mask[0].any(), mask[-1].any(), mask[:, 0].any(), mask[:, -1].any())),
                 "Cropped opaque edge "+name)
         # Work in reference canvas pixels so differently scaled panels are comparable.
-        if {"taper", "shear", "limbFit"}.intersection(p["rig"]):
+        if {"taper", "shear", "limbFit", "rails"}.intersection(p["rig"]):
             pts, tri, _ = lattice(mask, p["rig"].get("cell", 16))
             uv = pts / [w, h]
             uv[:, 1] = 1 - uv[:, 1]
@@ -244,13 +284,87 @@ def measure_sway(model, layers, meshes, selector):
     return result
 
 
+def extension_frames(spec, old, current, poses, meshes, measure_edges):
+    """Compare every old key with its source and cross each new key with hair and attachments."""
+    rig = spec["rig"]
+    axis = rig["selector"]["id"]
+    last = len(rig["selector"]["states"])-1
+    ext = rig["extend"]
+    accessory = ext.get("accessory", {})
+    clip = accessory.get("selector", {}).get("id")
+    clips = accessory.get("selector", {}).get("states", [None])
+    detached = accessory.get("detach", {})
+    hair = rig.get("hair")
+    styles = rig.get("hairStates", [0])
+    added = {layer["id"]: layer["rig"] for layer in spec["layers"]}
+    shared = set(ext["visible"])
+    require(shared | set(detached) <= set(old.names), "Missing shared or detached mesh")
+    require(not set(added).intersection(old.names), "Extension shadows an existing mesh")
+    if clip:
+        i = current.param_ids.index(clip)
+        require((current.param_min[i], current.param_defaults[i], current.param_max[i]) == (0, 0, len(clips)-1),
+                "Accessory selector range")
+    affected = set()
+    for state in range(last):
+        frame = old.drawables({axis: state})[0]
+        if state == 0:
+            baseline = {d.name: d.opacity for d in frame}
+        affected.update(d.name for d in frame if d.opacity != baseline[d.name])
+    # A shared panel can already be visible in every state (e.g. bare arms).
+    affected.update(shared)
+    trials = matches = 0
+    peak = 0.
+    ratios = [1., 1.]
+    for pose, style, a, state in itertools.product([{}, *(poses or {}).values()], styles,
+                                                  range(len(clips)), range(last+1)):
+        require(not set(pose).intersection((axis, hair, clip)), "Pose overrides a switch")
+        params = dict(pose)
+        if hair:
+            params[hair] = style
+        if clip and clip in old.param_ids:
+            params[clip] = a
+        before = old.drawables({**params, axis: state if state < last else 0})[0]
+        if clip:
+            params[clip] = a
+        frame, actual = current.drawables({**params, axis: state})
+        require(all(abs(actual[k]-v) < 1e-5 for k, v in params.items()), "Clamped extension pose")
+        by_name = {d.name: d for d in frame}
+        for previous in before:
+            name = previous.name
+            d = by_name[name]
+            expected = previous.opacity
+            if name in detached:
+                expected = float(a in detached[name])
+            elif state == last and name in affected:
+                expected = float(name in shared)
+            require(abs(d.opacity-expected) < 1e-5 and d.texture == previous.texture
+                    and np.array_equal(d.triangles, previous.triangles) and np.array_equal(d.uvs, previous.uvs)
+                    and not attachment_errors(d.positions, previous.positions), "Changed source panel "+name)
+            peak = max(peak, float(np.max(np.abs(d.positions - previous.positions))))
+        for name, binding in added.items():
+            d = by_name[name]
+            visible = (a if "selector" in binding else state) in binding["show"]
+            require(abs(d.opacity - float(visible)) < 1e-5, "Incorrect extension visibility "+name)
+            if visible:
+                r = area_ratio(d.positions, meshes[name].positions, d.triangles)
+                require(np.isfinite(r).all() and (r > 0).all(), "Flipped panel "+name)
+                ratios = [min(ratios[0], float(r.min())), max(ratios[1], float(r.max()))]
+        measure_edges(by_name, state)
+        trials += 1
+        matches += int(state < last)
+    return {"states": len(styles)*len(clips)*(last+1), "poseFrames": trials,
+            "sourceFrames": matches, "maxSourceDriftPx": round(peak, 5),
+            "areaRatios": [round(r, 5) for r in ratios]}
+
+
 def measure_export(folder: Path, manifest: Path, original: Path, core: Path, poses=None):
     """Load both models with an installed Cubism Core. Test only fixed states and changes."""
     spec = read(folder/"layers.json")
     rig = spec["rig"]
     plan = expected_pieces(spec)
     selector = rig["selector"]["id"]
-    slots = replacements(spec)
+    extension = "extend" in rig
+    slots = {} if extension else replacements(spec)
     retired = set(slots.values())
     states = rig["selector"]["states"]
     refs = read(manifest)["FileReferences"]
@@ -261,6 +375,10 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
     require(set(old.param_ids) <= set(m.param_ids), "Dropped parameter")
     for i, key in enumerate(old.param_ids):
         j = m.param_ids.index(key)
+        if extension and key == selector:
+            require((old.param_min[i], old.param_defaults[i], old.param_max[i]) == (0, 0, len(states)-2),
+                    "Incorrect initial selector range")
+            continue
         require(all(getattr(old, field)[i] == getattr(m, field)[j]
                     for field in ("param_min", "param_max", "param_defaults")), "Changed parameter "+key)
     require(selector in m.param_ids, "Selector missing")
@@ -275,6 +393,8 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
     atlas = np.asarray(Image.open(manifest.parent/refs["Textures"][page]).getchannel("A"))
     require(atlas.shape == (spec["atlas"]["size"],)*2, "Wrong export scale")
     meshes = {d.name: d for d in m.drawables({})[0]}
+    records = read(folder/"rig.json")["pieces"] if extension else {}
+    parent_offsets = {}
     max_uv = max_pt = 0.0
     errors = []
     for layer in spec["layers"]:
@@ -289,6 +409,12 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
         require(np.mean(np.abs(actual.astype(float)-alpha)) < 2, "Altered panel alpha "+name)
         pts, tri, _ = lattice(alpha, layer["rig"].get("cell", 16))
         expected = registered_points(layer, pts)
+        if "selector" in layer["rig"]:
+            donor = meshes[layer["rig"]["donor"]]
+            # Derive the parent translation independently from the donor, never from the new mesh.
+            shift = donor.positions.astype(float).mean(axis=0) - records[name]["donorAnchor"]
+            parent_offsets[name] = shift.round(4).tolist()
+            expected += shift
         require(not attachment_errors(d.positions, expected), "Misregistered mesh "+name)
         actual_uv = (d.uvs * [1, -1] + [0, 1]) * spec["atlas"]["size"]
         uv_error = np.max(abs(actual_uv - pts - layer["atlas"]))
@@ -316,6 +442,11 @@ def measure_export(folder: Path, manifest: Path, original: Path, core: Path, pos
             old_lo, old_hi = margins.get(name, (lo, hi))
             margins[name] = [min(lo, old_lo), max(hi, old_hi)]
 
+    if extension:
+        frames = extension_frames(spec, old, m, poses, meshes, measure_edges)
+        return {**frames, "parentOffsetsPx": parent_offsets, "modelSha256": sha(moc), "meshes": len(m.names), "parameters": len(m.param_ids),
+                "edgePx": margins, "swayPx": measure_sway(m, spec["layers"], meshes, selector), "pages": page+1,
+                "maxPositionErrorPx": round(max_pt, 5), "maxUvErrorPx": round(max_uv, 5)}
     steps = 0
     hair_values = rig.get("hairStates", [0])
     for hair in hair_values:
