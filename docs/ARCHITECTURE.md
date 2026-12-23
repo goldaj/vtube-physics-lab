@@ -29,3 +29,17 @@ Sur corps canonique, points d'attache (cou/épaules/hanches) sont fournis *par l
 
 ## Licences
 `Cubism Core` n'est pas distribué sur GitHub selon la documentation officielle. Les licences SDK et de publication doivent être vérifiées à l'étape d'intégration réelle. Le POC n'inclut aucun composant propriétaire.
+
+## Réemploi des outils
+
+La démo, les outils de fabrication et les études restent autonomes. Le registre `research/` décrit le travail et les preuves. Il ne pilote ni la physique ni l’éditeur. Les expériences gardent leurs propres dépendances, licences et autorisations.
+
+| Fonction exportable | Référence maintenue ici | Contrôle de transfert |
+|---|---|---|
+| Extraction de calques | [Repérage](../tools/wardrobe/trace_panels.py) et [découpe](../tools/wardrobe/layers.mjs) | Recomposer les pixels visibles et l’alpha, examiner les pièces jointes et les trous |
+| Assemblage PSD | [Feuilles et atlas](../tools/wardrobe/layers.mjs) | Vérifier les noms, positions, transparence, ordre et pixels de chaque calque et du composite |
+| Simulation 2D | [Ressort](../src/physics.mjs) et [rejeu](../src/replay.mjs) | Rejouer les mêmes clés aux mêmes instants et distinguer fréquence de calcul et cadence d’affichage |
+| Qualité des animations | [Mesures](../src/garment-quality.mjs) et [lecteur](../experiments/hiver-v57/comparer.html) | Comparer les échantillons, les extrêmes, les déformations et les témoins négatifs, puis examiner le rendu séparément |
+| Mesure de production IA | [Relevés de fabrication](auto-clothing/06-MESURES-FABRICATION.md) | Retrouver les deux observations sans compter deux fois le cache et sans inférer un prix du quota |
+
+Le transfert d’une fonction ne déplace pas sa source. Tout nouvel écart doit être expliqué et testé des deux côtés avant de changer une référence. Les patrons, coutures, grilles de déformation, intégrations Cubism et VTS restent du ressort de l’atelier.

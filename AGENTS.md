@@ -1,56 +1,27 @@
-# Reprise du 20 décembre 2026 · atelier de tenues
+# VTube Physics Lab • Consignes au 23 décembre 2026
 
-**Branches permanentes, décision du propriétaire du 20 décembre 2026.** Garder uniquement `main` et `develop` en local et sur le dépôt distant. Dès qu’une branche de travail est fusionnée dans `develop`, vérifier que son dernier commit est inclus dans `origin/develop`, puis supprimer immédiatement cette branche distante et sa branche locale. Si la fusion a regroupé les commits, contrôler le contenu effectivement repris. Préserver les travaux non enregistrés et les répertoires de travail liés. Si la branche a avancé entre le contrôle et la suppression, intégrer d’abord les changements restants. Vérifier ensuite les deux listes de branches. Ne jamais supprimer `main` ni `develop`.
+Le Lab applique [GOLD-R&D](research/README.md) à tout travail de recherche. Le code portable, les études sur mannequin, les mesures sur modèle réel et les essais en application gardent leurs propres critères de validation.
 
-Lire le [journal de conversation](docs/CHATGPT_PROJECT_HISTORY.md), le [point de reprise](docs/CODEX_ACTIVE_WORK.md) et le [backlog de réalisation](docs/auto-clothing/05-ATELIER-TENUES.md). Les indications de branches d’octobre ci-dessous sont historiques. La [PR #7](https://github.com/goldaj/vtube-physics-lab/pull/7) a été fusionnée dans `develop` à `7fc2184`, avec le prototype et les mesures. Le propriétaire demande ce chantier sur `develop` dans les deux dépôts.
+## Reprendre un chantier
 
-Les outils communs vivent dans `tools/wardrobe/`. Le modèle, les réglages et l’intégration applicative appartiennent au projet Jade. Garder hors du Lab les ressources personnelles, les binaires propriétaires et les rapports privés. Maintenir les niveaux de preuve L0 à L3 et les critères de changement de tenue du backlog.
+1. Vérifier le dépôt, la branche, le SHA, les modifications locales et les travaux concurrents. Lire le [README](README.md), [l’état actif](docs/CODEX_ACTIVE_WORK.md), [les tâches](docs/TASKS.md), [la passation](docs/HANDOFF.md) et [l’historique](docs/CHATGPT_PROJECT_HISTORY.md).
+2. Pour une évolution, lire le [produit](docs/PRODUCT.md), [l’architecture](docs/ARCHITECTURE.md), [les hypothèses](docs/AUTO_CLOTHING.md) et [les expériences proposées](docs/EXPERIMENTS.md). Pour une tenue, lire [l’atelier](docs/auto-clothing/05-ATELIER-TENUES.md) et [live2d-outfit](skills/live2d-outfit/SKILL.md).
+3. Si le référentiel commun est disponible, charger ses règles et les skills utiles à la révision retenue. Respecter les consignes locales et les autorisations du propriétaire. Le Lab public doit rester utilisable seul.
+4. Travailler vers `develop`. Seules `main` et `develop` sont permanentes. Relire les changements et vérifier les tests avant intégration. Pour une branche de travail, ouvrir une PR en brouillon vers `develop`, sans fusion automatique sans revue. Après fusion, vérifier que le dernier commit ou le contenu regroupé a bien rejoint `origin/develop`. Préserver les changements concurrents, les modifications locales et les worktrees. Si la branche a avancé, intégrer ses changements restants avant toute suppression. Retirer la branche de travail intégrée en local et à distance après une dernière vérification, puis contrôler les deux listes. Ne jamais supprimer `main` ou `develop`.
 
-Le 20 décembre, le propriétaire a donné son feu vert pour la fabrication. Valider d’abord les tenues sur Jade, avec la robe verte par défaut et les pieds nus en sous-vêtements. Reporter l’essai sur un autre humanoïde.
+## Conduire la recherche
 
-## Contexte des travaux d’octobre
+- Séparer la maintenance et les tests de régression des nouvelles expériences. Consulter le [registre](research/README.md) et les protocoles locaux. Aucun accès à une réserve, campagne, connexion ou achat implicite.
+- Décrire la question réfutable, le témoin, les données autorisées, les budgets et les critères avant l’essai. Enregistrer et versionner le protocole et le manifeste avant observation. La confirmation a sa propre réserve intacte et sa propre décision préfixée.
+- Conserver échecs, écarts, refus et amendements. Une analyse modifiée après observation redevient exploratoire. Demander une reproduction indépendante quand elle est requise et documenter les désaccords. Lier chaque conclusion à son périmètre L, aux preuves N et à la reproductibilité R.
+- Comparer à poses et horloges constantes. Vérifier glissement, collisions, occultations, coutures, contours en mouvement, stabilité et interventions manuelles. Les mesures sur les attaches du mannequin ne valident pas leur détection sur un avatar inconnu.
 
-> **État consolidé 29/10/2026 :** les travaux de la PR #6 (mesures de qualité) sont désormais dans la branche de la PR #7 avec le prototype #1. Les mentions « séparé » ci-dessous sont historiques ; la PR #7 est l'unique entrée de reprise pour Codex.
+## Préserver l’atelier
 
-## Avis à Codex : nouvelle cible auto-clothing sans limite de familles (27/10/2026)
+Garder les outils partagés dans `tools/wardrobe/`. Isoler les réglages, dessins, recettes et intégrations dans le projet du personnage. Respecter les décisions de tenue et les critères de changement de l’atelier, dont la robe verte par défaut sur Jade et les pieds nus en sous-vêtements. L’essai sur une autre morphologie reste différé. Pour une nouvelle tenue, mesurer le lot selon le [protocole de fabrication](docs/auto-clothing/06-MESURES-FABRICATION.md). Préserver les sources, les sélecteurs, les gestes et l’ordre des couches.
 
-**PR #7 (brouillon, documentaire)** : https://github.com/goldaj/vtube-physics-lab/pull/7
-Branche autonome research/gpt6-universal-auto-clothing-plan-20261027, fondée sur feat/replay-clothing-spike, **PR sœur de PR #6**. La nouvelle demande est l'habillage 2D automatique de modèles humanoïdes animés de différentes corpulences, à terme pour **tout vêtement représentable**, sans rig manuel par tenue et avec fonctionnement réel sur VTube Studio. Les six exemples cités ne sont **pas** une taxonomie fermée.
+Garder le laboratoire autonome sans caméra. Pour un rendu réel, utiliser une installation autorisée de Cubism. Obtenir les permissions avant toute connexion VTube Studio. Aucun SDK propriétaire, modèle, compte, clef, rapport privé, PSD, PNG ou trace personnelle dans ce dépôt public. Ne pas envoyer de données locales implicitement.
 
-Lire EN PREMIER : docs/auto-clothing/00-PRODUCT-CONTRACT.md → 01-BACKLOG-E0-E6.md → 02-BACKLOG-E7-E13.md → 03-EXPERIMENT-DESIGN.md → 04-CODEX-HANDOFF.md ; puis les consignes préexistantes ci-dessous. Ce nouveau programme comprend 14 étapes, 56 sous-étapes et 224 actions atomiques **proposées, non réalisées**. Ne pas inventer de compatibilité Cubism/VTS ; ne pas fusionner automatiquement et ne pas toucher au code de PR #1/PR #6 ou aux assets sous licence.
+## Terminer
 
----
-
-
----
-
-# Contribution expérimentale GPT6 du 27/10/2026, uniquement sur cette branche
-
-La PR [#6](https://github.com/goldaj/vtube-physics-lab/pull/6), branche `research/gpt6-garment-quality-20261027`, **dépend de la PR #1** (`feat/replay-clothing-spike`), cible directement cette dernière et ne demande aucun merge automatique. Elle ajoute une instrumentation quantitative **sans modifier les algorithmes de physique/maillage de la PR #1**. Avant reprise Codex, lire `docs/GARMENT_QUALITY_BENCHMARK.md`, les tests `tests/garment-quality.test.mjs` et `tests/garment-benchmark.test.mjs`, puis la PR #6 et ses statuts CI. Les métriques ne valident ni un vrai vêtement sans rig ni une intégration Cubism. Ne pas confondre seuil expérimental et résultat objectif d'acceptation humaine. Pas d'asset tiers, de connexion VTS ni de déploiement.
-
----
-
-# Instructions de travail : VTube Physics Lab
-
-## But réel
-Laboratoire de paramètres Live2D local + mobile, sans caméra, avec **AI Replay**, **Auto Demo**, **VTS Simulator**, **Physics Lab**, sauvegarde/rejeu et physique réglable. Le projet réunit les idées `vtube-physics-lab` et `live2d-remote-lab` de l'incubateur. **Recherche majeure : vêtements dessinés/importés en 2D, interchangeables et déformés automatiquement sans rig manuel**, spécifiée le 26/10/2026. La compatibilité réelle Live2D est une hypothèse à démontrer.
-
-## Règles Codex / ChatGPT
-- Lire README, docs/PRODUCT.md, docs/AUTO_CLOTHING.md, docs/EXPERIMENTS.md, docs/TASKS.md, docs/HANDOFF.md, docs/CHATGPT_PROJECT_HISTORY.md avant de coder.
-- `develop` contient la documentation de cadrage; fonctionnalités sur `feat/*` et PR en brouillon, **aucun merge automatique sans revue**.
-- Tests déterministes, exemples synthétiques et sans secrets. Séparer *hypothèse*, *code avec tests unitaires*, *test manuel navigateur*, *intégration réelle Live2D/VTS*; la CI ne valide pas un véritable modèle Cubism.
-- Ne jamais embarquer/distribuer `Cubism Core` propriétaire ou un `.moc3`/PSD/PNG personnel ou tiers sans droit, ni portabilité téléphonique inventée.
-- Demander autorisation par API VTube Studio; pas de connexion VTS ni de caméra implicites. Garder un fonctionnement autonome sans caméra possible.
-- Documenter les vrais échanges utilisateurs et résumés historiques (pas de faux verbatim), ainsi que liens PR/SHA/tests et limitations dans `docs/CHATGPT_PROJECT_HISTORY.md`.
-- Ne pas reconstruire inutilement le moteur de rendu Live2D : prototyper géométrie/physique uniquement comme harnais de mesure; utiliser Cubism SDK légalement obtenu pour le rendu final.
-- Expériences vêtement : mesurer glissement, collision, contour sous mouvement, stabilité FPS et taux d'interventions manuelles, pas seulement une photo flatteuse.
-- Documentation de reprise exacte dans `docs/HANDOFF.md`; penser à maintenir `docs/TASKS.md` à chaque tranche.
-
-## Sécurité
-Interdiction d'ajouter secrets, informations de comptes, modèles/assets privés, données de production. Les paramètres de rejeu IA éventuellement sensibles doivent rester locaux, sans téléversement implicite.
-
-## État courant / lien Codex
-Lire d'abord [docs/CODEX_ACTIVE_WORK.md](docs/CODEX_ACTIVE_WORK.md). Les fonctionnalités et tests sont sur une PR en brouillon distincte, non sur develop.
-
-## Point d'entrée Codex sur la branche de réalisation
-Lire [docs/CODEX_ACTIVE_WORK.md](docs/CODEX_ACTIVE_WORK.md) pour retrouver la PR active et les tests. Les changements de code de cette branche sont expérimentaux et **non fusionnés** sur develop.
+Exécuter les [contrôles pertinents](README.md#contrôles), noter versions et limites. Actualiser le registre si nécessaire, les tâches, la passation et le journal par rôle, date, SHA ou PR et preuves. Citer textuellement uniquement les messages vérifiés. Distinguer tests automatisés, navigateur, Core, mobile, session VTS et jugement humain. Les [consignes historiques](docs/archive/agents-2026-12-22.md) conservent les décisions antérieures.

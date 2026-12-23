@@ -1,4 +1,11 @@
-# Priorité du 20 décembre 2026 · tenues Live2D
+# Suivi du 23 décembre 2026
+
+- [x] Adopter [GOLD-R&D](../research/README.md) sur la branche de travail. Référencer les six dossiers historiques séparément des études enregistrées.
+- [x] Conserver les commandes de l’atelier et du banc synthétique, tester le registre et documenter la [comparaison technique](../research/studies/mesh-report-audit-01/report.md).
+- [ ] Pour la prochaine étude autorisée, préenregistrer une question, le témoin et le plan d’analyse avant accès aux données. Consigner reproduction et contre-expertise séparément.
+- [ ] Poursuivre la recette en conditions réelles selon T12 et T13. Le second avatar reste différé. Pour l’état du modèle, suivre [la reprise v60](CODEX_ACTIVE_WORK.md).
+
+## Priorité du 20 décembre 2026 · tenues Live2D
 
 21 décembre — inertie des tenues portées intégrée via [l’atelier](../tools/wardrobe/README.md). Le choix séparé du pilote v57 relève de l’historique.
 

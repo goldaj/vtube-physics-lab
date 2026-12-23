@@ -1,5 +1,12 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 23 décembre 2026 · Méthode de recherche et réemploi
+
+Résumé par rôle du fil disponible, sans reconstitution des horaires.
+
+- **Propriétaire.** Demande cinq skills génériques réutilisables, leur documentation et leurs tests, la préservation des outils et l’application de GOLD-R&D au Lab. Confirme l’orthographe de la norme.
+- **Assistant.** À partir de [9e200c0](https://github.com/goldaj/vtube-physics-lab/commit/9e200c04ff2b81ef618a0d1ee91c34309dde8b97), organise les protocoles et les preuves, référence les études antérieures et ajoute des contrôles de non-régression. [Registre](../research/README.md) · [audit technique](../research/studies/mesh-report-audit-01/report.md) · [réemploi](ARCHITECTURE.md#réemploi-des-outils). Aucune nouvelle fabrication ou campagne sur un avatar.
+
 ## 22 décembre 2026 · Ouvertures et empilement
 
 Résumé des messages accessibles du fil Jade. Horaires individuels incomplets. Images, données privées et résultats bruts exclus.

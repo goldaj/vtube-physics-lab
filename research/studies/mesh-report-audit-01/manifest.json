@@ -1,0 +1,38 @@
+{
+  "id": "mesh-report-audit-01",
+  "phase": "data-audit",
+  "scope": "L0. Vérification technique de migration sur une scène déjà observée.",
+  "hypothesis": "La refonte du registre préserve les diagnostics du rejeu synthétique de référence.",
+  "primary_metric": "Nombre d’octets différents entre les deux rapports JSON produits dans le même environnement.",
+  "minimum_effect": "Égalité binaire requise pour le contrôle local.",
+  "baseline": "Sortie de node tools/run-garment-quality.mjs sur le code de référence, avant refonte.",
+  "decision_rule": "Succès technique si les sorties sont identiques et les suites existantes passent. Échec si différence ou régression reproductible à environnement constant. Sinon non concluant.",
+  "environment": "Linux x86_64, Node 24.24.0, Python 3.12.16, versions de tools/wardrobe/requirements.txt et package-lock.json.",
+  "commands": [
+    "node tools/run-garment-quality.mjs",
+    "npm run check",
+    "npm test",
+    "npm test --prefix tools/wardrobe",
+    "python -m unittest discover -s tools/wardrobe/test",
+    "python -m unittest discover -s experiments/hiver-v57"
+  ],
+  "provenance": "Scène déterministe générée par le Lab, sans modèle externe. Empreinte du rapport témoin brut, LF final inclus.",
+  "data": [
+    {
+      "id": "demo-report-original",
+      "role": "fixture",
+      "sha256": "4dea9d2c0534992e8aa6c6cfb5d32866f0075c55a14eeb40454ca2bd8e0e338d"
+    }
+  ],
+  "sample_plan": "Un seul cas fixe, 41 instants corrélés. Pas d’inférence sur une population.",
+  "uncertainty_plan": "Comparaison déterministe sur poste identique. Aucune estimation statistique.",
+  "multiplicity": "Une seule comparaison primaire du fichier complet.",
+  "exclusions": "Aucune image exclue. SDK, VTS et appareils réels hors périmètre.",
+  "budget": "Deux exécutions du générateur après refonte, hors réseau, aucun appel payant.",
+  "stop_rule": "Arrêt au premier échec de génération. Conserver le rapport et diagnostiquer tout écart.",
+  "replication_plan": "Reproduire séparément sur même environnement et confronter les octets à la référence. Déclarer les écarts de versions. Aucune indépendance revendiquée.",
+  "project": "vtube-physics-lab",
+  "commit": "9e200c04ff2b81ef618a0d1ee91c34309dde8b97",
+  "protocol_sha256": "69a2c29991b12521e3941301e851c58ef8e30bc699316981331fe736a7a8e8e4",
+  "registered_at": "2026-12-23T07:52:21Z"
+}

@@ -1,3 +1,11 @@
+# Passation du 23 décembre 2026 • GOLD-R&D
+
+Le dépôt de départ est [develop à 9e200c0](https://github.com/goldaj/vtube-physics-lab/commit/9e200c04ff2b81ef618a0d1ee91c34309dde8b97). Lire le [registre](../research/README.md), les [contrôles](../README.md#contrôles) et le [rapport technique](../research/studies/mesh-report-audit-01/report.md). Les six dossiers antérieurs restent accessibles à leurs chemins historiques. Le validateur local fonctionne sans accès à un autre dépôt.
+
+Pour un nouvel essai, préparer la fiche et le plan, figer les références et obtenir les accès correspondant à son périmètre. Reporter les incidents, le verdict et la revue dans le dossier du même identifiant. Pour vérifier une évolution de l’atelier, comparer aussi les calques, le mouvement et les raccords sur la plateforme visée. Le contrôle synthétique ne clôt aucune carte d’intégration.
+
+## Archives des lots précédents
+
 # Passation du 21 décembre 2026 · gilet v57 en mouvement
 
 Mise à jour v58 — le gilet rejoint Cozy hiver. Pour les autres pièces, voir [secondary](../tools/wardrobe/README.md) et la recette `working_v005/tenues/inertie.json` dans Jade. Le comparatif qui suit reste reproductible sur les révisions citées.

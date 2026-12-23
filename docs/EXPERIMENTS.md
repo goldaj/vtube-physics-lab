@@ -1,4 +1,8 @@
-# Protocole falsifiable
+# Programme expérimental
+
+Depuis le 23 décembre 2026, suivre le [registre GOLD-R&D](../research/README.md). Les scénarios E1 à E4 ci-dessous servent à formuler une question. Les distinguer des jalons E0 à E13 du programme d’habillage. Sélectionner la mesure principale et le témoin avant d’enregistrer chaque protocole. Les valeurs d’étalonnage ne constituent pas une confirmation.
+
+## Pistes historiques
 
 ## E1 — Replay portable déterministe
 - Charger un JSON synthétique versionné et rejouer à t=0, t=mi-parcours et t=fin; vérifier mêmes paramètres à résolution 16 ms et interpolation explicite.

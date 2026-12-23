@@ -1,0 +1,21 @@
+{
+  "id": "choisir-un-identifiant",
+  "phase": "exploratory",
+  "scope": "TODO Support L0–L3 et limite de généralisation",
+  "hypothesis": "TODO Question réfutable",
+  "primary_metric": "TODO Nom, unité et sens",
+  "minimum_effect": "TODO Gain utile ou justification sans objet",
+  "baseline": "TODO Témoin",
+  "decision_rule": "TODO Succès, échec et résultat non concluant",
+  "environment": "TODO Versions, appareil, réglages, horloge",
+  "commands": ["TODO Commande exacte et arguments non sensibles"],
+  "provenance": "TODO Droits, origine et responsable de l'accès",
+  "data": [{"id": "cas-01", "role": "fixture", "sha256": "TODO"}],
+  "sample_plan": "TODO Unité indépendante, effectif, justification, ordre et graines",
+  "uncertainty_plan": "TODO Intervalles, dépendance ou justification sans objet",
+  "multiplicity": "TODO Famille, correction ou justification sans objet",
+  "exclusions": "TODO Cas exclus, échecs et abstentions",
+  "budget": "TODO Temps, appels et ressources autorisés",
+  "stop_rule": "TODO Arrêt et gestion des incidents",
+  "replication_plan": "TODO Environnement propre, tolérances, conflits et rôles"
+}

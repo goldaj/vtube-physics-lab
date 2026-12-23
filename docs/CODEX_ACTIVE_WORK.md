@@ -1,4 +1,10 @@
-# Point de départ · 22 décembre 2026
+# Reprise du 23 décembre 2026
+
+**GOLD-R&D** s’applique sur `develop`. Pour reprendre une étude, consulter [le registre](../research/README.md) et lancer `python tools/research.py verify`. Pour un développement graphique, conserver l’atelier local, les profils du personnage et les contrôles de rendu. Les modules génériques s’utilisent indépendamment selon [la carte des outils](ARCHITECTURE.md#réemploi-des-outils).
+
+Le dernier état de l’atelier reste v60. Conserver les ouvertures et les accessoires superposés. Les tests de migration n’ajoutent aucun résultat de production. Les tâches VTS en session, téléphone physique, préférence visuelle et nouvelle morphologie restent distinctes.
+
+## État au 22 décembre 2026
 
 **Jade v60 · Ouvertures du dressing.** Lire les [raccords](../skills/live2d-outfit/references/raccords.md#ouverture-et-accessoires-superposés) et le [format des découpes](../skills/live2d-outfit/references/formats.md#envelopper-un-membre). Les configurations d’ajourage restent propres à la page d’origine et à l’espace réservé sur la nouvelle page.
 

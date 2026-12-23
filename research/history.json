@@ -1,0 +1,87 @@
+[
+  {
+    "kind": "retrospective",
+    "id": "replay-geometry",
+    "lab": "L0",
+    "evidence": "N1",
+    "reproduction": "R1",
+    "scope": "Mannequin synthétique, trajectoires, maillage et glissement sur points connus.",
+    "limits": "Les ancrages sont fournis. Le test ne mesure ni les occultations ni la compatibilité Cubism.",
+    "references": [
+      "docs/GARMENT_QUALITY_BENCHMARK.md",
+      "src/garment-benchmark.mjs",
+      "tests/garment-benchmark.test.mjs"
+    ]
+  },
+  {
+    "kind": "retrospective",
+    "id": "nedo-numerique",
+    "lab": "L0",
+    "evidence": "N1",
+    "reproduction": "R1",
+    "scope": "Modèles réduits et bandes synthétiques avec changement de raideur.",
+    "limits": "Fort écart avant recalage. Aucune conclusion esthétique sur une tenue réelle.",
+    "references": [
+      "docs/recherche/nedo/03-experiences.md",
+      "docs/recherche/nedo/experience.py",
+      "docs/recherche/nedo/experience.json"
+    ]
+  },
+  {
+    "kind": "retrospective",
+    "id": "nedo-sonde",
+    "lab": "L1",
+    "evidence": "N1",
+    "reproduction": "R1",
+    "scope": "Mesure native de la réponse du textile sur un modèle.",
+    "limits": "Accès local à la source requis. La plage du canal ne représente pas le mouvement total.",
+    "references": [
+      "docs/recherche/nedo/02-jade.md",
+      "docs/recherche/nedo/03-experiences.md",
+      "docs/recherche/nedo/sonde.json",
+      "docs/recherche/nedo/sonde.py"
+    ]
+  },
+  {
+    "kind": "retrospective",
+    "id": "hiver-v57",
+    "lab": "L1",
+    "evidence": "N1",
+    "reproduction": "R1",
+    "scope": "Pilote du gilet avec plan antérieur et amendement, réponse du ruban et stabilité selon la cadence.",
+    "limits": "A0 vers A1 change aussi la découpe. Répétition interne, absence de préférence humaine établie ou de réplication indépendante.",
+    "references": [
+      "experiments/hiver-v57/protocole.md",
+      "experiments/hiver-v57/resultats.md",
+      "experiments/hiver-v57/reproduction.md",
+      "experiments/hiver-v57/resultats.json",
+      "experiments/hiver-v57/repetition.json"
+    ]
+  },
+  {
+    "kind": "retrospective",
+    "id": "atelier-v51-v60",
+    "lab": "L1",
+    "evidence": "N1",
+    "reproduction": null,
+    "scope": "Extension de garde-robe, retouches et contrôles sur une source éditable.",
+    "limits": "Réglages propres au modèle. Contrôle de fichiers et rendus ciblés, recette complète en session ouverte.",
+    "references": [
+      "docs/auto-clothing/05-ATELIER-TENUES.md",
+      "docs/CODEX_ACTIVE_WORK.md",
+      "tools/wardrobe/README.md"
+    ]
+  },
+  {
+    "kind": "retrospective",
+    "id": "fabrication-v57-v59",
+    "lab": "N/A",
+    "evidence": "N1",
+    "reproduction": null,
+    "scope": "Deux mesures de temps de fabrication et de jetons, à périmètres explicités.",
+    "limits": "Deux commandes différentes, coût du dessin inconnu et absence de témoin sans atelier.",
+    "references": [
+      "docs/auto-clothing/06-MESURES-FABRICATION.md"
+    ]
+  }
+]
