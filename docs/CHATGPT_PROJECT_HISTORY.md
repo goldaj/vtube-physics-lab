@@ -181,6 +181,14 @@ Relevé partiel de la suite de la conversation, sans horaires individuels ni res
 **Assistant (résumé non verbatim) :** constate que viewers/riggers/renderers existent déjà; différenciation sur versioning PC→cloud, replay IA et interface adaptée; ne pas recoder le renderer.
 **Limite :** aucune demande de vêtements sans rig manuel explicitement retrouvée dans ces extraits.
 
+## 2026-10-26 — Origine et sortie de l'incubateur
+
+**Assistant (résumé reconstruit, non verbatim) :** Le propriétaire a créé le dépôt autonome goldaj/vtube-physics-lab puis demandé d'y reprendre un projet auparavant décrit dans l'incubateur. Cadrage historique : essais de paramètres physiques du modèle Live2D, animations synthétiques sans caméra, comparaison de presets et mesures. Le présent transfert conserve une hypothèse produit, pas une validation scientifique ni un résultat.
+
+**Passation :** la fiche conceptuelle complète est [le cadrage initial](PROJECT_INTENT_FROM_INCUBATOR.md). L'ancien fichier de `goldaj/projects-incubator` a été retiré de l'index, mais demeure dans l'historique Git. Ne pas relancer un second projet concurrent dans l'incubateur.
+
+**État du transfert :** documentation contextuelle uniquement. Aucun benchmark, preuve de faisabilité, conformité des SDK, fonctionnalité opérationnelle ou test ne découle automatiquement de cette passation. Consulter l'état du code actuel avant de déclarer un avancement.
+
 ## 2026-10-26 — nouvelle exigence utilisateur (verbatim visible)
 > On n'avait pas aussi une notion d'avoir des vêtements interchangeables qui s'adaptent à la physique ? On le dessine en 2D et le lab le fait s'adapter pour qu'il n'y ait pas besoin de le rig ou autre.
 > On garde ça dans un coin de la tête si c'était pas explicite jusqu'à aujourd'hui

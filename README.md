@@ -44,6 +44,8 @@ La dernière commande émet le [rapport synthétique](docs/GARMENT_QUALITY_BENCH
 
 ## Ressources et limites de diffusion
 
+Le Lab est autonome depuis sa sortie de l’incubateur. Le [cadrage initial](docs/PROJECT_INTENT_FROM_INCUBATOR.md) expose les hypothèses du 26 octobre 2026. Les trois audits du 30 octobre décrivent la situation à cette date uniquement ([inventaire](docs/GITHUB_BRANCH_AUDIT_20261030.md), [passation](docs/AUDIT_BRANCHES_PASSATION_2026-10-30.md), [contre-audit](docs/AUDIT_PASSATION_2026-10-30.md)). Pour les consignes actuelles, lire [AGENTS.md](AGENTS.md).
+
 [Contrat produit](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Backlog des tenues](docs/auto-clothing/05-ATELIER-TENUES.md) · [Journal](docs/CHATGPT_PROJECT_HISTORY.md) · [Instructions](AGENTS.md) · [Licence](LICENSE)
 
 Les sources éditables, composants propriétaires Cubism, paramètres personnels et jetons VTS restent chez leur propriétaire. La démo publique n’embarque aucun modèle réel.
