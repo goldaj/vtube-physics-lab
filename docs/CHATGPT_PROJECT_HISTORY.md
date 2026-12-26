@@ -1,5 +1,11 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 26 décembre 2026 · Attaches des cheveux
+
+- **Propriétaire** — Demande d’assouplir une coupe et de donner des trajectoires distinctes aux mèches. Souhaite réutiliser un outil ou en créer un, dans la continuité des vêtements. Souligne ensuite la nécessité de suivre correctement la tête pendant les rotations.
+- **Assistant** — Reprend les lectures du maillage animé, les principes d’inertie et les formats de mesure existants. Ajoute l’atelier des cheveux, les deux lecteurs et un contrôle de leurs résultats. Le profil de production, ses raccords et le contrôle de l’œil restent dans le dépôt du personnage.
+- **Portée** — Synthèse datée du fil accessible. Pas de transcription des heures non garanties, de médias ou de sorties brutes. [Passation](HANDOFF.md) et [guide](../tools/wardrobe/hair/README.md).
+
 ## 26 décembre 2026 · Trajectoires et tissus
 
 - **Propriétaire** — Après l’essai des mains, demande des bras plus naturels, la vérification à nu et habillée et des outils documentés dans le référentiel commun. Autorise les captures privées uniquement hors GitHub.

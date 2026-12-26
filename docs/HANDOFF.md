@@ -1,5 +1,11 @@
 # Passation du 26 décembre 2026 · gestuelle
 
+## Atelier des mèches · 26 décembre 2026
+
+À partir de `cfa0b4c` sur `develop`. Reprendre [le guide](../tools/wardrobe/hair/README.md) et [le skill](../skills/live2d-hair/SKILL.md). Compilation, contrôle et revue privés dans `tools/wardrobe/hair_lab.py`. Aucun SDK ajouté. Le démonstrateur reste autonome. Le premier essai par simple déplacement des sections repliait des triangles. La version retenue fait tourner chaque section le long du brin et tient les racines sur les triangles du parent. Les compensations de rotation sont évaluées en amont.
+
+Contrôles de maintenance sous Windows, Python 3.11, Node et JDK 21. `npm run check`, 21 tests du Lab, 32 tests Node de l’atelier, 50 tests Python de l’atelier, 11 du registre, 7 d’hiver. `tools/research.py verify` contrôle la structure. Parité locale Java et JavaScript sur 180 étapes de la démonstration et du profil consommateur, sans écart aux coordonnées échantillonnées. L’atelier HTML a été contrôlé sous Chromium hors ligne, avec les curseurs, le changement de page et l’export. Vérifier la lisibilité des yeux par des rendus séparés chez le consommateur, en plus de la trace d’attaches. Rien n’est conclu sur les autres morphologies, le téléphone réel ou VTube Studio.
+
 ## Mouvement continu et pli des manches
 
 Point de départ `b5c7046`. Le montage, l’éditeur et les lecteurs restent ici. Le [guide](../tools/wardrobe/gesture/README.md#articuler-le-bras-et-comparer-deux-passages) détaille les options, la technique, les limites et la nouvelle sortie `motion-2d/v1`. Référence synthétique sans dépendance au dépôt d’un personnage. Le producteur des mouvements n’a besoin ni d’un nouveau canal ni d’un accès réseau.

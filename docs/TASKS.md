@@ -1,5 +1,7 @@
 # Suivi du 26 décembre 2026
 
+- [x] Coiffures souples · [Atelier, grilles, bandes libres, double ressort et parité des lecteurs](../tools/wardrobe/hair/README.md). Prise en compte de l’orientation avant le calcul des pointes, repères réutilisables et démonstrateur sans modèle. La recette sur téléphone et les choix artistiques restent chez le consommateur.
+
 - [x] Reprise du mouvement des bras · [Éditeur, projection de l’avant-bras, pli par matière et comparaison des trajectoires](../tools/wardrobe/gesture/README.md#articuler-le-bras-et-comparer-deux-passages). Exemple sans SDK. Le contrôle sur appareil appartient au consommateur.
 
 ## Gestuelle du corps · [ordre validé et cahier des charges](GESTUELLE.md)

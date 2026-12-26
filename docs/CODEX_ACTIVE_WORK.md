@@ -1,5 +1,7 @@
 # Reprise du 26 décembre 2026
 
+**Coiffures** · [Atelier des mèches](../tools/wardrobe/hair/README.md) et [skill](../skills/live2d-hair/SKILL.md). Lancer `hair_lab.py demo` sans SDK, puis compiler le profil du consommateur. Conserver les pages de revue texturées hors dépôt. Les poses réelles sont testées dans le projet du personnage.
+
 **Dernier lot, bras et manches** · [Procédure et exemple hors ligne](../tools/wardrobe/gesture/README.md#articuler-le-bras-et-comparer-deux-passages). Comparer les mêmes instants avec `trace`. Livrer ensemble le paquet, le lecteur JavaScript et les deux classes Java. Les anciens profils gardent le mode historique.
 
 **Gestuelle du corps** · P0 livré sur `develop`. Repartir du [skill](../skills/live2d-gesture/SKILL.md) et du [guide](../tools/wardrobe/gesture/README.md). Pour une extension, commencer par `demo` et les tests. Conserver les ajustements propres à un modèle chez le consommateur. Les gestes 07 à 24 restent en P1 dans [le programme](GESTUELLE.md). Éviter les variations de l’outil qui codent en dur un geste, un nom de pièce ou une intention de Jade.

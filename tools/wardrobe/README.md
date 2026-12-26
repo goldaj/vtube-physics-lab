@@ -1,5 +1,7 @@
 # Atelier de tenues Live2D
 
+Pour le mouvement des cheveux et les accessoires solidaires du crâne, suivre [l’atelier des mèches](hair/README.md). Il partage le lecteur de géométrie des gestes.
+
 Un modèle possédant déjà plusieurs tenues accepte un [profil d’extension](../../skills/live2d-outfit/references/formats.md#étendre-une-garde-robe-existante). `build` ajoute une valeur en conservant les grilles d’animation existantes. `verify` recroise poses, coupes, tenues et accessoires dans Cubism Core. Les [mesures de fabrication](../../docs/auto-clothing/06-MESURES-FABRICATION.md) distinguent la durée du lot du temps d’une reconstruction.
 
 Pour ajouter de l’inertie à un modèle déjà habillé, appeler `secondary.apply(document, recipe)` avant `document.save(...)` et exporter la physique renvoyée par `secondary.physics(base, recipe)`. La recette appartient au dépôt du personnage. Elle indique un paramètre modèle (`template`), un pendule à un segment (`input`) et les `channels` à ajouter. Chaque canal précise `name`, `group`, `parameter`, `settings` (mobilité, délai, accélération, rayon, gain) et les `panels` par identifiant `mesh`. Choisir des `zones` comme pour `sway` ou un `pivot` avec longueur de transition `bend` en pixels et angle `degrees` pour un pendant.

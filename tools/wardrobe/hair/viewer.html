@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'">
+<title>Atelier des mèches · VTube Physics Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;background:#10171d;color:#eef6fa}
+body{max-width:1260px;margin:0 auto;padding:24px}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:500 clamp(26px,4vw,36px)/1.2 Georgia,serif;margin:6px 0 16px}
+h2{font-size:17px;margin:8px 0}
+small,footer,#info{color:#aabdc8;font-size:13px}
+.kicker{letter-spacing:.16em;font-size:11px;text-transform:uppercase;font-weight:650;color:#79e6c6}
+main{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:16px}
+section,aside{background:#19232c;border:1px solid #334455;border-radius:16px}
+section{overflow:hidden;position:relative;display:grid;grid-template-rows:1fr auto}
+aside{padding:18px}
+select,button,.file{background:#243441;border:1px solid #486275;color:#eef6fa;border-radius:8px;font:inherit;padding:8px 12px;cursor:pointer}
+button:hover,.file:hover{background:#354a5b}
+input{accent-color:#74e9c6}
+button.save{background:#89ebc8;color:#0b2420;border-color:transparent;font-weight:650}
+button.save:hover{background:#b3f4db}
+#stage{min-height:320px;position:relative;cursor:grab;touch-action:none}
+#stage:active{cursor:grabbing}
+canvas{display:block;width:100%;height:100%;position:absolute}
+#mesh{background:radial-gradient(ellipse at 50% 40%,#293844,#11191f)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;background:#1e2d38}
+#sliders{margin:18px 0}
+#sliders input{width:100%;display:block;margin:4px 0 14px}
+output{font-variant-numeric:tabular-nums;color:#92eecf}
+aside select{width:100%}
+footer{padding:18px 0}
+hr{border:none;border-top:1px solid #344857;margin:18px 0}
+#info{margin:10px 0}
+#meter{position:absolute;top:14px;left:14px;pointer-events:none;background:#0d161eee;border-radius:6px;padding:6px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+input[type=file]{max-width:100%;font-size:13px;color:#c5d6e0}
+#hint{margin-top:8px}
+@media(max-width:820px){main{grid-template-columns:1fr}#stage{height:60vh}body{padding:12px}}
+</style>
+<body>
+<header><div><div class=kicker>VTube Physics Lab &nbsp; / &nbsp; Cheveux</div><h1>Atelier des mèches</h1></div><div class=row><button id="reset">Rétablir</button><button class=save id="save">Exporter le profil</button></div></header>
+<main>
+<section>
+<div id="stage" aria-label="Simulation. Faites glisser la tête pour essayer le mouvement.">
+<canvas id="mesh"></canvas><canvas id="overlay"></canvas><div id="meter"></div></div>
+<nav>
+<button id="play">Pause</button><button id="replay">Rejouer</button>
+<select id="action" aria-label="Mouvement"><option value="turn">Gauche et droite</option><option value="bounce">Rebond</option><option value="shake">Secousse</option><option value="still">Au repos</option></select>
+<label><input id="slow" type="checkbox"> Ralenti</label>
+<label><input id="guides" type="checkbox" checked> Repères</label>
+<label><input id="context" type="checkbox" checked> Contexte</label>
+<label><input id="grid" type="checkbox"> Maillage</label>
+</nav>
+</section>
+<aside>
+<div class="kicker">Réglages</div>
+<h2><label for="lock">Mèche ou zone</label></h2>
+<select id="lock"></select><div id="info"></div>
+<div id="sliders"></div>
+<button id="resetOne">Rétablir cette mèche</button>
+<hr>
+<h2>Textures locales</h2>
+<label for="atlas"><small>Pour tester une autre texture, choisis la page puis le fichier. Tout reste dans cet onglet.</small></label>
+<select id="atlas" aria-label="Page de texture" style="margin:10px 0"></select>
+<input type="file" id="file" accept="image/png,image/webp">
+<div id="hint" role="status"><small>Sans image, utilise les repères colorés.</small></div>
+</aside>
+</main>
+<footer><span>Glisse le modèle pour donner une impulsion. Les racines sont cerclées, les pointes sont pleines.</span><span>Simulation sur le maillage au repos · Hors ligne</span></footer>
+<script id="project" type="application/json">/* project */</script>
+<script>/* solver */</script>
+<script>/* viewer */</script>
+</body></html>
