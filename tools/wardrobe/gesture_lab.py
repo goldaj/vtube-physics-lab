@@ -5,7 +5,7 @@ import argparse
 import json
 from gesture.production import bind, load, deliver, packed, write, produce
 from gesture.builder import compile_motion
-from gesture.check import diagnose, inspect_frames
+from gesture.check import diagnose, inspect_frames, joint_trace
 from gesture.inspect_rig import inspect
 from gesture.parity import compare
 
@@ -42,15 +42,33 @@ def main():
         p = ops.add_parser(name)
         p.add_argument("file", type=Path)
         p.add_argument("-o", "--out", type=Path, required=True)
+    p = ops.add_parser("trace", help="Export joint centers for an offline motion-2d/v1 comparison")
+    p.add_argument("--bundle", type=Path, required=True)
+    p.add_argument("--clip", required=True)
+    p.add_argument("--step", type=int, default=25, help="milliseconds between samples")
+    p.add_argument("--mirror", action="store_true")
+    p.add_argument("-o", "--out", required=True, type=Path)
     p = ops.add_parser("demo", help="Create an editable example without a model or SDK")
     p.add_argument("-o", "--out", required=True, type=Path)
     p.add_argument("--json-jar", type=Path, help="Also compare Java and JS")
+    p.add_argument("--articulated", action="store_true", help="Include a soft elbow and a draped sleeve")
     args = parser.parse_args()
     action = args.action
+    if action == "trace":
+        try:
+            trace = joint_trace(load(args.bundle), args.clip, args.step, args.mirror)
+            payload = packed(trace)
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            with args.out.open("xb") as stream:
+                stream.write(payload)
+        except (OSError, KeyError, TypeError, IndexError, ValueError, ArithmeticError) as error:
+            parser.error(str(error))
+        print(f'{len(trace["frames"])} frames, 6 bind-space joints')
+        return
     if action == "demo":
         from gesture.demo import export
 
-        print(json.dumps(export(args.out, args.json_jar)))
+        print(json.dumps(export(args.out, args.json_jar, articulated=args.articulated)))
         return
     if action == "sheet":
         from gesture.views import sheet

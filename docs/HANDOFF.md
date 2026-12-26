@@ -1,5 +1,13 @@
 # Passation du 26 décembre 2026 · gestuelle
 
+## Mouvement continu et pli des manches
+
+Point de départ `b5c7046`. Le montage, l’éditeur et les lecteurs restent ici. Le [guide](../tools/wardrobe/gesture/README.md#articuler-le-bras-et-comparer-deux-passages) détaille les options, la technique, les limites et la nouvelle sortie `motion-2d/v1`. Référence synthétique sans dépendance au dépôt d’un personnage. Le producteur des mouvements n’a besoin ni d’un nouveau canal ni d’un accès réseau.
+
+- **Résultat vérifié** — 46 tests Node et 63 tests Python, vérification de l’atelier et du registre. Sur `demo --articulated` avec le JAR JSON local, 116 événements de parité JavaScript/Java et un écart maximal inférieur à 0,00003 px. Essai hors ligne de l’éditeur sur Chromium, valeurs de `R.fore` vérifiées à sept instants dans chaque mode, annulation, miroir, export et lecture comparée.
+- **Choix écarté** — Ajouter une rotation de paume pendant le changement de vue pouvait inverser des triangles au retour en plan serré. Garder la projection par bandes, régler la courbe au poignet et tester les entre-deux. Les seuils de la recette restent identiques.
+- **Reprise** — Recompiler chaque consommateur depuis son profil, vérifier la parité et l’habillage animé dans son propre lecteur. Conserver les données de production et les preuves privées chez le consommateur. Pour retrouver le comportement antérieur, reprendre les courbes précédentes, enlever `articulate` et `drape` ensemble, puis reconstruire le paquet avec ses lecteurs. Les autres gestes du catalogue restent à produire.
+
 ## Correctif du 26 décembre après le premier essai
 
 La première version du pilote validait les contacts et les appuis mais laissait passer une paume mal orientée, une ouverture de manche pleine, des écarts de teint et des superpositions. Le lecteur souple et les [champs du profil](../tools/wardrobe/gesture/README.md#monter-une-main-dans-une-manche) s’appliquent aux deux plateformes. Conserver les sources du personnage et les contrôles de sens dans le projet consommateur. Recompiler le paquet et les deux lecteurs ensemble. Relancer `compare` sur la même exportation que celle embarquée.

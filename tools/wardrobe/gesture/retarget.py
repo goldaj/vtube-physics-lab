@@ -267,6 +267,10 @@ def retarget(profile, sample, inventory=None):
             "palm": arm["palm"],
             "panels": [],
         }
+        if "articulate" in arm:
+            if type(arm["articulate"]) is not bool:
+                raise ValueError("articulate must be a boolean")
+            item["articulate"] = arm["articulate"]
         slots = [arm["palm"]]
         skin_rank = next((p["rank"] for p in arm["layers"] if p["role"] == "skin"), 10)
         for layer in arm["layers"]:
@@ -274,6 +278,11 @@ def retarget(profile, sample, inventory=None):
             if name in mapped:
                 raise ValueError("duplicate donor " + name)
             mapped.add(name)
+            drape = layer.get("drape", 0)
+            if type(drape) not in (int, float) or not 0 <= drape <= 1:
+                raise ValueError("drape must be in [0,1]")
+            if drape and (not item.get("articulate") or role not in ("cap", "sleeve")):
+                raise ValueError("drape requires an articulated sleeve")
             donor = by_name[name]
             xy = coordinates(donor, canvas)
             if (sum(x for x, _ in xy) / len(xy) - canvas["CanvasOriginX"]) * arm["out"] <= 0:
@@ -339,6 +348,8 @@ def retarget(profile, sample, inventory=None):
                         raise ValueError(f"{name}: sleeve leaves no exposed skin")
                 if part in ("upper", "fore"):
                     geometry["seat"] = layer["elbowRadius"]
+                if drape and part != "cuff":
+                    geometry["drape"] = drape
                 if role == "sleeve":
                     geometry["elbowOffset"] = layer.get("elbowOffset", 0)
                 rank = layer["opening"]["rank"] if part == "cuff" and part in sections else layer["rank"]

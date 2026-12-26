@@ -1,5 +1,11 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 26 décembre 2026 · Trajectoires et tissus
+
+- **Propriétaire** — Après l’essai des mains, demande des bras plus naturels, la vérification à nu et habillée et des outils documentés dans le référentiel commun. Autorise les captures privées uniquement hors GitHub.
+- **Assistant** — Maintient le montage Live2D dans ce fournisseur, ajoute un mode articulé à l’exemple, un choix d’interpolation dans le studio et une trace de six points réutilisable. Le comparateur générique relève du référentiel commun.
+- **Couverture** — Synthèse du tour disponible, sans horodatage individuel fiable. Captures, données du modèle, identifiants et sorties d’outils exclus. [Résultats et reprise](HANDOFF.md).
+
 ## 26 décembre 2026 · Reprise des bras après les premiers essais
 
 Journal synthétique du fil disponible. Les heures individuelles des échanges ne sont pas toutes disponibles. Aucune donnée privée, sortie brute, ni illustration du personnage.

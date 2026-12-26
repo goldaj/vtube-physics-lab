@@ -72,21 +72,30 @@
   const key = () => $("channel").value;
   const line = () => clip.tracks[key()] || [];
   const range = () => ranges[key().split(".").pop()];
-  function at(track, t, duration = clip.duration) {
-    let a = 0,
-      v = 0;
-    for (const [b, z] of [...track, [duration, 0]]) {
+  // Match motion.py while editing. A through-key is not a request to stop.
+  function tangent(keys, i) {
+    if (!i || i === keys.length - 1) return 0;
+    const [x, a] = keys[i - 1], [y, b] = keys[i], [z, c] = keys[i + 1];
+    const h = y - x, k = z - y, prev = (b - a) / h, next = (c - b) / k;
+    return prev * next <= 0 ? 0 : (3 * (h + k)) / ((h + 2 * k) / prev + (2 * h + k) / next);
+  }
+  function at(track, t, source = clip) {
+    const keys = [[0, 0], ...track, [source.duration, 0]];
+    for (let i = 1; i < keys.length; i++) {
+      const [a, v] = keys[i - 1], [b, z] = keys[i];
       if (t <= b) {
         const u = (t - a) / (b - a);
-        return v + (z - v) * u * u * (3 - 2 * u);
+        const base = v + (z - v) * u * u * (3 - 2 * u);
+        if (source.interpolation !== "flow") return base;
+        const slopes = (1 - u) * tangent(keys, i - 1) - u * tangent(keys, i);
+        return base + u * (1 - u) * (b - a) * slopes;
       }
-      a = b;
-      v = z;
     }
     return 0;
   }
   function validate(c) {
     if (
+      (c.interpolation !== undefined && !["ease", "flow"].includes(c.interpolation)) ||
       !/^[a-z][a-z0-9_]{0,40}$/.test(c.id) ||
       !Number.isInteger(c.duration) ||
       c.duration < 320 ||
@@ -147,7 +156,7 @@
       tracks = {};
     for (const [k, keys] of Object.entries(c.tracks)) {
       tracks[k] = Array.from({ length: frames }, (_, i) =>
-        at(keys, (i * c.duration) / (frames - 1), c.duration)
+        at(keys, (i * c.duration) / (frames - 1), c)
       );
     }
     const contacts = (c.contacts || []).map((g) => ({ ...g, anchors: anchors(g) }));
@@ -167,6 +176,7 @@
       $("play").textContent = "Lecture";
       $("time").max = clip.duration;
       $("beat").value = clip.accent;
+      $("interpolation").value = clip.interpolation ?? "ease";
       $("duration").value = clip.duration;
       $("hold").value = clip.hold || 0;
       $("name").value = clip.id;
@@ -389,6 +399,11 @@
     for (const g of c.contacts || [])
       for (const field of ["start", "stop", "ramp"]) g[field] = time(g[field]);
     update(c, time(ms));
+  };
+  $("interpolation").onchange = () => {
+    const c = copy(clip);
+    c.interpolation = $("interpolation").value;
+    update(c, ms);
   };
   $("beat").onchange =
     $("hold").onchange =

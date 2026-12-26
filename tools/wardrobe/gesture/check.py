@@ -1,8 +1,52 @@
 """Geometric QA for authoring data and for sampled output from a real reader."""
 
 import math
-from .motion import chain, ground, sample
+from .motion import CHANNELS, chain, ground, mirror, sample
 from .retarget import area
+
+
+def joint_trace(bundle, name, step=25, reflected=False):
+    """Sample bind-space centers, never textures, meshes or a live camera."""
+    if type(step) is not int or step < 1:
+        raise ValueError("positive sampling step required")
+    if bundle.get("version") != 1 or name not in bundle.get("clips", {}):
+        raise ValueError("unknown bundle or gesture")
+    clip = bundle["clips"][name]
+    duration, count = clip["duration"], clip["frames"]
+    if (
+        type(duration) is not int
+        or duration <= 0
+        or (duration + step - 1) // step >= 10000
+        or type(count) is not int
+        or count < 2
+    ):
+        raise ValueError("invalid duration or sample count")
+    for channel, values in clip["tracks"].items():
+        if channel not in CHANNELS or len(values) != count or not all(map(math.isfinite, values)):
+            raise ValueError("invalid compiled track")
+    arms = {arm["side"]: arm for arm in bundle["arms"]}
+    if len(bundle["arms"]) != 2 or set(arms) != {"R", "L"}:
+        raise ValueError("two distinct arms required")
+    rig = dict(bundle, arms=arms)
+    frames = []
+    for t in [*range(0, duration, step), duration]:
+        pose = sample(clip, t)
+        if reflected:
+            pose = mirror(pose)
+        points = [dict(x=x, y=y) for side in "RL" for x, y in chain(rig, pose, side)]
+        frames.append(dict(timeMs=t, points=points))
+    return {
+        "format": "motion-2d/v1",
+        "unit": "px",
+        "reference": {
+            "space": "bind",
+            "clip": name,
+            "reflected": reflected,
+            "joints": [arms[s]["joints"] for s in "RL"],
+        },
+        "pointIds": [f"{s}.{joint}" for s in "RL" for joint in ("shoulder", "elbow", "wrist")],
+        "frames": frames,
+    }
 
 
 def diagnose(rig, clips, step=16):

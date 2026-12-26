@@ -65,6 +65,27 @@ Dans Pose Studio, choisir un geste, arrêter le temps sur l’accent puis retouc
 - Web · installer `ArticulatedMotion.attach(core, data, atlas)` après les règles du dressing. Appeler `player.start(value, side, now, options)` puis `step(now, speaking, tight)` avant le rendu, avec le même temps monotone en ms. `side` accepte `left`, `right` ou `auto`. `phrase` autorise l’attente de la voix au seul point de maintien. `keep` prolonge une tenue compatible. Relayer les notifications, projeter les prises tactiles, restituer les méthodes via `destroy()` au déchargement.
 - Android · écrire l’adaptateur `MotionRig.Input` du renderer et utiliser [MotionPlayer](java/MotionPlayer.java) et [MotionRig](java/MotionRig.java). L’index de l’atlas vient du consommateur. Conserver les couleurs, la visibilité, les masques et l’ordre du dressing. Ajouter l’inertie une seule fois à la simulation existante.
 
+## Articuler le bras et comparer deux passages
+
+Commencer avec les bandes synthétiques. Le mode historique de `demo` reste disponible sans option. Dans le nouvel exemple, ouvrir `studio.html`, choisir `R.fore` et comparer **Passage fluide** à **Arrêt à chaque clé** vers 340 ms. Utiliser le ralenti, le miroir et le plan serré. **Annuler** restaure le type de courbe et **Exporter** l’écrit avec le geste.
+
+```sh
+python tools/wardrobe/gesture_lab.py demo --articulated -o "$WORK/bras"
+python tools/wardrobe/gesture_lab.py trace --bundle "$WORK/bras/bundle.json" --clip lift --step 20 -o "$WORK/bras.trace.json"
+```
+
+1. **Construire le mouvement.** Faire partir le transfert d’appui et la clavicule, puis le bras, l’avant-bras et la main. Décaler aussi la descente. Placer les clés en suivant le trajet du poignet, à mi-chemin et au point de retour. Utiliser `interpolation: "flow"` pour des tangentes cubiques monotones aux clés de passage. La pente est nulle au repos, sur palier et lors d’un changement de direction. L’absence de clé de mode ou `"ease"` conserve les arrêts au format historique.
+2. **Projeter le volume.** Renseigner `articulate: true` sur chaque bras du profil. Les positions des articulations proviennent de la pose courante. Régler `fore` et `curl` ensemble. `curl` réduit la longueur projetée de l’avant-bras selon le facteur `1 − curl`, de 1 à 0,34. Au passage vers la caméra, raccourcir aussi la projection de la paume et alléger la rotation du poignet. Éviter les doigts en double, le saut d’orientation de la paume et le coude en pointe. Conserver un seul dessin de main visible à tout instant.
+3. **Habiller la même chaîne.** Régler `drape` entre 0 et 1, uniquement sur les calques `cap` et `sleeve` d’un bras articulé. Partir de 0 pour les parties rigides, augmenter pour les tissus amples. Le bord d’épaule s’enroule, le pli intérieur se comprime et la face opposée garde du volume. La vitesse de chaque avant-bras entraîne sa manche avec une décroissance de 92 ms, remise à zéro après un saut de plus de 160 ms. Le revers reste fixé au poignet. Déformer le maillage source avant de réinterpoler les sommets des panneaux découpés. Une inversion sur une pièce étroite impose de revoir le montage.
+4. **Comparer.** Pour chaque version déjà compilée, générer une trace au même pas avec le même nom de geste. `--mirror` réfléchit l’action en gardant les noms anatomiques. Le format `motion-2d/v1` donne les six centres en pixels sur le canevas de référence, image finale incluse. Sortie neuve obligatoire, 10 000 images maximum. Le fichier ne contient ni texture ni copie de modèle. Il reste propre au consommateur. Cette mesure précède les corrections de contact du lecteur, la caméra et le mouvement des vêtements. Pour vérifier leur effet, utiliser ensuite la recette sur le rendu réel.
+5. **Comparer hors ligne avec un lecteur compatible** si disponible. La commande suivante produit deux trajectoires synchronisées. La géométrie seule ne valide ni le style, ni le port du tissu.
+
+```sh
+node "$TOOLKIT/skills/animation-quality-testing/scripts/inspect.mjs" "$WORK/apres.json" --compare "$WORK/avant.json" --chain R.shoulder,R.elbow,R.wrist --view "$WORK/paire.html"
+```
+
+Repères étudiés pour ce montage. [Décalage entre segments chez AWN](https://www.awn.com/tooninstitute/lessonplan/overlapping.htm), [hiérarchie des déformateurs Live2D](https://docs.live2d.com/en/cubism-editor-tutorials/deformer/) et [dessin des plis chez Clip Studio](https://www.clipstudio.net/how-to-draw/archives/157926). Les coefficients de pli et les seuils de test sont propres à ce lecteur.
+
 ## Vérifier et livrer
 
 `diagnose` échantillonne la chaîne toutes les 16 ms. Il refuse un repos discontinu, une dérive de longueur ou d’appui supérieure à 0,001 unité et un avant-bras projeté sous 30 % de sa longueur. `compare` utilise la pose réelle et les mêmes scénarios pour confronter les deux lecteurs. Il ne valide ni le GPU ni le dessin.

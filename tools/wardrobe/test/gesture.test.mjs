@@ -106,6 +106,26 @@ test("cropping and inertia operate on pose changes and return to rest", () => {
   assert.ok(Object.values(p.pose).every((v) => v === 0));
 });
 
+test("the moving sleeve trails its own forearm and clears on skips and hard resets", () => {
+  for (const [side, active] of [["right", 0], ["left", 1]]) {
+    const p = new Player(profile);
+    p.start("raise", side, 0);
+    p.tick(0);
+    p.tick(60);
+    const rise = p.sleeve[active];
+    assert.ok(rise > 0 && rise < 1);
+    assert.equal(p.sleeve[1 - active], 0);
+    p.tick(130);
+    assert.ok(p.sleeve[active] > rise);
+    p.tick(350);
+    assert.deepEqual(p.sleeve, [0, 0]);
+    p.tick(440);
+    assert.ok(p.sleeve[active] < 0);
+    p.stop(440, true);
+    assert.deepEqual(p.sleeve, [0, 0]);
+  }
+});
+
 test("tight framing keeps the hand close to its drawn angle on both sides", () => {
   const withWrists = { ...profile, channels: [...profile.channels, "L.wrist", "R.wrist"] };
   for (const [side, key, other] of [

@@ -1,5 +1,7 @@
 # Reprise du 26 décembre 2026
 
+**Dernier lot, bras et manches** · [Procédure et exemple hors ligne](../tools/wardrobe/gesture/README.md#articuler-le-bras-et-comparer-deux-passages). Comparer les mêmes instants avec `trace`. Livrer ensemble le paquet, le lecteur JavaScript et les deux classes Java. Les anciens profils gardent le mode historique.
+
 **Gestuelle du corps** · P0 livré sur `develop`. Repartir du [skill](../skills/live2d-gesture/SKILL.md) et du [guide](../tools/wardrobe/gesture/README.md). Pour une extension, commencer par `demo` et les tests. Conserver les ajustements propres à un modèle chez le consommateur. Les gestes 07 à 24 restent en P1 dans [le programme](GESTUELLE.md). Éviter les variations de l’outil qui codent en dur un geste, un nom de pièce ou une intention de Jade.
 
 **Retour de recette du 26 décembre** · Pour les mains, utiliser le [montage souple du poignet](../tools/wardrobe/gesture/README.md#monter-une-main-dans-une-manche). Le modèle de démonstration conserve le format antérieur. Les deux lecteurs et les profils du consommateur doivent être recompilés ensemble. Les dessins, attaches, mesures de peau et points du pouce restent chez le consommateur.

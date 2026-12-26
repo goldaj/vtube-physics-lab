@@ -47,6 +47,8 @@ code{font:12px monospace}#source{max-width:310px;font-weight:600}
 <section class="panel" id="inspect">
 <div class="row"><h2>Courbes</h2><button id="undo">Annuler</button></div>
 <div class="row"><select id="channel" aria-label="Axe"></select><code id="unit"></code></div>
+<label class="row">Interpolation du geste
+<select id="interpolation"><option value="flow">Passage fluide</option><option value="ease">Arrêt à chaque clé</option></select></label>
 <canvas id="curve" aria-label="Clés et interpolation"></canvas>
 <div id="track"></div>
 <div class="row"><input id="value" type="range" aria-label="Valeur de clé"><input id="number" type="number" aria-label="Valeur numérique"></div>

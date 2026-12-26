@@ -100,8 +100,23 @@ def example():
     return profile, sample, clips
 
 
-def export(out, jar=None):
+def export(out, jar=None, *, articulated=False):
     profile, sample, clips = example()
+    if articulated:
+        for arm in profile["arms"].values():
+            arm["articulate"] = True
+            for layer in arm["layers"]:
+                if layer["role"] == "sleeve":
+                    layer["drape"] = 0.8
+        lift = clips[0]
+        lift["interpolation"] = "flow"
+        lift["tracks"].update({
+            "R.lift": [[120, -1], [385, 3], [795, 1], [1250, -0.5]],
+            "R.arm": [[120, -1], [350, 16], [570, 40], [810, 33], [1220, 7]],
+            "R.fore": [[155, -2], [340, 70], [590, 167], [800, 140], [1180, 62]],
+            "R.curl": [[150, 0], [350, 0.43], [600, 0.11], [900, 0.1], [1200, 0.44]],
+            "R.turn": [[225, 0], [457, 1], [1080, 1], [1330, 0]],
+        })
     data, summary = produce(profile, clips, sample, None)
     if jar:
         from .parity import compare

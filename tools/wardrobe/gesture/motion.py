@@ -154,6 +154,8 @@ def mirror(pose):
 
 
 def validate_keys(rig, clip):
+    if clip.get("interpolation", "ease") not in ("ease", "flow"):
+        raise ValueError("invalid motion interpolation")
     duration = clip["duration"]
     if (
         not isinstance(clip["id"], str)
@@ -200,6 +202,20 @@ def validate_keys(rig, clip):
             raise ValueError("invalid contact interval")
 
 
+def tangent(keys, i):
+    """PCHIP slope at a through-key. Keep stops, holds and both rest frames still."""
+    if i == 0 or i == len(keys) - 1:
+        return 0.0
+    x, a = keys[i - 1]
+    y, b = keys[i]
+    z, c = keys[i + 1]
+    h, k = y - x, z - y
+    before, after = (b - a) / h, (c - b) / k
+    if before * after <= 0:
+        return 0.0
+    return 3 * (h + k) / ((h + 2 * k) / before + (2 * h + k) / after)
+
+
 def evaluate(rig, clip, t):
     duration = clip["duration"]
     pose = dict.fromkeys(CHANNELS, 0.0)
@@ -209,7 +225,11 @@ def evaluate(rig, clip, t):
         padded = [(0, 0), *keys, (duration, 0)]
         i = bisect_right(padded, t, key=lambda p: p[0])
         (x, a), (y, b) = padded[i - 1 : i + 1]
-        pose[key] = mix(a, b, ease((t - x) / (y - x)))
+        u = (t - x) / (y - x)
+        pose[key] = mix(a, b, ease(u))
+        if clip.get("interpolation") == "flow":
+            slopes = (1 - u) * tangent(padded, i - 1) - u * tangent(padded, i)
+            pose[key] += u * (1 - u) * (y - x) * slopes
     for spec in clip.get("contacts", ()):
         contact(rig, pose, spec, t)
     return pose

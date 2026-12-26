@@ -10,7 +10,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gesture.builder import build, compile_motion, hand_strips
-from gesture.check import diagnose, group_looks, inspect_frames, mesh_quality
+from gesture.check import diagnose, group_looks, inspect_frames, joint_trace, mesh_quality
 from gesture.demo import example, export
 from gesture.inspect_rig import coordinates
 from gesture.motion import chain, compose, evaluate, ground, mirror, reach, sample, trunk
@@ -186,6 +186,92 @@ class MotionTest(unittest.TestCase):
         self.lift["tracks"].update({"R.step": [[400, 5]], "L.step": [[400, 3]]})
         with self.assertRaisesRegex(ValueError, "support"):
             diagnose(self.profile, self.build()["clips"])
+
+    def test_flow_crosses_keys_without_braking_or_overshooting(self):
+        default = deepcopy(self.lift)
+        default["tracks"]["R.arm"] = [[200, 8], [520, 20], [870, 24], [990, 24], [1210, -3]]
+        flow = dict(default, interpolation="flow")
+
+        def arm(clip, ms):
+            return evaluate(self.profile, clip, ms)["R.arm"]
+
+        self.assertAlmostEqual(arm(default, 199.9), 8 * 0.9995**2 * (3 - 2 * 0.9995))
+        self.assertGreater(arm(flow, 200) - arm(flow, 199.9), 0.003)
+
+        def velocity(t, h):
+            # One-sided derivative exact for a cubic, even at a flat hold.
+            a, b, c, d = (arm(flow, t + i * h) for i in range(4))
+            return (-11 * a + 18 * b - 9 * c + 2 * d) / (6 * h)
+
+        for t in (200, 520, 870, 990, 1210):
+            self.assertAlmostEqual(arm(flow, t), arm(default, t))
+            self.assertAlmostEqual(velocity(t, -1), velocity(t, 1))
+        for t in (870, 990, 1210):
+            self.assertAlmostEqual(velocity(t, 1), 0)
+        keys = [[0, 0], *default["tracks"]["R.arm"], [default["duration"], 0]]
+        for (start, a), (end, b) in zip(keys, keys[1:]):
+            for t in range(start, end):
+                self.assertTrue(min(a, b) <= arm(flow, t) <= max(a, b))
+        self.assertEqual(compose(self.profile, default), compose(self.profile, dict(default, interpolation="ease")))
+        with self.assertRaisesRegex(ValueError, "interpolation"):
+            compose(self.profile, dict(default, interpolation="spline"))
+
+    def test_articulation_and_drape_require_explicit_garments(self):
+        arm = self.profile["arms"]["R"]
+        skin, sleeve = arm["layers"]
+        self.assertNotIn("articulate", self.build()["arms"][0])
+        sleeve["drape"] = 0.67
+        with self.assertRaisesRegex(ValueError, "articulated sleeve"):
+            self.build()
+        arm["articulate"] = 1
+        with self.assertRaisesRegex(ValueError, "boolean"):
+            self.build()
+        arm["articulate"] = True
+        item = self.build()["arms"][0]
+        self.assertTrue(item["articulate"])
+        self.assertEqual([p["drape"] for p in item["panels"] if "drape" in p], [0.67, 0.67])
+        skin["drape"] = 0.5
+        with self.assertRaisesRegex(ValueError, "articulated sleeve"):
+            self.build()
+        del skin["drape"]
+        for invalid in (-0.1, 1.1, math.nan, True):
+            sleeve["drape"] = invalid
+            with self.assertRaisesRegex(ValueError, "drape"):
+                self.build()
+
+    def test_bind_trace_includes_final_frame_and_reflected_arm(self):
+        data = self.build()
+        original = joint_trace(data, "lift", 300)
+        reflected = joint_trace(data, "lift", 300, reflected=True)
+        self.assertEqual(original["format"], "motion-2d/v1")
+        self.assertEqual(original["pointIds"][2], "R.wrist")
+        self.assertEqual([f["timeMs"] for f in original["frames"]], [0, 300, 600, 900, 1200, 1500, 1600])
+        self.assertEqual(original["frames"][0]["points"], original["frames"][-1]["points"])
+        pose = sample(data["clips"]["lift"], 600)
+        for trace, side, index, state in ((original, "R", 2, pose), (reflected, "L", 5, mirror(pose))):
+            x, y = chain(self.profile, state, side)[-1]
+            self.assertEqual(trace["frames"][2]["points"][index], dict(x=x, y=y))
+        self.assertNotIn("hands", original)
+        self.assertNotIn("panels", str(original))
+        for step in (0, -1, True):
+            with self.assertRaises(ValueError):
+                joint_trace(data, "lift", step)
+        with self.assertRaises(ValueError):
+            joint_trace(data, "unknown")
+        data["clips"]["lift"]["tracks"]["R.arm"].pop()
+        with self.assertRaisesRegex(ValueError, "compiled track"):
+            joint_trace(data, "lift")
+
+    def test_articulated_example_runs_without_a_model_or_sdk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            export(root, articulated=True)
+            data = load(root / "bundle.json")
+            self.assertTrue(all(arm["articulate"] for arm in data["arms"]))
+            self.assertEqual(load(root / "lift.json")["interpolation"], "flow")
+            self.assertGreater(max(data["clips"]["lift"]["tracks"]["R.curl"]), 0.4)
+            self.assertIn('id="interpolation"', (root / "studio.html").read_text("utf8"))
+            self.assertEqual(len(joint_trace(data, "lift", 20)["frames"]), 81)
 
     def test_bad_input_never_silently_exports(self):
         for changes in (

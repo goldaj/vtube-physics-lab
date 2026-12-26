@@ -16,10 +16,13 @@ Utilise le CLI [gesture_lab.py](../../tools/wardrobe/gesture_lab.py) dans le dé
 
 Pour une main ou une manche, suivre [la procédure illustrée par les paramètres du profil](../../tools/wardrobe/gesture/README.md#monter-une-main-dans-une-manche). Échantillonner la peau au poignet. Vérifier le sens du pouce à l’écran avec `landmark`, puis examiner le geste image par image. Isoler les manches levées pour détecter les fragments de poche ou de doublure. Tester les deux bords au repos comme en mouvement et la manche courte sous une pièce épaisse.
 
+Pour un mouvement qui évoque une rotation de pantin, lire [articulation et comparaison](../../tools/wardrobe/gesture/README.md#articuler-le-bras-et-comparer-deux-passages). Comparer d’abord le bras sans manche à l’assemblage habillé aux mêmes instants. Décaler l’épaule, le coude, le poignet et les doigts. Dans l’éditeur, vérifier `flow` avec `curl` avant de modifier le dessin. Régler `articulate` par bras et `drape` par pièce souple, puis contrôler la jonction au revers dans les deux sens et au retour au repos. Exporter le même geste avant et après avec `trace` pour comparer les chaînes. Sur une matière locale, conserver les preuves dans un dossier privé hors dépôt.
+
 ## Démarrage hors ligne
 
 ```sh
-python tools/wardrobe/gesture_lab.py demo -o "$WORK/demo"
+python tools/wardrobe/gesture_lab.py demo --articulated -o "$WORK/demo"
+python tools/wardrobe/gesture_lab.py trace --bundle "$WORK/demo/bundle.json" --clip lift -o "$WORK/bras.json"
 python -m unittest discover -s tools/wardrobe/test -p "test_gesture.py"
 node --test tools/wardrobe/test/gesture.test.mjs
 ```

@@ -1,5 +1,7 @@
 # Suivi du 26 décembre 2026
 
+- [x] Reprise du mouvement des bras · [Éditeur, projection de l’avant-bras, pli par matière et comparaison des trajectoires](../tools/wardrobe/gesture/README.md#articuler-le-bras-et-comparer-deux-passages). Exemple sans SDK. Le contrôle sur appareil appartient au consommateur.
+
 ## Gestuelle du corps · [ordre validé et cahier des charges](GESTUELLE.md)
 
 - [x] 1 · P0 · Valider la direction, six pilotes et 18 extensions indépendantes des expressions.
