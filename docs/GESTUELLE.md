@@ -41,4 +41,4 @@ Le catalogue sert à définir les sollicitations demandées aux outils. Les dess
 | Motion Validator | Détecter discontinuités, dérives, inversions et raccords ouverts, isoler les cas difficiles et vérifier les transitions. |
 | Motion Contact Sheet | Associer les images réellement rendues à leurs poses rejouables et aux anomalies. |
 
-Le skill `live2d-gesture` doit permettre de rejouer le circuit avec des données locales en limitant le contexte nécessaire. Ces tâches de développement et de recette ne valent pas étude de généralisation sur une autre morphologie.
+Le [skill `live2d-gesture`](../skills/live2d-gesture/SKILL.md) reprend le circuit avec des données locales. L’[atelier](../tools/wardrobe/gesture/README.md) réunit les huit fonctions et les deux lecteurs. Programme 1 à 8 réalisé le 26 décembre 2026. Le consommateur garde les six chorégraphies, son atlas, ses profils et la recette complète de ses assemblages. Ces tâches de développement et de recette ne valent pas étude de généralisation sur une autre morphologie.

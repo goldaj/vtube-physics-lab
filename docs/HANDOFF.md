@@ -1,4 +1,12 @@
-# Passation du 23 décembre 2026 • GOLD-R&D
+# Passation du 26 décembre 2026 · gestuelle
+
+Après [l’inscription du programme](https://github.com/goldaj/vtube-physics-lab/commit/9ead058), les huit fonctions P0 et le skill sont prêts. Lire [les commandes et les limites](../tools/wardrobe/gesture/README.md). `demo` suffit pour vérifier le circuit générique sans modèle externe. Pour le consommateur, compiler les deux lecteurs depuis la même révision et le même profil. Utiliser les rapports de géométrie pour diriger les contrôles visuels, en particulier aux changements de main, d’ordre et d’épaisseur de manche.
+
+**Contrôles du 26 décembre** · Python 3.11.1, Node 24.22.3, JDK 21 et org.json 20180813. Contrôles de syntaxe, registre et banc vêtements réussis. 21 tests Node de base, 22 de l’atelier, 11 tests Python de base, 38 de l’atelier et 7 d’hiver. Démo de parité sur 116 étapes. Édition, export et relecture de Pose Studio ainsi que la planche autonome contrôlés sous Chromium. Lecteurs du consommateur comparés sur 332 étapes, écart maximal inférieur à 0,001 px du canevas. Ce constat porte sur les calculs des lecteurs. Les essais de rendu, le Core, la configuration du téléphone et les fichiers privés du personnage sont distincts et relèvent du consommateur.
+
+**Suite** · [P1](TASKS.md) pour les familles 07 à 24. Assise et marche restent en P2. Ne généraliser les valeurs de calibration à aucun autre personnage sans reprise des points d’attache. Aucun protocole de recherche ajouté pour ce lot de production et de régression.
+
+## Passation du 23 décembre 2026 • GOLD-R&D
 
 Le dépôt de départ est [develop à 9e200c0](https://github.com/goldaj/vtube-physics-lab/commit/9e200c04ff2b81ef618a0d1ee91c34309dde8b97). Lire le [registre](../research/README.md), les [contrôles](../README.md#contrôles) et le [rapport technique](../research/studies/mesh-report-audit-01/report.md). Les six dossiers antérieurs restent accessibles à leurs chemins historiques. Le validateur local fonctionne sans accès à un autre dépôt.
 

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Planche de mouvement</title>
+<style>
+*{box-sizing:border-box}body{font:15px system-ui;margin:auto;max-width:1640px;background:#f4f2ee;color:#173c36;padding:clamp(12px,3vw,48px)}
+header{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+h1{font:500 2rem Georgia;margin:0 auto 0 0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:16px}
+input,button{accent-color:#196453;cursor:pointer}article{border:1px solid #d6ddd4;border-radius:16px;overflow:hidden;padding-bottom:15px;background:#fff}
+img{width:100%;height:auto;display:block}button{background:none;border:none;color:inherit;font:inherit}
+.photo{background:var(--back,#fff7ea);display:block;width:100%;padding:0;cursor:zoom-in}
+h2{font-size:17px;margin:12px 14px 0}p,strong,details{margin:4px 14px;font-size:13px;color:#516964}
+strong{color:#a03916}pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}dialog{border:none;background:var(--back,#fff7ea);border-radius:16px;padding:12px}
+dialog img{max-height:85vh;width:auto;max-width:95vw;cursor:zoom-out;object-fit:contain}dialog::backdrop{background:#122b29bc}
+</style></head>
+<body><header><h1>Planche de mouvement</h1><label><input id="issues" type="checkbox"> Anomalies</label>
+<label><input id="dark" type="checkbox"> Fond sombre</label><output id="count"></output></header>
+<main><!-- cases --></main>
+<dialog id="zoom"><button>Fermer</button><img alt=""></dialog>
+<script>
+const $=q=>document.querySelector(q),dialog=$("dialog");
+function update(){
+  const cards=[...document.querySelectorAll("article")];
+  for(const a of cards)a.hidden=$("#issues").checked && a.dataset.issue==="0";
+  $("#count").textContent=cards.filter(a=>!a.hidden).length+" / "+cards.length;
+  document.body.style.setProperty("--back",$("#dark").checked?"#142a31":"#fff7ea");
+}
+document.addEventListener("change",update);update();
+document.addEventListener("click",e=>{
+  if(dialog.open){dialog.close();return;}
+  const pic=e.target.closest(".photo")?.querySelector("img");
+  if(pic){dialog.querySelector("img").src=pic.src;dialog.showModal();}
+});
+</script></body></html>

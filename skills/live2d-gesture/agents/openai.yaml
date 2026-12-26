@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atelier de gestuelle Live2D"
+  short_description: "Articuler un corps Live2D et vérifier les gestes"
+  default_prompt: "Utilise $live2d-gesture pour composer un geste de corps réutilisable sur les tenues du modèle Live2D."

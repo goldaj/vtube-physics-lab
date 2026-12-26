@@ -1,0 +1,76 @@
+# Gestes du corps · atelier et lecteurs
+
+[Parcours de reprise](../../../skills/live2d-gesture/SKILL.md) · [Programme et suivi](../../../docs/GESTUELLE.md) · [Commande](../gesture_lab.py)
+
+Un geste décrit une action en coordonnées du personnage. Un profil décrit son corps et les pièces de son dressing. Le lecteur reçoit le geste et la pose courante de Cubism. Le consommateur choisit le visage, les vêtements et les commandes autorisées.
+
+## Essayer en deux minutes
+
+Depuis la racine du Lab, avec Python 3.11+. Utiliser un dossier de travail hors du dépôt.
+
+```sh
+python tools/wardrobe/gesture_lab.py demo -o "$WORK/demo"
+python -m unittest discover -s tools/wardrobe/test -p "test_gesture.py"
+node --test tools/wardrobe/test/gesture.test.mjs
+```
+
+Ouvrir `demo/studio.html` localement. Les deux gestes, le profil, la référence neutre et le paquet compilé sont fournis sur des bandes géométriques. Pour lancer aussi la comparaison des lecteurs, ajouter `--json-jar "$ORG_JSON"` à `demo`. Elle requiert Node, un JDK et un JAR local de `org.json`.
+
+## Préparer un personnage
+
+1. Étudier une démonstration adaptée avant de retoucher le modèle. La [hiérarchie des déformateurs](https://docs.live2d.com/en/cubism-editor-manual/system-of-parent-child-relation/) sert à placer les pivots de la chaîne. Le [tutoriel sur les déformateurs](https://docs.live2d.com/en/cubism-editor-tutorials/deformer/) aide à distinguer la rotation du segment et l’ajustement du volume. Vérifier [l’ordre de dessin](https://docs.live2d.com/en/cubism-editor-manual/draworder/) au passage des bras devant le tronc.
+2. Partir du profil de démonstration. Utiliser un CMO3 et son MOC3 de même version. Conserver localement les dessins, les textures, le fournisseur de rendu et les caches. Le relevé du MOC3 requiert Playwright, Chromium et le Core Web autorisé. Le lecteur du CMO3 utilise `cubism_document` de l’atelier existant.
+3. Vérifier les écarts. `inspect` relève identifiants, ascendance, paramètres, visibilité, côté à l’écran, limites, texture, ordre et nombre de sommets. Une divergence source/export doit être résolue avant de produire le paquet. Le cache est indexé sur le contenu. Régénérer le relevé après réexport.
+
+```sh
+tool=tools/wardrobe/gesture_lab.py
+python "$tool" inspect --profile "$PROFILE" --source "$CMO" --moc "$MOC" --core "$CORE" \
+  --chromium "$CHROME" --cache "$WORK/cache" --save-sample "$WORK/rest.json" -o "$WORK/rig.json"
+python "$tool" studio --profile "$PROFILE" --source "$CMO" --sample "$WORK/rest.json" \
+  -o "$WORK/studio.html" "$A" "$B"
+python "$tool" compose --profile "$PROFILE" --source "$CMO" --sample "$WORK/rest.json" \
+  --mirror --speed 1.1 --fps 40 -o "$WORK/mirror.json" "$A"
+python "$tool" build --profile "$PROFILE" --source "$CMO" --sample "$WORK/rest.json" \
+  -o "$WORK/bundle.json" "$A" "$B"
+python "$tool" compare --profile "$PROFILE" --source "$CMO" --sample "$WORK/rest.json" \
+  --bundle "$WORK/bundle.json" --json-jar "$ORG_JSON" --work "$WORK"
+```
+
+Ici `A` et `B` désignent deux fichiers de geste. `--sample` remplace le prélèvement `--moc … --core …`. Répéter `build` avec `--check` pour détecter un paquet périmé. Le démonstrateur sans CMO utilise directement `production.produce`. Un consommateur qui embarque les lecteurs utilise `production.deliver` pour vérifier simultanément les copies JS et Java.
+
+### Profil et transferts
+
+- Le canevas est en pixels avec Y descendant. `unit` définit l’unité du personnage. `root` et `yoke` fixent les attaches du tronc. `R` est la droite de l’acteur, à gauche de l’image de face. `out` indique le signe horizontal extérieur.
+- Renseigner les centres épaule, coude, poignet dans `arms` et la chaîne genou, cheville, point d’appui dans `legs`. Calibrer `envelope` pour les épaules, les ourlets et la couverture aux chevilles. Les groupes du profil décrivent comment projeter les autres pièces. Les panneaux qui couvrent les deux bras demandent une séparation des ailes de manche.
+- Les rôles `skin` et `sleeve` partagent le coude. `cap` suit l’épaule, `cuff` le bas de manche. Le compilateur découpe les triangles au repos et stocke des poids barycentriques vers les sommets donneurs. Les coordonnées UV et la pose animée suivent ces mêmes poids. Régler rayon de recouvrement, décalage d’un coude épais et zone sous le poignet selon la pièce.
+- Réserver des indices de dessin masqués sur toutes leurs clés, jamais utilisés comme masques. Un même indice ne peut recevoir deux morceaux. Décrire le rectangle, le pivot de poignet et l’échelle de chaque vue de main dans l’atlas. Le lecteur choisit une seule vue à la fois. Après une modification de topologie, réinspecter et recalibrer les pièces concernées.
+- Le lecteur suppose deux chaînes bras et jambes, une pose de départ debout et des réserves adaptées. Une autre morphologie exige une calibration et une recette. Les contrôles de régression de ce lot couvrent la démonstration et le consommateur r21.
+
+## Composer et rejouer
+
+Dans Pose Studio, choisir un geste, arrêter le temps sur l’accent puis retoucher une courbe et exporter son JSON. Réimporter ou recompiler le fichier. Le schéma représente les articulations et les contacts. Le contrôle artistique se fait dans le lecteur avec les dessins réels.
+
+- `id` stable, `duration` en ms de 320 à 15 000, `accent` strictement intérieur, `hold` facultatif entre l’accent et la fin. Les clés `[ms, valeur]` sont strictement croissantes. Les extrémités au repos sont implicites. Interpolation adoucie, compilation à 40 Hz par défaut, vitesse 0,4 à 2,5 et échantillonnage 10 à 120 Hz.
+- Tronc et bassin · `sway rise lean hips bend twist`. Par côté · `lift arm fore curl wrist turn knee step tip travel`. Angles en degrés, déplacements en pourcentage de l’unité. `curl` raccourcit la projection de l’avant-bras et `turn` pilote la présentation de la main. Consulter les limites dans [motion.py](motion.py).
+- Pour un contact, donner `side`, `target` au repos, `branch` de flexion, `start`, `stop` et `ramp`. Renseigner le `mesh` pour suivre la cible pendant l’animation. Le solveur à deux segments signale une cible hors portée à la compilation. Les intervalles d’un même poignet doivent être disjoints, rampes incluses. Le miroir échange les côtés, l’ancrage, la branche et les signes latéraux.
+- Web · installer `ArticulatedMotion.attach(core, data, atlas)` après les règles du dressing. Appeler `player.start(value, side, now, options)` puis `step(now, speaking, tight)` avant le rendu, avec le même temps monotone en ms. `side` accepte `left`, `right` ou `auto`. `phrase` autorise l’attente de la voix au seul point de maintien. `keep` prolonge une tenue compatible. Relayer les notifications, projeter les prises tactiles, restituer les méthodes via `destroy()` au déchargement.
+- Android · écrire l’adaptateur `MotionRig.Input` du renderer et utiliser [MotionPlayer](java/MotionPlayer.java) et [MotionRig](java/MotionRig.java). L’index de l’atlas vient du consommateur. Conserver les couleurs, la visibilité, les masques et l’ordre du dressing. Ajouter l’inertie une seule fois à la simulation existante.
+
+## Vérifier et livrer
+
+`diagnose` échantillonne la chaîne toutes les 16 ms. Il refuse un repos discontinu, une dérive de longueur ou d’appui supérieure à 0,001 unité et un avant-bras projeté sous 30 % de sa longueur. `compare` utilise la pose réelle et les mêmes scénarios pour confronter les deux lecteurs. Il ne valide ni le GPU ni le dessin.
+
+```sh
+python tools/wardrobe/gesture_lab.py check "$WORK/frames.json" -o "$WORK/issues.json"
+python tools/wardrobe/gesture_lab.py sheet "$WORK/sheet.json" -o "$WORK/gallery.html"
+```
+
+- `check` attend une liste de mesures. Chaque entrée contient une clé de rejeu `key` et au moins un contrôle. Les `anchors` portent `name`, deux points `left` et `right`, et éventuellement `tolerance` (2 px par défaut). `order` est le rang de chaque maillage, `overlaps` les couples arrière/avant. Pour chaque objet de `meshes` donner `name`, `rest`, `posed` et `triangles`. Le contrôle signale inversions, aplatissements et étirements supérieurs à 2,2. Une anomalie écrit le rapport et termine en erreur.
+- Utiliser [sweep.js](sweep.js) dans le lecteur du consommateur pour parcourir les états effectivement portés. Regrouper après résolution des couches, sur les mêmes donneurs, attaches et rangs relatifs. Inclure les extrêmes, le passage par le centre, les poses de contact, les changements de tenue, la prise et la coupure de parole.
+- `sheet` produit un HTML autonome. Exemple minimal de manifeste placé à côté d’une capture réelle.
+
+```json
+[{"image":"pose.png","title":"Salut","note":"Manche longue","replay":{"id":"wave","ms":850,"side":"left"},"issues":[]}]
+```
+
+Pour une anomalie, conserver aussi le cadrage, l’expression, la composition de la tenue, le temps et la version du profil. Les images doivent être des PNG sous le dossier du manifeste. Les preuves locales ne rejoignent pas le dépôt de l’outillage.

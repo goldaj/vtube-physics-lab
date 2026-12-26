@@ -8,6 +8,7 @@ Résumé du fil disponible par rôle. Horaires individuels incomplets. Illustrat
 - Assistant — propose un corps articulé commun, 24 gestes dont six pilotes et des outils séparés du personnage.
 - Propriétaire — approuve ces choix et la gestuelle indépendante du visage. Demande les deux backlogs sur develop puis tout l’outillage et les P0 avec tests.
 - Assistant — part de 3b809a0 et inscrit [l’ordre de réalisation](GESTUELLE.md) dans le [suivi](TASKS.md).
+- Assistant — publie le programme `9ead058` sur develop. Réalise [les outils partagés](../tools/wardrobe/gesture/README.md) et le [skill](../skills/live2d-gesture/SKILL.md). Vérifie les deux lecteurs sur une géométrie synthétique et sur le modèle du consommateur. La recette hors ligne utilise un navigateur et un émulateur. Aucune session VTube Studio ou acceptation humaine de ces gestes n’est attestée.
 
 ## 23 décembre 2026 · Méthode de recherche et réemploi
 

@@ -1,5 +1,7 @@
 # VTube Physics Lab
 
+**Gestes du corps** · [Essayer Pose Studio hors ligne, lier les vêtements et comparer les lecteurs Web et Android](tools/wardrobe/gesture/README.md) · [Skill de reprise](skills/live2d-gesture/SKILL.md).
+
 Le laboratoire étudie comment adapter un dessin à un personnage 2D et vérifier son comportement en mouvement. Il réunit le démonstrateur Live2D Remote Lab et l’atelier de tenues. Depuis le 23 décembre 2026, [GOLD-R&D](research/README.md) organise les travaux sur `develop`.
 
 | Objectif | Point de départ | Ce qu’on peut vérifier |

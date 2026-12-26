@@ -32,6 +32,8 @@ Sur corps canonique, points d'attache (cou/épaules/hanches) sont fournis *par l
 
 ## Réemploi des outils
 
+[Gestuelle 2D](../tools/wardrobe/gesture/README.md) · `inspect_rig` lit l’arbre de `cubism_document`. `motion` et `retarget` transforment les trajectoires et les attaches en données pour les deux lecteurs. Le consommateur choisit le geste, fournit son profil et place le lecteur après l’habillage, avant la projection et le rendu. Le cache de géométrie, les profils, les commandes du modèle conversationnel et les preuves de rendu restent chez le consommateur.
+
 La démo, les outils de fabrication et les études restent autonomes. Le registre `research/` décrit le travail et les preuves. Il ne pilote ni la physique ni l’éditeur. Les expériences gardent leurs propres dépendances, licences et autorisations.
 
 | Fonction exportable | Référence maintenue ici | Contrôle de transfert |

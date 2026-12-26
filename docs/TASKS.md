@@ -3,10 +3,10 @@
 ## Gestuelle du corps · [ordre validé et cahier des charges](GESTUELLE.md)
 
 - [x] 1 · P0 · Valider la direction, six pilotes et 18 extensions indépendantes des expressions.
-- [ ] 2–3 · P0 · Définir les commandes compatibles avec une décision directe. Inventaire et construction des chaînes.
-- [ ] 4–5 · P0 · Bras, poignets et contacts. Préparer un salut transférable à toute manche.
-- [ ] 6–7 · P0 · Buste, appuis, transfert des pièces et contrôles géométriques automatisés.
-- [ ] 8 · P0 · Éditeur, composition, planches, rejeu, cas critiques des six gestes et skill réutilisable.
+- [x] 2–3 · P0 · Définir les commandes compatibles avec une décision directe. Inventaire et construction des chaînes.
+- [x] 4–5 · P0 · Bras, poignets et contacts. Préparer un salut transférable à toute manche.
+- [x] 6–7 · P0 · Buste, appuis, transfert des pièces et contrôles géométriques automatisés.
+- [x] 8 · P0 · Éditeur, composition, planches, rejeu, cas critiques des six gestes et skill réutilisable.
 - [ ] 9–10 · P1 · Étendre les contrôles et les possibilités de composition selon les 18 gestes restants et les enchaînements.
 - [ ] 11 · P2 · Assise, déplacements et nouvelles vues.
 

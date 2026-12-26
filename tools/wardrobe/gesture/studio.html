@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Pose Studio · VTube Physics Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1512px;background:#eff1ed;color:#173c36;font:15px/1.5 system-ui;padding:clamp(12px,2.4vw,36px);font-variant-numeric:tabular-nums}
+header,.row,.group,.transport,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:500 2rem Georgia,serif;letter-spacing:-.03em;margin:0 auto 0 0}
+h1 small{display:block;color:#567268;font:600 10px/2 system-ui;letter-spacing:2px}
+h2{font-size:16px;margin:0 auto 0 0}main{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin:20px auto}
+.panel{padding:20px;border-radius:20px;border:1px solid #d5dcd6;background:white;min-width:0}
+label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+input,select,button,.btn{margin:0;font:inherit;color:inherit;border:1px solid #cbd9d0;border-radius:9px;padding:8px 11px;background:white;max-width:100%;min-width:0;accent-color:#147767}
+button,.btn,select,input[type=range],input[type=checkbox]{cursor:pointer}
+button:hover,.btn:hover{background:#e8f4eb}button.main,.btn.main{background:#126453;border-color:transparent;color:white;font-weight:600}button.main:hover{background:#0f5449}
+input[type=range]{padding:0;flex:1;min-width:80px}input[type=number]{width:90px}input[type=checkbox]{width:16px;height:16px}
+:focus-visible{outline:3px solid #ffa555;outline-offset:3px}
+#stage{background:#102e32;position:relative;overflow:hidden;padding:0;display:grid;grid-template-rows:minmax(340px,1fr) auto;min-height:min(680px,85vh)}
+canvas{display:block;width:100%;height:100%;min-height:0}#figure{contain:size}.transport{background:#19393a;color:#c0e1da;padding:15px 20px;font-size:14px}
+.transport button{background:#e1f4dd;color:#173c36;font-weight:600;min-width:85px}
+.legende{position:absolute;top:18px;left:20px;font-size:12px;color:#afd7cb;pointer-events:none}
+.legende i{width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:5px}
+#inspect{display:flex;flex-direction:column;gap:15px}#curve{height:112px;background:#f3f6f1;border-radius:10px;cursor:crosshair;touch-action:none}
+hr{margin:0;border:none;border-top:1px solid #e1e9e3}#channel,#title{flex:1}#track{width:100%;display:flex;gap:5px;flex-wrap:wrap;min-height:34px}
+#track button{font-size:13px;padding:6px 9px}#track .here{background:#ffe5bd;border-color:#e5b969}
+.muted,summary,footer{font-size:13px;color:#536861}summary{cursor:pointer}details label{margin:10px 0}
+#status{margin-left:auto}#status.error{color:#963706;font-weight:600}
+code{font:12px monospace}#source{max-width:310px;font-weight:600}
+@media(max-width:850px){main{grid-template-columns:1fr}#stage{min-height:0;grid-template-rows:47vh auto}header h1{width:100%}#source{max-width:100%;width:100%}.transport{gap:7px}.panel{padding:14px}}
+</style></head>
+<body>
+<header><h1><small>VTUBE PHYSICS LAB</small>Pose Studio</h1>
+<select id="source" aria-label="Geste à éditer"></select>
+<label class="btn">Importer<input id="import" type="file" accept=".json,application/json" hidden></label>
+<button id="save" class="main">Exporter le geste</button></header>
+<main>
+<section class="panel" id="stage">
+<div class="legende"><i style="background:#e8b26a"></i>Droite du personnage<br><i style="background:#73dcc1"></i>Gauche du personnage</div>
+<canvas id="figure" aria-label="Pose du corps et des appuis"></canvas>
+<div class="transport"><button id="play">Lecture</button><input id="time" type="range" min="0" step="1" value="0" aria-label="Temps"><output id="clock"></output>
+<button id="accent">Accent</button>
+<label><input type="checkbox" id="mirror"> Miroir</label>
+<label><input type="checkbox" id="tight"> Plan serré</label>
+<select id="speed" aria-label="Vitesse de lecture" style="color:#173c36"><option value=".25">× 0,25</option><option value=".5">× 0,5</option><option selected value="1">× 1</option><option value="1.5">× 1,5</option></select></div>
+</section>
+<section class="panel" id="inspect">
+<div class="row"><h2>Courbes</h2><button id="undo">Annuler</button></div>
+<div class="row"><select id="channel" aria-label="Axe"></select><code id="unit"></code></div>
+<canvas id="curve" aria-label="Clés et interpolation"></canvas>
+<div id="track"></div>
+<div class="row"><input id="value" type="range" aria-label="Valeur de clé"><input id="number" type="number" aria-label="Valeur numérique"></div>
+<div class="row"><button id="drop">Supprimer la clé</button><button id="add" class="main">Poser la clé</button></div>
+<div class="muted">Clique sur la courbe pour placer le curseur. Les clés de départ et de retour au repos sont automatiques. Les côtés sont anatomiques.</div>
+<hr><h2>Temps et appuis</h2>
+<div class="group"><label>Durée <input id="duration" type="number" min="320" max="15000"></label>
+<label>Accent <input id="beat" type="number"></label><label>Maintien <input id="hold" type="number" min="0"></label></div>
+<details><summary>Mains et cible de contact</summary>
+<label>Droite <select id="R"></select></label><label>Gauche <select id="L"></select></label>
+<div id="goals"></div></details>
+<details><summary>Identité du fichier</summary>
+<label>Identifiant <input id="name"></label><label>Titre <input id="title"></label></details>
+</section></main>
+<footer><span>Projection du squelette · Les tissus s’inspectent sur le rendu du modèle. Lance <code>gesture_lab.py build</code> après export.</span>
+<output id="status" role="status"></output></footer>
+<script>/* reader */</script>
+<script id="session" type="application/json">/* session */</script>
+<script>/* editor */</script>
+</body></html>
