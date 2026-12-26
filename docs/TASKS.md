@@ -7,6 +7,7 @@
 - [x] 4–5 · P0 · Bras, poignets et contacts. Préparer un salut transférable à toute manche.
 - [x] 6–7 · P0 · Buste, appuis, transfert des pièces et contrôles géométriques automatisés.
 - [x] 8 · P0 · Éditeur, composition, planches, rejeu, cas critiques des six gestes et skill réutilisable.
+- [x] Reprise P0 après essai du propriétaire · [Poignets et avant-bras](../tools/wardrobe/gesture/README.md#monter-une-main-dans-une-manche), paumes en perspective, embus d’épaule, découpe des bords et contrôle du sens des pouces. Le jugement visuel sur appareil appartient au projet consommateur.
 - [ ] 9–10 · P1 · Étendre les contrôles et les possibilités de composition selon les 18 gestes restants et les enchaînements.
 - [ ] 11 · P2 · Assise, déplacements et nouvelles vues.
 

@@ -14,6 +14,8 @@ Utilise le CLI [gesture_lab.py](../../tools/wardrobe/gesture_lab.py) dans le dé
 5. Contrôler chaque famille de manches, les pièces superposées, les pieds et le plan serré, des deux côtés. Vérifier le retour au repos et l’interruption réelle. Conserver une clé de rejeu pour chaque anomalie. Utiliser `compare` pour la parité, `check` pour les mesures et `sheet` pour les images.
 6. Remettre un rendu du lecteur. Distinguer vérifications numériques, vue dans le navigateur, appareil virtuel et téléphone réel. Garder les seuls fichiers de travail et les preuves utiles, sans publier un modèle ou une matière privée dans le Lab.
 
+Pour une main ou une manche, suivre [la procédure illustrée par les paramètres du profil](../../tools/wardrobe/gesture/README.md#monter-une-main-dans-une-manche). Échantillonner la peau au poignet. Vérifier le sens du pouce à l’écran avec `landmark`, puis examiner le geste image par image. Isoler les manches levées pour détecter les fragments de poche ou de doublure. Tester les deux bords au repos comme en mouvement et la manche courte sous une pièce épaisse.
+
 ## Démarrage hors ligne
 
 ```sh

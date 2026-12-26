@@ -105,3 +105,46 @@ test("cropping and inertia operate on pose changes and return to rest", () => {
   assert.deepEqual(p.inertia, [0, 0]);
   assert.ok(Object.values(p.pose).every((v) => v === 0));
 });
+
+test("tight framing keeps the hand close to its drawn angle on both sides", () => {
+  const withWrists = { ...profile, channels: [...profile.channels, "L.wrist", "R.wrist"] };
+  for (const [side, key, other] of [
+    ["right", "R", "L"],
+    ["left", "L", "R"],
+  ]) {
+    const p = new Player(withWrists);
+    p.start("raise", side, 0);
+    p.tick(250, false, true);
+    assert.ok(p.pose[key + ".fore"] > 130);
+    assert.ok(p.pose[key + ".wrist"] < 0);
+    assert.ok(Math.abs(p.pose[key + ".fore"] + p.pose[key + ".wrist"] - 130) < 4);
+    assert.equal(p.pose[other + ".wrist"], 0);
+    p.stop(300, true);
+    assert.ok(Object.values(p.pose).every((v) => v === 0));
+  }
+});
+
+test("hand landmarks follow mirrored triangles and reject points outside their cell", async () => {
+  await import("../gesture/sweep.js");
+  const vertices = new Float32Array([0, 0, 1, 0, 0, 1]);
+  const core = {
+    getModel: () => ({ drawables: { ids: ["palm"] } }),
+    getDrawableVertices: () => vertices,
+    getDrawableVertexUvs: () => [0, 0, 1, 0, 0, 1],
+    getDrawableVertexIndices: () => [0, 1, 2],
+  };
+  const probe = MotionValidator.instrument(
+    core,
+    {},
+    {
+      canvas: [400, 400, 200, 200, 100],
+      atlas: [100, 100],
+      arms: [],
+      prefix: "",
+    }
+  );
+  assert.deepEqual(probe.landmark(0, 30, 80), [230, 180]);
+  vertices[2] = -1;
+  assert.deepEqual(probe.landmark(0, 30, 80), [170, 180]);
+  assert.throws(() => probe.landmark(0, 90, 10), /Off-mesh/);
+});

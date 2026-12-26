@@ -1,5 +1,14 @@
 # Passation du 26 décembre 2026 · gestuelle
 
+## Correctif du 26 décembre après le premier essai
+
+La première version du pilote validait les contacts et les appuis mais laissait passer une paume mal orientée, une ouverture de manche pleine, des écarts de teint et des superpositions. Le lecteur souple et les [champs du profil](../tools/wardrobe/gesture/README.md#monter-une-main-dans-une-manche) s’appliquent aux deux plateformes. Conserver les sources du personnage et les contrôles de sens dans le projet consommateur. Recompiler le paquet et les deux lecteurs ensemble. Relancer `compare` sur la même exportation que celle embarquée.
+
+- Sous Windows, 21 tests Node de base, 24 de l’atelier, 11 tests Python de base, 41 de l’atelier et 7 d’hiver passent. Syntaxe, registre, prévol et banc de qualité vêtements passent aussi.
+- Parité des lecteurs sur le consommateur r21 pour 332 événements et 24 129 543 valeurs. L’écart maximal sur les sommets est de 0,00081 px ou moins. Le contrôle géométrique de 81 432 images vérifie notamment 9 752 832 triangles de mains et 4 584 projections de paumes à l’accent. Les poses et l’assemblage restent à apprécier visuellement sur le téléphone. Aucun changement de programme de recherche.
+
+## Première livraison du 26 décembre
+
 Après [l’inscription du programme](https://github.com/goldaj/vtube-physics-lab/commit/9ead058), les huit fonctions P0 et le skill sont prêts. Lire [les commandes et les limites](../tools/wardrobe/gesture/README.md). `demo` suffit pour vérifier le circuit générique sans modèle externe. Pour le consommateur, compiler les deux lecteurs depuis la même révision et le même profil. Utiliser les rapports de géométrie pour diriger les contrôles visuels, en particulier aux changements de main, d’ordre et d’épaisseur de manche.
 
 **Contrôles du 26 décembre** · Python 3.11.1, Node 24.22.3, JDK 21 et org.json 20180813. Contrôles de syntaxe, registre et banc vêtements réussis. 21 tests Node de base, 22 de l’atelier, 11 tests Python de base, 38 de l’atelier et 7 d’hiver. Démo de parité sur 116 étapes. Édition, export et relecture de Pose Studio ainsi que la planche autonome contrôlés sous Chromium. Lecteurs du consommateur comparés sur 332 étapes, écart maximal inférieur à 0,001 px du canevas. Ce constat porte sur les calculs des lecteurs. Les essais de rendu, le Core, la configuration du téléphone et les fichiers privés du personnage sont distincts et relèvent du consommateur.

@@ -1,6 +1,7 @@
 """Portable motion package for readers using the same model export."""
 
-from .motion import CHANNELS, compose
+import math
+from .motion import CHANNELS, compose, ease
 from .retarget import attach, retarget, split_panels
 from .inspect_rig import coordinates
 
@@ -30,6 +31,50 @@ def compile_motion(profile, motion, sample, *, speed=1.0, reflected=False, fps=4
             }
         )
     return result
+
+
+def hand_strips(spec, atlas):
+    """UV scan lines orthogonal to the drawn wrist, including oblique palm-up art.
+
+    Each row stores longitudinal distance, flex weight, and the two lateral
+    (offset, u, v) ends. The same row count lets either reader reuse its buffers.
+    """
+    left, top, right, bottom = spec["rect"]
+    x, y = spec["pivot"]
+    sx, sy = spec["scale"]
+    edge = spec.get("edge", [0.0, 0.77])
+    if len(edge) == 2:
+        edge = [*edge, 0.47]
+    if len(edge) != 3 or not (-1 <= edge[0] <= 1 and 0.5 <= edge[1] <= 1.25 and 0.35 <= edge[2] <= 1):
+        raise ValueError("invalid edge-on palm projection")
+    angle = math.radians(spec.get("axis", 0))
+    c, s = math.cos(angle), math.sin(angle)
+    if abs(angle) >= math.pi / 2 or not (0 < spec["rootWidth"] <= right - left):
+        raise ValueError("invalid palm axis or wrist width")
+    reach = max((u - x) * s - (top - y) * c for u in (left, right))
+    rows = []
+    for t in (-0.075, -0.035, 0, 0.035, 0.07, 0.105, 0.14, 0.175, 0.21, 0.245, 0.28, 0.33, 0.45, 0.6, 0.73, 0.85, 0.94, 0.999):
+        d = reach * t
+        # Intersect an oriented row with the isolated UV cell. Narrow the
+        # transparent margins near the hinge to keep triangles well behaved.
+        u0, v0 = x + s * d, y - c * d
+        limit = spec["rootWidth"] * 0.74 + 0.56 * max(0, d)
+        limit += max(0, t - 0.175) * reach * 2.85
+        lo, hi = max(-limit, (left - u0) / c), min(limit, (right - u0) / c)
+        if abs(s) > 1e-8:
+            a, b = sorted(((top - v0) / s, (bottom - v0) / s))
+            lo, hi = max(lo, a), min(hi, b)
+        elif not top <= v0 <= bottom:
+            raise ValueError("insufficient palm padding")
+        if not lo < hi:
+            raise ValueError("empty wrist section")
+        w = ease(t / 0.245)
+        row = [d * sy, w]
+        for lateral in (lo, hi):
+            row.extend([lateral * sx, (u0 + c * lateral) / atlas[0], 1 - (v0 + s * lateral) / atlas[1]])
+        rows.append([round(n, 8) for n in row])
+    fade = [round(a, 5) for t in (-0.072, 0.04) for a in (x + s * reach * t, y - c * reach * t)]
+    return dict(spec, strips=rows, blend=fade, edge=edge)
 
 
 def build(profile, motions, sample, inventory=None):
@@ -66,6 +111,9 @@ def build(profile, motions, sample, inventory=None):
             and hand["scale"][1] > 0
         ):
             raise ValueError("invalid hand atlas attachment")
+    textured = any("rootWidth" in h for h in profile["hands"].values())
+    if textured and any("rootWidth" not in h for h in profile["hands"].values()):
+        raise ValueError("all hands must use the same deformation layout")
     return {
         **{
             k: profile[k]
@@ -78,10 +126,13 @@ def build(profile, motions, sample, inventory=None):
                 "yoke",
                 "legs",
                 "groups",
-                "hands",
                 "atlas",
                 "envelope",
             )
+        },
+        "hands": {
+            name: hand_strips(h, profile["atlas"]) if textured else h
+            for name, h in profile["hands"].items()
         },
         "meshCount": len(sample["geo"]),
         "channels": list(CHANNELS),

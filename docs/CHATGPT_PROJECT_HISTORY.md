@@ -1,5 +1,13 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 26 décembre 2026 · Reprise des bras après les premiers essais
+
+Journal synthétique du fil disponible. Les heures individuelles des échanges ne sont pas toutes disponibles. Aucune donnée privée, sortie brute, ni illustration du personnage.
+
+- **Propriétaire** — Le choix du geste fonctionne. Les mains sortent mal de la manche rose, les articulations et le rendu de peau du salut et du poing sont peu convaincants. Demande une référence dessinée, un haussement plus crédible et la vérification des superpositions. Les jambes posent moins de problèmes.
+- **Propriétaire** — Précise que les pouces doivent être vers l’extérieur au haussement et sur la paume seule, puis insiste sur les détails de toutes les scènes.
+- **Assistant** — Étudie les articulations et la pose de la main. Ajoute au Lab le poignet déformable, le tracé du revers, l’ajustement des manches, le retrait des fragments d’une poche, la projection des repères peints et les contrôles de parité. Les dessins et courbes propres au modèle restent dans le dépôt consommateur. Les essais de lecture technique ne valent pas validation artistique par le propriétaire.
+
 ## 26 décembre 2026 · Gestuelle générique
 
 Résumé du fil disponible par rôle. Horaires individuels incomplets. Illustrations, données privées et sorties brutes exclues.

@@ -13,6 +13,7 @@
     const report = {
       frames: 0,
       triangles: 0,
+      handTriangles: 0,
       contacts: 0,
       supports: 0,
       maxContact: 0,
@@ -95,9 +96,33 @@
           slot = (p) => byName(p.slot);
         const rest = layers.find((p) => p.part === "relaxed");
         if (Number(visible(a.palm)) + Number(visible(slot(rest))) !== 1) issue("hand count", k);
-        if (visible(a.palm)) {
-          const wrist = layers.find((p) => p.part === "fore" && p.src === a.profile.skin);
-          if (order[slot(wrist)] >= order[a.palm]) issue("palm order", k);
+        const wristPanel = layers.find((p) => p.part === "fore" && p.src === a.profile.skin);
+        const handSlot = visible(a.palm) ? a.palm : slot(rest);
+        if (order[slot(wristPanel)] >= order[handSlot]) issue("palm order", k);
+        for (const p of layers) {
+          const i = slot(p);
+          if (!visible(i)) continue;
+          if (p.part === "cuff" && order[i] >= order[slot(wristPanel)]) issue("rear rim above arm", p.src);
+          if (p.part === "fore" && p.src !== a.profile.skin && order[i] <= order[handSlot])
+            issue("front rim below hand", p.src);
+        }
+        // An oriented hand has no rest mesh. Compare it to its own texel area,
+        // accounting for the handedness of the mapping and the local scale.
+        if (visible(a.palm) && a.hand?.strips) {
+          const v = core.getDrawableVertices(a.palm);
+          const uv = core.getDrawableVertexUvs(a.palm);
+          const tri = core.getDrawableVertexIndices(a.palm);
+          const scale = -a.out * a.hand.scale[0] * a.hand.scale[1] * data.atlas[0] * data.atlas[1];
+          for (let j = 0; j < tri.length; j += 3) {
+            const x = tri[j] * 2,
+              y = tri[j + 1] * 2,
+              z = tri[j + 2] * 2;
+            const source = det(uv, x, y, z) * scale;
+            const area = det(v, x, y, z) * px * px;
+            const ratio = area / source;
+            report.handTriangles++;
+            if (!(ratio >= 0.12 && ratio <= 2.4)) issue("palm area", k, [j / 3, ratio]);
+          }
         }
         const goal = rig.player.contact?.[k];
         if (goal && goal.w >= 0.99999) {
@@ -117,7 +142,31 @@
       last = { wrist, ms: replay.ms };
       return order;
     }
-    return { bind, stack, sample, report };
+    // Project a painted landmark (atlas pixels from the top left) through the
+    // renderer's actual triangle stream. Useful for mirrored hands and props.
+    function landmark(slot, x, y) {
+      const uv = core.getDrawableVertexUvs(slot);
+      const verts = core.getDrawableVertices(slot);
+      const tri = core.getDrawableVertexIndices(slot);
+      const u = x / data.atlas[0],
+        v = 1 - y / data.atlas[1];
+      for (let j = 0; j < tri.length; j += 3) {
+        const a = tri[j] * 2,
+          b = tri[j + 1] * 2,
+          c = tri[j + 2] * 2;
+        const area = det(uv, a, b, c);
+        if (!area) continue;
+        const dx = u - uv[a],
+          dy = v - uv[a + 1];
+        const w = (dx * (uv[c + 1] - uv[a + 1]) - dy * (uv[c] - uv[a])) / area;
+        const z = (dy * (uv[b] - uv[a]) - dx * (uv[b + 1] - uv[a + 1])) / area;
+        if (w < -1e-5 || z < -1e-5 || w + z > 1.00001) continue;
+        const coord = (n) => (1 - w - z) * verts[a + n] + w * verts[b + n] + z * verts[c + n];
+        return [ox + px * coord(0), oy - px * coord(1)];
+      }
+      throw Error("Off-mesh landmark on " + describe(slot) + " at " + [x, y]);
+    }
+    return { bind, stack, sample, report, landmark };
   }
   root.MotionValidator = { instrument };
 })(globalThis);

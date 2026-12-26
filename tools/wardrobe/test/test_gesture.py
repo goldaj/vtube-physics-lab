@@ -9,13 +9,13 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from gesture.builder import build, compile_motion
+from gesture.builder import build, compile_motion, hand_strips
 from gesture.check import diagnose, group_looks, inspect_frames, mesh_quality
 from gesture.demo import example, export
 from gesture.inspect_rig import coordinates
 from gesture.motion import chain, compose, evaluate, ground, mirror, reach, sample, trunk
 from gesture.production import load, packed, write
-from gesture.retarget import attach, interpolate, patch
+from gesture.retarget import area, attach, cuff_regions, inner_edge_regions, interpolate, patch
 from gesture.views import sheet
 
 
@@ -42,6 +42,74 @@ class MotionTest(unittest.TestCase):
             self.assertLessEqual(point[1], 71.001)
         with self.assertRaisesRegex(ValueError, "outside"):
             attach(self.mesh, xy, (-1, -1))
+
+    def test_curved_cuff_preserves_both_sides_and_full_area(self):
+        xy = [(0, 0), (12, 0), (12, 10), (0, 10)]
+        mesh = {"n": "sleeve", "tri": [0, 1, 2, 0, 2, 3], "v": [n for p in xy for n in p]}
+        rim = [(2, 8), (6, 6), (10, 8)]
+        front, back = cuff_regions(rim)
+        areas, borders = [], []
+        for regions in (front, back):
+            section = patch(mesh, xy, [], regions=regions)
+            pts = [
+                xy[r[0]] if len(r) == 1 else interpolate(r, xy)
+                for r in section["points"]
+            ]
+            borders.append({(round(x, 4), round(y, 4)) for x, y in pts})
+            triangles = section["triangles"]
+            surfaces = [
+                area(*(pts[j] for j in triangles[i:i + 3])) / 2
+                for i in range(0, len(triangles), 3)
+            ]
+            self.assertGreater(min(surfaces), 0)
+            areas.append(sum(surfaces))
+        self.assertAlmostEqual(sum(areas), 120, places=4)
+        self.assertAlmostEqual(areas[1], 24, places=4)
+        self.assertTrue(set(rim) <= borders[0] & borders[1])
+        for bad in ([], rim[::-1], [(1, 0), (1, 1)], [(1, 0), (2, math.nan)]):
+            with self.assertRaises(ValueError):
+                cuff_regions(bad)
+
+    def test_oriented_palm_stays_in_its_atlas_cell_and_tapers_at_the_pivot(self):
+        spec = dict(rect=[8, 8, 232, 150], pivot=[181, 108], scale=[0.6, 0.65],
+                    rootWidth=42, axis=-28, edge=[0.4, 1])
+        data = hand_strips(spec, [256, 200])
+        rows = data["strips"]
+        self.assertEqual(len(data["edge"]), 3)
+        self.assertEqual(len(data["blend"]), 4)
+        self.assertEqual(rows[2][0:2], [0, 0])
+        self.assertEqual(rows[-1][1], 1)
+        for a, b in zip(rows, rows[1:]):
+            self.assertLess(a[0], b[0])
+            self.assertLessEqual(a[1], b[1])
+        for row in rows:
+            self.assertLess(row[2], row[5])
+            for i in (3, 6):
+                self.assertTrue(7.999 <= 256 * row[i] <= 232.001)
+                self.assertTrue(7.999 <= 200 * (1 - row[i+1]) <= 150.001)
+        for bad in (dict(axis=90), dict(rootWidth=-1), dict(edge=[0, 2])):
+            with self.assertRaises(ValueError):
+                hand_strips({**spec, **bad}, [256, 200])
+
+    def test_pocket_trim_follows_each_arm_and_preserves_material_above_and_below(self):
+        xy = [(0, 0), (12, 0), (12, 10), (0, 10)]
+        mesh = {"n": "sleeve", "tri": [0, 1, 2, 0, 2, 3], "v": [n for p in xy for n in p]}
+        seam = [(12, 2), (9, 4), (9, 6), (12, 8)]
+        for out in (-1, 1):
+            edge = seam if out == -1 else [(12 - x, y) for x, y in seam]
+            section = patch(mesh, xy, [], regions=inner_edge_regions(edge, out))
+            pts = [
+                xy[r[0]] if len(r) == 1 else interpolate(r, xy)
+                for r in section["points"]
+            ]
+            tri = section["triangles"]
+            kept = sum(
+                area(*(pts[j] for j in tri[i:i + 3])) / 2 for i in range(0, len(tri), 3)
+            )
+            self.assertAlmostEqual(kept, 108, places=4)
+            self.assertTrue(set(xy) <= set(map(tuple, pts)))
+        with self.assertRaises(ValueError):
+            inner_edge_regions(seam[::-1], -1)
 
     def test_wings_and_hidden_slots(self):
         data = self.build()
