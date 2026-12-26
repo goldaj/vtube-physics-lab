@@ -1,5 +1,14 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 26 décembre 2026 · Gestuelle générique
+
+Résumé du fil disponible par rôle. Horaires individuels incomplets. Illustrations, données privées et sorties brutes exclues.
+
+- Propriétaire — valide le dressing et demande des gestes de corps entier choisis par le modèle, compatibles avec toutes les pièces. Demande de commencer par les propositions.
+- Assistant — propose un corps articulé commun, 24 gestes dont six pilotes et des outils séparés du personnage.
+- Propriétaire — approuve ces choix et la gestuelle indépendante du visage. Demande les deux backlogs sur develop puis tout l’outillage et les P0 avec tests.
+- Assistant — part de 3b809a0 et inscrit [l’ordre de réalisation](GESTUELLE.md) dans le [suivi](TASKS.md).
+
 ## 23 décembre 2026 · Méthode de recherche et réemploi
 
 Résumé par rôle du fil disponible, sans reconstitution des horaires.

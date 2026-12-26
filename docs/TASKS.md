@@ -1,4 +1,16 @@
-# Suivi du 23 décembre 2026
+# Suivi du 26 décembre 2026
+
+## Gestuelle du corps · [ordre validé et cahier des charges](GESTUELLE.md)
+
+- [x] 1 · P0 · Valider la direction, six pilotes et 18 extensions indépendantes des expressions.
+- [ ] 2–3 · P0 · Définir les commandes compatibles avec une décision directe. Inventaire et construction des chaînes.
+- [ ] 4–5 · P0 · Bras, poignets et contacts. Préparer un salut transférable à toute manche.
+- [ ] 6–7 · P0 · Buste, appuis, transfert des pièces et contrôles géométriques automatisés.
+- [ ] 8 · P0 · Éditeur, composition, planches, rejeu, cas critiques des six gestes et skill réutilisable.
+- [ ] 9–10 · P1 · Étendre les contrôles et les possibilités de composition selon les 18 gestes restants et les enchaînements.
+- [ ] 11 · P2 · Assise, déplacements et nouvelles vues.
+
+## Travaux du 23 décembre 2026
 
 - [x] Adopter [GOLD-R&D](../research/README.md) sur la branche de travail. Référencer les six dossiers historiques séparément des études enregistrées.
 - [x] Conserver les commandes de l’atelier et du banc synthétique, tester le registre et documenter la [comparaison technique](../research/studies/mesh-report-audit-01/report.md).
