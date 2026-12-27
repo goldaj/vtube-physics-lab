@@ -1,5 +1,11 @@
 # Chronologie du projet VTube Physics Lab et Live2D Remote Lab
 
+## 27 décembre 2026 · Mouvement du fond de la coiffure
+
+- **Propriétaire** — Le résultat lui paraît satisfaisant dans l’ensemble. Le fond des cheveux lui semble encore plus fixe et compact que l’avant.
+- **Assistant** — Isole le volume arrière, densifie la surface dans ses triangles, fait suivre les raccords et accroche des mèches libres à une surface existante. Écarte un premier réglage qui retournait des triangles lors d’une secousse forte. Compare le corps du panneau à mouvement de tête identique.
+- **Portée** — Synthèse par rôle des échanges accessibles. Heures non garanties, sorties brutes, réglages du personnage et fichiers privés exclus. [Passation](HANDOFF.md) et [guide](../tools/wardrobe/hair/README.md#assouplir-le-volume-arrière).
+
 ## 26 décembre 2026 · Attaches des cheveux
 
 - **Propriétaire** — Demande d’assouplir une coupe et de donner des trajectoires distinctes aux mèches. Souhaite réutiliser un outil ou en créer un, dans la continuité des vêtements. Souligne ensuite la nécessité de suivre correctement la tête pendant les rotations.

@@ -1,4 +1,10 @@
-# Passation du 26 décembre 2026 · gestuelle
+# Passation du 27 décembre 2026 · coiffures et gestuelle
+
+## Volume arrière · 27 décembre 2026
+
+À partir de `f7e55ea`, le [compilateur](../tools/wardrobe/hair/builder.py) permet de densifier les triangles d’origine et d’y accrocher des brins. Sur les panneaux sans grille, `subdivide` conserve chaque diagonale et soude les arêtes. Les raccords détachés gardent leurs propres attaches. Le sixième champ facultatif de chaque bande décale seulement la lecture des guides. Le format `hair-v1` et les lecteurs Web et Java restent identiques. [Réglage et limites](../tools/wardrobe/hair/README.md#assouplir-le-volume-arrière).
+
+Contrôles locaux sous Python 3.11 et Node 24, syntaxe et 125 tests réussis, dont neuf tests Python sur les cheveux. Démonstrateur hors ligne vérifié. Régression couverte sur surface en mouvement, arête commune, projection des mèches des deux côtés et bande décalée. L’intégration réelle et les mesures de rendu restent dans le projet consommateur. Pas de nouvelle campagne de recherche ni de validation sur téléphone dans le Lab.
 
 ## Atelier des mèches · 26 décembre 2026
 

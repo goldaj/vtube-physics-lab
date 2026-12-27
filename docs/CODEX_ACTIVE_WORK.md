@@ -1,4 +1,6 @@
-# Reprise du 26 décembre 2026
+# Reprise du 27 décembre 2026
+
+**Volume arrière** · Voir la [passation](HANDOFF.md) et le [réglage sur le maillage d’origine](../tools/wardrobe/hair/README.md#assouplir-le-volume-arrière). Le compilateur affine les zones manquant de sommets. Les deux lecteurs restent compatibles. Conserver les réglages et contrôles sur modèle dans le projet consommateur.
 
 **Coiffures** · [Atelier des mèches](../tools/wardrobe/hair/README.md) et [skill](../skills/live2d-hair/SKILL.md). Lancer `hair_lab.py demo` sans SDK, puis compiler le profil du consommateur. Conserver les pages de revue texturées hors dépôt. Les poses réelles sont testées dans le projet du personnage.
 

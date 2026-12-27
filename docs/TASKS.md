@@ -1,4 +1,6 @@
-# Suivi du 26 décembre 2026
+# Suivi du 27 décembre 2026
+
+- [x] Coiffure · [Assouplir le volume arrière](../tools/wardrobe/hair/README.md#assouplir-le-volume-arrière). Guides sur une géométrie densifiée, raccords indépendants de la position de la peinture et mèches sur une surface déjà découpée. Comparer les mouvements du fond séparément des pointes.
 
 - [x] Coiffures souples · [Atelier, grilles, bandes libres, double ressort et parité des lecteurs](../tools/wardrobe/hair/README.md). Prise en compte de l’orientation avant le calcul des pointes, repères réutilisables et démonstrateur sans modèle. La recette sur téléphone et les choix artistiques restent chez le consommateur.
 
